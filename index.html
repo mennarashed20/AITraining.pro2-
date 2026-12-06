@@ -620,7 +620,7 @@
         <div class="brand-logo" aria-hidden="true">ذ</div>
         <div>
           <h1 class="brand-title">مُنسّق المعرفة والتقارير الذكي</h1>
-          <p class="brand-sub">بحث ذكي داخل الملفات + تنزيل PDF/Word + إرسال بريد فعلي</p>
+          <p class="brand-sub">تنزيل البريزينتيشن PDF أو Word + إرسال فعلي عبر EmailJS أو API</p>
         </div>
       </div>
 
@@ -640,7 +640,7 @@
 
   <div style="padding-inline: 20px;">
     <div class="status-banner" role="status">
-      <span id="liveStatusText">النظام جاهز — ارفع ملفاتك وابحث بأي كلمة مع دعم تطبيع الحروف العربية.</span>
+      <span id="liveStatusText">النظام جاهز — يمكنك تنزيل البريزينتيشن PDF أو Word وإعداد الإرسال الفعلي للبريد.</span>
       <span id="mailGatewayBadge" class="badge badge-warn">حالة البريد: محاكاة (أضف مفاتيح EmailJS أو API للإرسال الفعلي)</span>
     </div>
   </div>
@@ -684,14 +684,14 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">رفع أي ملف والبحث داخله</h2>
-              <p class="card-desc">ارفع ملفات TXT أو CSV أو JSON أو MD أو أضف نصًا مباشرًا</p>
+              <p class="card-desc">ارفع أي ملف نصي أو بيانات أو كود أو أضف نصًا مباشرًا للبحث</p>
             </div>
             <button type="button" class="btn btn-danger btn-sm" onclick="appRun('clear-files')">مسح الملفات</button>
           </div>
 
           <div id="dropzone" class="dropzone" tabindex="0" role="button" onclick="appRun('pick-files')">
             <strong>اضغط هنا لاختيار ملف من جهازك أو اسحب الملفات إلى هنا</strong>
-            <div class="file-meta">يفضّل رفع الملفات النصية (TXT, CSV, JSON, MD, HTML, LOG) لقراءة كاملة</div>
+            <div class="file-meta">يدعم ملفات متعددة بأي امتداد مقروء نصيًا</div>
           </div>
           <input type="file" id="fileInput" multiple hidden onchange="appHandleFiles(this.files); this.value='';" />
 
@@ -714,7 +714,7 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">البحث عن معلومة داخل الملفات</h2>
-              <p class="card-desc">يبحث في محتوى الملف واسمه مع تجاهل اختلاف أشكال الألف والياء والتاء المربوطة والتشكيل</p>
+              <p class="card-desc">ابحث بأي كلمة أو رقم أو عبارة وحوّل النتيجة إلى تنبيه</p>
             </div>
             <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('reset-search')">إعادة ضبط</button>
           </div>
@@ -722,11 +722,11 @@
           <div class="form-grid">
             <div class="field">
               <label for="searchQueryInput">كلمة أو معلومة البحث</label>
-              <input type="text" id="searchQueryInput" placeholder="اكتب كلمة للبحث..." oninput="appRun('live-search')" onkeydown="if(event.key==='Enter'){appRun('run-search');}" />
+              <input type="text" id="searchQueryInput" placeholder="اكتب كلمة للبحث..." onkeydown="if(event.key==='Enter'){appRun('run-search');}" />
             </div>
             <div class="field">
               <label for="searchFileFilter">النطاق</label>
-              <select id="searchFileFilter" onchange="appRun('live-search')">
+              <select id="searchFileFilter">
                 <option value="ALL">كل الملفات</option>
               </select>
             </div>
@@ -975,7 +975,7 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">تفعيل الإرسال الفعلي للبريد (EmailJS أو Backend API)</h2>
-              <p class="card-desc">كود الباكاند يوضع في ملف منفصل (مثل server.js) وتكتب رابطه هنا في Backend Endpoint URL</p>
+              <p class="card-desc">أدخل بيانات EmailJS أو رابط Backend API لإرسال الرسائل فعليًا إلى أي بريد إلكتروني</p>
             </div>
           </div>
 
@@ -1005,8 +1005,8 @@
             </div>
             <div class="form-grid">
               <div class="field">
-                <label for="backendEndpointUrl">Backend Endpoint URL (رابط الخادم الخارجي)</label>
-                <input type="url" id="backendEndpointUrl" placeholder="https://your-server.com/api/send-email" />
+                <label for="backendEndpointUrl">Backend Endpoint URL</label>
+                <input type="url" id="backendEndpointUrl" placeholder="https://your-domain.com/api/send-email" />
               </div>
               <div class="field">
                 <label for="backendAuthToken">Bearer Token / API Key (اختياري)</label>
@@ -1061,7 +1061,7 @@
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <script>
-    var STORAGE_KEY = 'smart_knowledge_deck_search_fix_v6';
+    var STORAGE_KEY = 'smart_knowledge_deck_pdf_word_mail_v5';
     var memoryStore = null;
     var hasLocalStorage = false;
     var lastMatches = [];
@@ -1114,7 +1114,7 @@
     function createDefaultState() {
       return {
         darkMode: true,
-        activeTab: 'files-tab',
+        activeTab: 'slides-tab',
         files: [],
         schedules: [],
         mailLogs: [],
@@ -1187,20 +1187,6 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
-    }
-
-    function normalizeSearchText(str) {
-      return String(str || '')
-        .replace(/[\u064B-\u065F\u0670]/g, '')
-        .replace(/\u0640/g, '')
-        .replace(/[أإآٱ]/g, 'ا')
-        .replace(/ى/g, 'ي')
-        .replace(/ؤ/g, 'و')
-        .replace(/ئ/g, 'ي')
-        .replace(/ة/g, 'ه')
-        .replace(/\s+/g, ' ')
-        .toLowerCase()
-        .trim();
     }
 
     function escReg(s) {
@@ -1362,9 +1348,8 @@
           var html = '';
           for (var i = 0; i < state.files.length; i++) {
             var f = state.files[i];
-            var lineCount = String(f.content || '').split(/\r?\n/).length;
             html += '<div class="file-item">' +
-              '<div><strong>' + esc(f.name) + '</strong><div class="file-meta">' + esc(f.ext) + ' • ' + f.sizeKB + ' KB • ' + lineCount + ' سطر</div></div>' +
+              '<div><strong>' + esc(f.name) + '</strong><div class="file-meta">' + esc(f.ext) + ' • ' + f.sizeKB + ' KB</div></div>' +
               '<div class="btn-row">' +
                 '<button type="button" class="btn btn-secondary btn-sm" onclick="appRun(\'focus-file\',\'' + esc(f.id) + '\')">بحث هنا</button>' +
                 '<button type="button" class="btn btn-danger btn-sm" onclick="appRun(\'delete-file\',\'' + esc(f.id) + '\')">حذف</button>' +
@@ -1390,48 +1375,25 @@
         (function (file) {
           var reader = new FileReader();
           reader.onload = function () {
-            var rawTxt = typeof reader.result === 'string' ? reader.result : '';
-            var cleanedTxt = rawTxt.replace(/\u0000/g, '').trim();
+            var txt = typeof reader.result === 'string' ? reader.result : '';
             var ext = file.name.indexOf('.') > -1 ? file.name.split('.').pop().toUpperCase() : 'FILE';
             state.files.unshift({
               id: uid('f'),
               name: file.name,
               ext: ext,
-              sizeKB: Math.max(1, Math.round((file.size || cleanedTxt.length) / 1024)),
-              content: cleanedTxt || '[ملف فارغ أو غير نصي]'
+              sizeKB: Math.max(1, Math.round((file.size || txt.length) / 1024)),
+              content: txt || '[ملف مرفوع]'
             });
             persist();
             renderFiles();
             notify('تم رفع الملف: ' + file.name);
-            var qEl = document.getElementById('searchQueryInput');
-            if (qEl && qEl.value.trim()) runSearch(false);
           };
-          reader.readAsText(file, 'utf-8');
+          reader.readAsText(file);
         })(files[i]);
       }
     }
 
-    function highlightNormalizedMatch(rawLine, queryText) {
-      var safeLine = esc(rawLine);
-      var tokens = normalizeSearchText(queryText).split(/\s+/).filter(Boolean);
-      if (!tokens.length) return safeLine;
-      for (var t = 0; t < tokens.length; t++) {
-        var tok = tokens[t];
-        var pattern = tok.split('').map(function (ch) {
-          if (ch === 'ا') return '[اأإآٱ]';
-          if (ch === 'ه') return '[هة]';
-          if (ch === 'ي') return '[يىئ]';
-          if (ch === 'و') return '[وؤ]';
-          return escReg(ch);
-        }).join('[\\u064B-\\u065F\\u0670\\u0640\\s]*');
-        try {
-          safeLine = safeLine.replace(new RegExp('(' + pattern + ')', 'gi'), '<mark>$1</mark>');
-        } catch (e) {}
-      }
-      return safeLine;
-    }
-
-    function runSearch(showToast) {
+    function runSearch() {
       var qEl = document.getElementById('searchQueryInput');
       var fEl = document.getElementById('searchFileFilter');
       var sumEl = document.getElementById('searchSummary');
@@ -1446,47 +1408,18 @@
         return;
       }
 
-      if (!state.files.length) {
-        if (sumEl) sumEl.textContent = 'ارفع ملفًا أو أضف نصًا أولًا ليتم البحث فيه.';
-        if (resEl) resEl.innerHTML = '<div class="match-card">لا توجد ملفات أو نصوص مضافة في الفهرس حاليًا.</div>';
-        lastMatches = [];
-        return;
-      }
-
       var targets = fid === 'ALL' ? state.files : state.files.filter(function (f) { return f.id === fid; });
       var matches = [];
-      var normQuery = normalizeSearchText(q);
-      var queryTokens = normQuery.split(/\s+/).filter(Boolean);
+      var lq = q.toLowerCase();
 
       for (var i = 0; i < targets.length; i++) {
-        var rawContent = String(targets[i].content || '');
-        var lines = rawContent.split(/\r?\n/);
-        var matchedInLines = false;
-
+        var lines = String(targets[i].content || '').split(/\r?\n/);
         for (var j = 0; j < lines.length; j++) {
-          var lineTrimmed = lines[j].trim();
-          if (!lineTrimmed) continue;
-          var normLine = normalizeSearchText(lineTrimmed);
-          var allFound = queryTokens.every(function (tk) {
-            return normLine.indexOf(tk) > -1;
-          });
-          if (allFound) {
-            matchedInLines = true;
+          if (lines[j].toLowerCase().indexOf(lq) > -1) {
             matches.push({
               fileName: targets[i].name,
               lineNumber: j + 1,
-              text: lineTrimmed
-            });
-          }
-        }
-
-        if (!matchedInLines) {
-          var normName = normalizeSearchText(targets[i].name);
-          if (queryTokens.every(function (tk) { return normName.indexOf(tk) > -1; })) {
-            matches.push({
-              fileName: targets[i].name,
-              lineNumber: 1,
-              text: 'مطابقة في اسم الملف: ' + targets[i].name
+              text: lines[j].trim()
             });
           }
         }
@@ -1497,23 +1430,23 @@
       if (!resEl) return;
 
       if (!matches.length) {
-        resEl.innerHTML = '<div class="match-card">لم يتم العثور على "' + esc(q) + '" في الملفات المحددة. تأكد من رفع ملف نصي/CSV/JSON أو التحقق من الكلمة.</div>';
-        if (showToast !== false) notify('لا توجد نتائج مطابقة للكلمة المدخلة.');
+        resEl.innerHTML = '<div class="match-card">لا توجد نتائج مطابقة.</div>';
         return;
       }
 
+      var re = new RegExp('(' + escReg(q) + ')', 'gi');
       var out = '';
-      for (var m = 0; m < Math.min(matches.length, 40); m++) {
+      for (var m = 0; m < Math.min(matches.length, 30); m++) {
         out += '<div class="match-card">' +
           '<div class="btn-row" style="justify-content:space-between;margin-bottom:6px;">' +
             '<span class="file-meta"><strong>' + esc(matches[m].fileName) + '</strong> — سطر ' + matches[m].lineNumber + '</span>' +
             '<button type="button" class="btn btn-warning btn-sm" onclick="appRun(\'alert-match\',' + m + ')">إرسال كتنبيه</button>' +
           '</div>' +
-          '<div>' + highlightNormalizedMatch(matches[m].text, q) + '</div>' +
+          '<div>' + esc(matches[m].text).replace(re, '<mark>$1</mark>') + '</div>' +
         '</div>';
       }
       resEl.innerHTML = out;
-      if (showToast !== false) notify('اكتمل البحث: ' + matches.length + ' نتيجة.');
+      notify('اكتمل البحث: ' + matches.length + ' نتيجة.');
     }
 
     function sendEmail(payload, cb) {
@@ -1886,8 +1819,6 @@
         persist();
         renderFiles();
         notify('تمت إضافة النص إلى الفهرس.');
-        var sqLive = document.getElementById('searchQueryInput');
-        if (sqLive && sqLive.value.trim()) runSearch(false);
       } else if (act === 'clear-files') {
         state.files = [];
         lastMatches = [];
@@ -1902,10 +1833,7 @@
         var sf = document.getElementById('searchFileFilter');
         var sq = document.getElementById('searchQueryInput');
         if (sf && arg) sf.value = arg;
-        if (sq) {
-          sq.focus();
-          if (sq.value.trim()) runSearch(false);
-        }
+        if (sq) sq.focus();
         notify('تم تحديد الملف للبحث فيه.');
       } else if (act === 'delete-file') {
         state.files = state.files.filter(function (f) { return f.id !== arg; });
@@ -1913,9 +1841,7 @@
         renderFiles();
         notify('تم حذف الملف.');
       } else if (act === 'run-search') {
-        runSearch(true);
-      } else if (act === 'live-search') {
-        runSearch(false);
+        runSearch();
       } else if (act === 'reset-search') {
         var sq2 = document.getElementById('searchQueryInput');
         var sf2 = document.getElementById('searchFileFilter');
