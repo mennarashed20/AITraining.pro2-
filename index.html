@@ -412,6 +412,16 @@
       color: var(--accent);
     }
 
+    .badge-warn {
+      background: rgba(245, 158, 11, 0.2);
+      color: #f59e0b;
+    }
+
+    .badge-ok {
+      background: rgba(16, 185, 129, 0.2);
+      color: #10b981;
+    }
+
     .theme-selector {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -565,7 +575,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-width: 360px;
+      max-width: 380px;
     }
 
     .toast {
@@ -610,7 +620,7 @@
         <div class="brand-logo" aria-hidden="true">ذ</div>
         <div>
           <h1 class="brand-title">مُنسّق المعرفة والتقارير الذكي</h1>
-          <p class="brand-sub">عرض تقديمي متكامل + تصدير مستقل PDF, Word, PPT, PPTX, JSON</p>
+          <p class="brand-sub">تنزيل البريزينتيشن PDF أو Word + إرسال فعلي عبر EmailJS أو API</p>
         </div>
       </div>
 
@@ -630,8 +640,8 @@
 
   <div style="padding-inline: 20px;">
     <div class="status-banner" role="status">
-      <span id="liveStatusText">النظام جاهز — يمكنك إنشاء عرض تقديمي وتشغيله وتنزيله بأي صيغة مستقلة.</span>
-      <span id="storageModeBadge" class="badge">جاري فحص التخزين...</span>
+      <span id="liveStatusText">النظام جاهز — يمكنك تنزيل البريزينتيشن PDF أو Word وإعداد الإرسال الفعلي للبريد.</span>
+      <span id="mailGatewayBadge" class="badge badge-warn">حالة البريد: محاكاة (أضف مفاتيح EmailJS أو API للإرسال الفعلي)</span>
     </div>
   </div>
 
@@ -653,17 +663,17 @@
       </div>
       <div class="kpi-card">
         <div>
-          <span class="kpi-label">التنبيهات المرسلة</span>
+          <span class="kpi-label">التنبيهات والتقارير</span>
           <span id="kpiLogs" class="kpi-value">0</span>
         </div>
-        <span class="kpi-pill">EmailJS / API</span>
+        <span class="kpi-pill">سجل الإرسال</span>
       </div>
       <div class="kpi-card">
         <div>
           <span class="kpi-label">شرائح العرض</span>
           <span id="kpiSlides" class="kpi-value">0</span>
         </div>
-        <span class="kpi-pill">PDF / Word / PPT / PPTX</span>
+        <span class="kpi-pill">PDF / Word</span>
       </div>
     </section>
 
@@ -792,8 +802,8 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">إرسال تقرير أو تنبيه لإيميل معين</h2>
-              <p class="card-desc">أرسل معلومة أو تنبيهًا خاصًا بمستلم محدد</p>
+              <h2 class="card-title">إرسال تقرير أو شيت أو تنبيه لإيميل فعلي</h2>
+              <p class="card-desc">يُرسل فعليًا عند ضبط EmailJS أو Backend API، أو يفتح تطبيق بريدك عبر mailto</p>
             </div>
             <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('fill-top-match')">جلب آخر نتيجة بحث</button>
           </div>
@@ -801,28 +811,29 @@
           <form id="directMailForm" onsubmit="event.preventDefault(); appRun('send-direct-mail');">
             <div class="form-grid">
               <div class="field">
-                <label for="mailRecipient">إيميل المستلم</label>
-                <input type="email" id="mailRecipient" required placeholder="target@example.com" />
+                <label for="mailRecipient">إيميل المستلم الفعلي</label>
+                <input type="email" id="mailRecipient" required placeholder="name@example.com" />
               </div>
               <div class="field">
-                <label for="mailMode">نوع الرسالة</label>
+                <label for="mailMode">نوع الإرسال</label>
                 <select id="mailMode">
-                  <option value="تقرير مخصص">تقرير مخصص</option>
-                  <option value="تنبيه عاجل">تنبيه عاجل</option>
-                  <option value="ملخص شيت">ملخص شيت</option>
+                  <option value="تقرير (Report)">تقرير (Report)</option>
+                  <option value="شيت (Sheet)">شيت (Sheet)</option>
+                  <option value="رسالة تنبيه (Alert)">رسالة تنبيه (Alert)</option>
                 </select>
               </div>
             </div>
             <div class="field">
               <label for="mailSubject">العنوان</label>
-              <input type="text" id="mailSubject" required placeholder="عنوان التقرير أو التنبيه" />
+              <input type="text" id="mailSubject" required placeholder="عنوان التقرير أو الشيت أو التنبيه" />
             </div>
             <div class="field">
-              <label for="mailMessage">نص التقرير أو المعلومة التي تهمه</label>
-              <textarea id="mailMessage" required placeholder="اكتب تفاصيل التقرير أو التنبيه..."></textarea>
+              <label for="mailMessage">نص التقرير أو الشيت أو التنبيه</label>
+              <textarea id="mailMessage" required placeholder="اكتب تفاصيل التقرير أو بيانات الشيت أو نص التنبيه..."></textarea>
             </div>
             <div class="btn-row">
-              <button type="submit" class="btn btn-primary">إرسال الآن</button>
+              <button type="submit" class="btn btn-primary">إرسال فعلي الآن</button>
+              <button type="button" class="btn btn-success" onclick="appRun('open-mailto')">فتح في تطبيق البريد (mailto)</button>
               <button type="button" class="btn btn-secondary" onclick="appRun('preview-mail')">معاينة</button>
               <button type="button" class="btn btn-secondary" onclick="appRun('clear-mail-form')">تفريغ</button>
             </div>
@@ -842,7 +853,7 @@
                     <th>النوع</th>
                     <th>إلى</th>
                     <th>العنوان</th>
-                    <th>القناة</th>
+                    <th>الحالة / القناة</th>
                     <th>حذف</th>
                   </tr>
                 </thead>
@@ -860,8 +871,8 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">إعداد الشرائح وعرضها وتنزيلها</h2>
-              <p class="card-desc">أضف صورة وكلامًا لكل شريحة، اعرضها بملء الشاشة، ونزّلها كـ PDF أو Word أو PPT أو PPTX أو JSON</p>
+              <h2 class="card-title">إعداد البريزينتيشن وتنزيله PDF أو Word</h2>
+              <p class="card-desc">عدّل الشرائح والصور، اعرضها بملء الشاشة، ونزّلها كـ PDF أو Word مباشرة</p>
             </div>
           </div>
 
@@ -918,29 +929,12 @@
           </div>
 
           <div class="field" style="background: var(--bg-elevated); padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border);">
-            <label style="margin-bottom: 6px;">تشغيل العرض وتنزيل البريزينتيشن بصيغة مستقلة:</label>
+            <label style="margin-bottom: 6px;">عرض البريزينتيشن وتنزيله PDF أو Word:</label>
             <div class="btn-row">
               <button type="button" class="btn btn-primary" onclick="appRun('open-presenter')">عرض البريزينتيشن</button>
               <button type="button" class="btn btn-success" onclick="appRun('export-pdf')">تنزيل PDF</button>
               <button type="button" class="btn btn-secondary" onclick="appRun('export-word')">تنزيل Word (.doc)</button>
-              <button type="button" class="btn btn-warning" onclick="appRun('export-ppt')">تنزيل PPT (.ppt)</button>
-              <button type="button" class="btn btn-primary" onclick="appRun('export-pptx')">تنزيل PPTX (.pptx)</button>
             </div>
-          </div>
-
-          <div class="btn-row" style="margin-bottom: 12px;">
-            <button type="button" class="btn btn-secondary" onclick="appRun('export-json')">تنزيل JSON</button>
-            <button type="button" class="btn btn-warning" onclick="appRun('import-json-pick')">استيراد JSON للتعديل</button>
-          </div>
-          <input type="file" id="importJsonInput" accept=".json,application/json" hidden onchange="appHandleImportJson(this.files); this.value='';" />
-
-          <div class="field">
-            <label for="jsonRawEditor">محرر JSON للتعديل المباشر</label>
-            <textarea id="jsonRawEditor" style="direction: ltr; text-align: left; min-height: 110px;"></textarea>
-          </div>
-          <div class="btn-row">
-            <button type="button" class="btn btn-secondary" onclick="appRun('apply-json-editor')">تطبيق JSON</button>
-            <button type="button" class="btn btn-secondary" onclick="appRun('sync-json-editor')">تحديث نص JSON</button>
           </div>
         </div>
 
@@ -980,48 +974,48 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">ربط الإيميلات بـ EmailJS أو Backend</h2>
-              <p class="card-desc">يعمل في وضع المحاكاة الفورية تلقائيًا حتى تضيف مفاتيحك أو رابط الـ API</p>
+              <h2 class="card-title">تفعيل الإرسال الفعلي للبريد (EmailJS أو Backend API)</h2>
+              <p class="card-desc">أدخل بيانات EmailJS أو رابط Backend API لإرسال الرسائل فعليًا إلى أي بريد إلكتروني</p>
             </div>
           </div>
 
           <form id="integrationForm" onsubmit="event.preventDefault(); appRun('save-integration');">
             <div class="field">
               <label for="deliveryProvider">قناة الإرسال</label>
-              <select id="deliveryProvider">
+              <select id="deliveryProvider" onchange="appRun('provider-changed', this.value)">
                 <option value="auto">تلقائي (EmailJS ثم Backend ثم محاكاة)</option>
-                <option value="emailjs">EmailJS</option>
-                <option value="backend">Backend API</option>
-                <option value="simulation">محاكاة فورية</option>
+                <option value="emailjs">EmailJS (إرسال فعلي من المتصفح)</option>
+                <option value="backend">Backend API / خادم بريد (إرسال فعلي)</option>
+                <option value="simulation">محاكاة فقط (بدون إرسال فعلي)</option>
               </select>
             </div>
             <div class="form-grid">
               <div class="field">
                 <label for="emailjsPublicKey">EmailJS Public Key</label>
-                <input type="text" id="emailjsPublicKey" />
+                <input type="text" id="emailjsPublicKey" placeholder="مثال: user_xxxxxxxxxx" />
               </div>
               <div class="field">
                 <label for="emailjsServiceId">EmailJS Service ID</label>
-                <input type="text" id="emailjsServiceId" />
+                <input type="text" id="emailjsServiceId" placeholder="مثال: service_xxxxxxx" />
               </div>
               <div class="field">
                 <label for="emailjsTemplateId">EmailJS Template ID</label>
-                <input type="text" id="emailjsTemplateId" />
+                <input type="text" id="emailjsTemplateId" placeholder="مثال: template_xxxxxxx" />
               </div>
             </div>
             <div class="form-grid">
               <div class="field">
                 <label for="backendEndpointUrl">Backend Endpoint URL</label>
-                <input type="url" id="backendEndpointUrl" placeholder="https://example.com/api/send" />
+                <input type="url" id="backendEndpointUrl" placeholder="https://your-domain.com/api/send-email" />
               </div>
               <div class="field">
-                <label for="backendAuthToken">Bearer Token (اختياري)</label>
-                <input type="text" id="backendAuthToken" />
+                <label for="backendAuthToken">Bearer Token / API Key (اختياري)</label>
+                <input type="text" id="backendAuthToken" placeholder="Bearer ..." />
               </div>
             </div>
             <div class="btn-row">
               <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
-              <button type="button" class="btn btn-secondary" onclick="appRun('test-connection')">اختبار الإرسال</button>
+              <button type="button" class="btn btn-success" onclick="appRun('test-connection')">اختبار الإرسال</button>
             </div>
           </form>
         </div>
@@ -1055,21 +1049,19 @@
         <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('prev-slide')">السابقة</button>
         <span id="presenterCounter" class="kpi-pill">1 / 1</span>
         <button type="button" class="btn btn-primary btn-sm" onclick="appRun('next-slide')">التالية</button>
-        <button type="button" class="btn btn-success btn-sm" onclick="appRun('export-pdf')">PDF</button>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('export-word')">Word</button>
-        <button type="button" class="btn btn-warning btn-sm" onclick="appRun('export-ppt')">PPT</button>
-        <button type="button" class="btn btn-primary btn-sm" onclick="appRun('export-pptx')">PPTX</button>
+        <button type="button" class="btn btn-success btn-sm" onclick="appRun('export-pdf')">تنزيل PDF</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('export-word')">تنزيل Word</button>
         <button type="button" class="btn btn-danger btn-sm" onclick="appRun('close-presenter')">خروج</button>
       </div>
     </div>
     <div id="presenterStage" class="presenter-stage"></div>
-    <div class="file-meta">استخدم الأسهم للتنقل أو أزرار التنزيل المباشرة لكل صيغة أو زر الخروج</div>
+    <div class="file-meta">استخدم الأسهم للتنقل أو أزرار تنزيل PDF وWord أو زر الخروج</div>
   </div>
 
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <script>
-    var STORAGE_KEY = 'smart_knowledge_deck_formats_v4';
+    var STORAGE_KEY = 'smart_knowledge_deck_pdf_word_mail_v5';
     var memoryStore = null;
     var hasLocalStorage = false;
     var lastMatches = [];
@@ -1105,14 +1097,14 @@
         {
           id: 's1',
           title: 'نظرة عامة على المتابعة والتقارير',
-          text: '• رفع أي ملف والبحث الفوري عن أي معلومة بداخله.\n• جدولة الشيتات وإرسال تنبيهات موجهة لإيميلات محددة.',
+          text: '• رفع أي ملف والبحث الفوري عن أي معلومة بداخله.\n• جدولة الشيتات وإرسال تقارير وتنبيهات فعلية لبريد المستلم.',
           imageData: '',
           imageUrl: ''
         },
         {
           id: 's2',
-          title: 'عرض البريزينتيشن وتنزيله بصيغ متعددة',
-          text: '• تشغيل العرض بملء الشاشة وتخصيص القوالب والصور.\n• تنزيل العرض كـ PDF أو Word أو PPT أو PPTX أو JSON.',
+          title: 'عرض البريزينتيشن وتنزيله PDF أو Word',
+          text: '• تشغيل العرض بملء الشاشة وتخصيص القوالب والصور.\n• تنزيل العرض التقديمي مباشرة بصيغة PDF أو Word (.doc).',
           imageData: '',
           imageUrl: ''
         }
@@ -1179,7 +1171,7 @@
       box.appendChild(item);
       setTimeout(function () {
         if (item && item.parentNode) item.parentNode.removeChild(item);
-      }, 3200);
+      }, 3600);
     }
 
     function persist() {
@@ -1191,19 +1183,10 @@
 
     function esc(s) {
       return String(s || '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"');
-    }
-
-    function escXml(s) {
-      return String(s || '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function escReg(s) {
@@ -1219,6 +1202,39 @@
       return raw.replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, '_') || 'presentation';
     }
 
+    function hasEmailJSConfig(cfg) {
+      return !!(cfg && cfg.emailjsPublicKey && cfg.emailjsServiceId && cfg.emailjsTemplateId);
+    }
+
+    function hasBackendConfig(cfg) {
+      return !!(cfg && cfg.backendUrl);
+    }
+
+    function updateMailGatewayBadge() {
+      var badge = document.getElementById('mailGatewayBadge');
+      if (!badge) return;
+      var cfg = state.integration || {};
+      var provider = cfg.provider || 'auto';
+
+      if (provider === 'simulation') {
+        badge.className = 'badge badge-warn';
+        badge.textContent = 'حالة البريد: محاكاة فقط (لن يصل بريد فعلي)';
+        return;
+      }
+      if ((provider === 'emailjs' || provider === 'auto') && hasEmailJSConfig(cfg)) {
+        badge.className = 'badge badge-ok';
+        badge.textContent = 'حالة البريد: EmailJS مفعّل للإرسال الفعلي';
+        return;
+      }
+      if ((provider === 'backend' || provider === 'auto') && hasBackendConfig(cfg)) {
+        badge.className = 'badge badge-ok';
+        badge.textContent = 'حالة البريد: Backend API مفعّل للإرسال الفعلي';
+        return;
+      }
+      badge.className = 'badge badge-warn';
+      badge.textContent = 'حالة البريد: محاكاة (أضف مفاتيح EmailJS أو API للإرسال الفعلي)';
+    }
+
     function updateKPIs() {
       var a = document.getElementById('kpiFiles');
       var b = document.getElementById('kpiSchedules');
@@ -1228,6 +1244,7 @@
       if (b) b.textContent = state.schedules.length;
       if (c) c.textContent = state.mailLogs.length;
       if (d) d.textContent = state.deck.slides.length;
+      updateMailGatewayBadge();
     }
 
     function applyTheme() {
@@ -1269,7 +1286,7 @@
 
     function downloadTextFile(filename, content, mime) {
       try {
-        triggerBlobDownload(filename, new Blob([content], { type: mime || 'application/json;charset=utf-8' }), mime);
+        triggerBlobDownload(filename, new Blob([content], { type: mime || 'application/octet-stream;charset=utf-8' }), mime);
       } catch (e) {
         var out = document.getElementById('fallbackOutputBox');
         if (out) {
@@ -1280,7 +1297,6 @@
       }
     }
 
-    /* Word (.doc) & PPT (.ppt) Generators */
     function exportAsWordDoc() {
       var deck = state.deck;
       var slidesHtml = '';
@@ -1303,301 +1319,6 @@
       downloadTextFile(safeBaseFileName() + '.doc', '\ufeff' + docHtml, 'application/msword;charset=utf-8');
     }
 
-    function exportAsLegacyPPT() {
-      var deck = state.deck;
-      var slidesHtml = '';
-      for (var i = 0; i < deck.slides.length; i++) {
-        var s = deck.slides[i];
-        var img = s.imageData || s.imageUrl || '';
-        slidesHtml += '<div style="page-break-after:always;border:2px solid #0f172a;padding:28px;margin-bottom:16px;background:#f8fafc;color:#0f172a;">' +
-          '<div style="font-size:12pt;color:#0284c7;font-weight:bold;">شريحة ' + (i + 1) + ' / ' + deck.slides.length + '</div>' +
-          '<h2 style="font-size:22pt;margin:8px 0 14px;">' + esc(s.title || '') + '</h2>' +
-          '<p style="font-size:14pt;white-space:pre-line;line-height:1.6;">' + esc(s.text || '') + '</p>' +
-          (img ? '<div style="margin-top:14px;"><img src="' + esc(img) + '" style="max-width:420px;height:auto;" /></div>' : '') +
-          '</div>';
-      }
-      var pptHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:p="urn:schemas-microsoft-com:office:powerpoint" xmlns="http://www.w3.org/TR/REC-html40" dir="rtl" lang="ar">' +
-        '<head><meta charset="utf-8"><title>' + esc(deck.title || 'عرض تقديمي') + '</title></head>' +
-        '<body style="font-family:Tahoma,Arial,sans-serif;direction:rtl;text-align:right;">' +
-        slidesHtml +
-        '</body></html>';
-      downloadTextFile(safeBaseFileName() + '.ppt', '\ufeff' + pptHtml, 'application/vnd.ms-powerpoint;charset=utf-8');
-    }
-
-    /* Pure-JS ZIP Builder for Real .pptx Package */
-    var crcTable = (function () {
-      var table = new Uint32Array(256);
-      for (var n = 0; n < 256; n++) {
-        var c = n;
-        for (var k = 0; k < 8; k++) {
-          c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
-        }
-        table[n] = c >>> 0;
-      }
-      return table;
-    })();
-
-    function crc32Bytes(bytes) {
-      var crc = 0xffffffff;
-      for (var i = 0; i < bytes.length; i++) {
-        crc = crcTable[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
-      }
-      return (crc ^ 0xffffffff) >>> 0;
-    }
-
-    function encodeUtf8(str) {
-      if (window.TextEncoder) {
-        return new TextEncoder().encode(str);
-      }
-      var utf8 = unescape(encodeURIComponent(str));
-      var arr = new Uint8Array(utf8.length);
-      for (var i = 0; i < utf8.length; i++) arr[i] = utf8.charCodeAt(i);
-      return arr;
-    }
-
-    function buildZipBlob(entries) {
-      var localChunks = [];
-      var centralChunks = [];
-      var offset = 0;
-
-      for (var i = 0; i < entries.length; i++) {
-        var nameBytes = encodeUtf8(entries[i].name);
-        var dataBytes = entries[i].data instanceof Uint8Array ? entries[i].data : encodeUtf8(String(entries[i].data || ''));
-        var crc = crc32Bytes(dataBytes);
-
-        var localHeader = new Uint8Array(30 + nameBytes.length);
-        var lv = new DataView(localHeader.buffer);
-        lv.setUint32(0, 0x04034b50, true);
-        lv.setUint16(4, 20, true);
-        lv.setUint16(6, 0x0800, true);
-        lv.setUint16(8, 0, true);
-        lv.setUint16(10, 0, true);
-        lv.setUint16(12, 0, true);
-        lv.setUint32(14, crc, true);
-        lv.setUint32(18, dataBytes.length, true);
-        lv.setUint32(22, dataBytes.length, true);
-        lv.setUint16(26, nameBytes.length, true);
-        lv.setUint16(28, 0, true);
-        localHeader.set(nameBytes, 30);
-
-        localChunks.push(localHeader, dataBytes);
-
-        var centralHeader = new Uint8Array(46 + nameBytes.length);
-        var cv = new DataView(centralHeader.buffer);
-        cv.setUint32(0, 0x02014b50, true);
-        cv.setUint16(4, 20, true);
-        cv.setUint16(6, 20, true);
-        cv.setUint16(8, 0x0800, true);
-        cv.setUint16(10, 0, true);
-        cv.setUint16(12, 0, true);
-        cv.setUint16(14, 0, true);
-        cv.setUint32(16, crc, true);
-        cv.setUint32(20, dataBytes.length, true);
-        cv.setUint32(24, dataBytes.length, true);
-        cv.setUint16(28, nameBytes.length, true);
-        cv.setUint16(30, 0, true);
-        cv.setUint16(32, 0, true);
-        cv.setUint16(34, 0, true);
-        cv.setUint16(36, 0, true);
-        cv.setUint32(38, 0, true);
-        cv.setUint32(42, offset, true);
-        centralHeader.set(nameBytes, 46);
-
-        centralChunks.push(centralHeader);
-        offset += localHeader.length + dataBytes.length;
-      }
-
-      var centralSize = 0;
-      for (var c = 0; c < centralChunks.length; c++) centralSize += centralChunks[c].length;
-
-      var eocd = new Uint8Array(22);
-      var ev = new DataView(eocd.buffer);
-      ev.setUint32(0, 0x06054b50, true);
-      ev.setUint16(4, 0, true);
-      ev.setUint16(6, 0, true);
-      ev.setUint16(8, entries.length, true);
-      ev.setUint16(10, entries.length, true);
-      ev.setUint32(12, centralSize, true);
-      ev.setUint32(16, offset, true);
-      ev.setUint16(20, 0, true);
-
-      return new Blob(localChunks.concat(centralChunks, [eocd]), {
-        type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-      });
-    }
-
-    function parseDataUrlImage(dataUrl) {
-      if (!dataUrl || typeof dataUrl !== 'string') return null;
-      var match = dataUrl.match(/^data:image\/(png|jpeg|jpg|gif|webp);base64,(.+)$/i);
-      if (!match) return null;
-      var rawFmt = match[1].toLowerCase();
-      var ext = rawFmt === 'jpeg' ? 'jpg' : rawFmt;
-      var mime = ext === 'jpg' ? 'image/jpeg' : ('image/' + ext);
-      try {
-        var bin = atob(match[2]);
-        var bytes = new Uint8Array(bin.length);
-        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        return { ext: ext, mime: mime, bytes: bytes };
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function exportAsPPTX() {
-      var slides = state.deck.slides || defaultSlides();
-      var entries = [];
-      var mediaOverrides = [];
-      var mediaExtSet = {};
-      var slideIdEntries = [];
-      var slideRelEntries = [];
-
-      entries.push({
-        name: '[Content_Types].xml',
-        data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-          '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
-          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
-          '<Default Extension="xml" ContentType="application/xml"/>' +
-          '<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>' +
-          '<Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>' +
-          '<Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>' +
-          '<Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>'
-      });
-
-      for (var i = 0; i < slides.length; i++) {
-        var idx = i + 1;
-        var s = slides[i];
-        var parsedImg = parseDataUrlImage(s.imageData);
-        var relsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
-          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>';
-
-        var picXml = '';
-        if (parsedImg) {
-          var mediaName = 'media/image' + idx + '.' + parsedImg.ext;
-          entries.push({ name: 'ppt/' + mediaName, data: parsedImg.bytes });
-          mediaExtSet[parsedImg.ext] = parsedImg.mime;
-          relsXml += '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../' + mediaName + '"/>';
-          picXml = '<p:pic>' +
-            '<p:nvPicPr><p:cNvPr id="' + (10 + idx) + '" name="Picture ' + idx + '"/><p:cNvPicPr/><p:nvPr/></p:nvPicPr>' +
-            '<p:blipFill><a:blip r:embed="rId2"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>' +
-            '<p:spPr><a:xfrm><a:off x="6858000" y="1371600"/><a:ext cx="4572000" cy="3429000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>' +
-            '</p:pic>';
-        }
-        relsXml += '</Relationships>';
-
-        var lines = String(s.text || '').split(/\r?\n/);
-        var parasXml = '';
-        for (var pIdx = 0; pIdx < lines.length; pIdx++) {
-          parasXml += '<a:p><a:pPr algn="r" rtl="1"/><a:r><a:rPr lang="ar-SA" sz="1800" dirty="0"/><a:t>' + escXml(lines[pIdx]) + '</a:t></a:r></a:p>';
-        }
-
-        var slideXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-          '<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">' +
-          '<p:cSld><p:spTree>' +
-          '<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>' +
-          '<p:grpSpPr/>' +
-          '<p:sp>' +
-            '<p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>' +
-            '<p:spPr><a:xfrm><a:off x="914400" y="685800"/><a:ext cx="10515600" cy="914400"/></a:xfrm></p:spPr>' +
-            '<p:txBody><a:bodyPr rtlCol="1"/><a:lstStyle/><a:p><a:pPr algn="r" rtl="1"/><a:r><a:rPr lang="ar-SA" sz="2800" b="1" dirty="0"/><a:t>' + escXml(s.title || ('شريحة ' + idx)) + '</a:t></a:r></a:p></p:txBody>' +
-          '</p:sp>' +
-          '<p:sp>' +
-            '<p:nvSpPr><p:cNvPr id="3" name="Content"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>' +
-            '<p:spPr><a:xfrm><a:off x="914400" y="1828800"/><a:ext cx="5486400" cy="4114800"/></a:xfrm></p:spPr>' +
-            '<p:txBody><a:bodyPr rtlCol="1"/><a:lstStyle/>' + parasXml + '</p:txBody>' +
-          '</p:sp>' +
-          picXml +
-          '</p:spTree></p:cSld>' +
-          '<p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr>' +
-          '</p:sld>';
-
-        entries.push({ name: 'ppt/slides/slide' + idx + '.xml', data: slideXml });
-        entries.push({ name: 'ppt/slides/_rels/slide' + idx + '.xml.rels', data: relsXml });
-        mediaOverrides.push('<Override PartName="/ppt/slides/slide' + idx + '.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>');
-        slideIdEntries.push('<p:sldId id="' + (255 + idx) + '" r:id="rId' + idx + '"/>');
-        slideRelEntries.push('<Relationship Id="rId' + idx + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide' + idx + '.xml"/>');
-      }
-
-      var extraDefaults = '';
-      Object.keys(mediaExtSet).forEach(function (extKey) {
-        extraDefaults += '<Default Extension="' + extKey + '" ContentType="' + mediaExtSet[extKey] + '"/>';
-      });
-
-      entries[0].data = entries[0].data + extraDefaults + mediaOverrides.join('') + '</Types>';
-
-      entries.push({
-        name: '_rels/.rels',
-        data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
-          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/>' +
-          '</Relationships>'
-      });
-
-      var nextRelNum = slides.length + 1;
-      entries.push({
-        name: 'ppt/_rels/presentation.xml.rels',
-        data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
-          slideRelEntries.join('') +
-          '<Relationship Id="rId' + nextRelNum + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/>' +
-          '<Relationship Id="rId' + (nextRelNum + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>' +
-          '</Relationships>'
-      });
-
-      entries.push({
-        name: 'ppt/presentation.xml',
-        data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-          '<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" rtl="1">' +
-          '<p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId' + nextRelNum + '"/></p:sldMasterIdLst>' +
-          '<p:sldIdLst>' + slideIdEntries.join('') + '</p:sldIdLst>' +
-          '<p:sldSz cx="12192000" cy="6858000" type="screen16x9"/>' +
-          '<p:notesSz cx="6858000" cy="9144000"/>' +
-          '</p:presentation>'
-      });
-
-      entries.push({
-        name: 'ppt/slideLayouts/slideLayout1.xml',
-        data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-          '<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="blank" preserve="1">' +
-          '<p:cSld name="Blank"><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:spTree></p:cSld>' +
-          '<p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr>' +
-          '</p:sldLayout>'
-      });
-
-      entries.push({
-        name: 'ppt/slideMasters/slideMaster1.xml',
-        data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-          '<p:sldMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">' +
-          '<p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:spTree></p:cSld>' +
-          '<p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>' +
-          '<p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst>' +
-          '</p:sldMaster>'
-      });
-
-      entries.push({
-        name: 'ppt/slideMasters/_rels/slideMaster1.xml.rels',
-        data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
-          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>' +
-          '</Relationships>'
-      });
-
-      entries.push({
-        name: 'ppt/theme/theme1.xml',
-        data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-          '<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Office Theme">' +
-          '<a:themeElements>' +
-          '<a:clrScheme name="Office"><a:dk1><a:srgbClr val="0F172A"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="1E293B"/></a:dk2><a:lt2><a:srgbClr val="F1F5F9"/></a:lt2><a:accent1><a:srgbClr val="0EA5E9"/></a:accent1><a:accent2><a:srgbClr val="10B981"/></a:accent2><a:accent3><a:srgbClr val="F59E0B"/></a:accent3><a:accent4><a:srgbClr val="EF4444"/></a:accent4><a:accent5><a:srgbClr val="0284C7"/></a:accent5><a:accent6><a:srgbClr val="0D9488"/></a:accent6><a:hlink><a:srgbClr val="0284C7"/></a:hlink><a:folHlink><a:srgbClr val="0369A1"/></a:folHlink></a:clrScheme>' +
-          '<a:fontScheme name="Office"><a:majorFont><a:latin typeface="Arial"/><a:ea typeface="Arial"/><a:cs typeface="Tahoma"/></a:majorFont><a:minorFont><a:latin typeface="Arial"/><a:ea typeface="Arial"/><a:cs typeface="Tahoma"/></a:minorFont></a:fontScheme>' +
-          '<a:fmtScheme name="Office"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst><a:lnStyleLst><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst></a:fmtScheme>' +
-          '</a:themeElements>' +
-          '</a:theme>'
-      });
-
-      var zipBlob = buildZipBlob(entries);
-      triggerBlobDownload(safeBaseFileName() + '.pptx', zipBlob, zipBlob.type);
-    }
-
     function exportAsPDF() {
       var printDeck = document.getElementById('printSlidesDeck');
       if (printDeck) {
@@ -1611,7 +1332,7 @@
       }
       try {
         window.print();
-        notify('تم فتح نافذة الطباعة/الحفظ — اختر "Save as PDF" لتنزيل ملف PDF.');
+        notify('تم فتح نافذة الطباعة/الحفظ — اختر "Save as PDF" لتنزيل العرض بصيغة PDF.');
       } catch (e) {
         notify('تعذّر فتح نافذة الطباعة تلقائيًا؛ استخدم Ctrl+P أو Cmd+P.');
       }
@@ -1732,21 +1453,22 @@
       var cfg = state.integration || {};
       var provider = cfg.provider || 'auto';
 
-      function finish(channel) {
+      function recordLog(channelLabel, isReal) {
         state.mailLogs.unshift({
           id: uid('lg'),
           to: payload.to,
           mode: payload.mode,
           subject: payload.subject,
           message: payload.message,
-          channel: channel
+          channel: channelLabel,
+          isReal: !!isReal
         });
         persist();
         renderSchedulesAndLogs();
-        if (cb) cb(channel);
+        if (cb) cb(channelLabel, !!isReal);
       }
 
-      if ((provider === 'emailjs' || provider === 'auto') && cfg.emailjsPublicKey && cfg.emailjsServiceId && cfg.emailjsTemplateId && window.fetch) {
+      if ((provider === 'emailjs' || provider === 'auto') && hasEmailJSConfig(cfg) && window.fetch) {
         fetch('https://api.emailjs.com/api/v1.0/email/send', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -1757,34 +1479,80 @@
             template_id: cfg.emailjsTemplateId,
             template_params: {
               to_email: payload.to,
+              recipient: payload.to,
+              mode: payload.mode,
               subject: '[' + payload.mode + '] ' + payload.subject,
               message: payload.message
             }
           })
         }).then(function (r) {
-          finish(r.ok ? 'EmailJS' : 'محاكاة (تحقق من مفاتيح EmailJS)');
-        }).catch(function () {
-          finish('محاكاة فورية');
+          if (r.ok) {
+            recordLog('EmailJS (إرسال فعلي)', true);
+          } else {
+            r.text().then(function (errTxt) {
+              recordLog('فشل EmailJS (' + r.status + (errTxt ? ': ' + errTxt.slice(0, 50) : '') + ')', false);
+            }).catch(function () {
+              recordLog('فشل EmailJS (' + r.status + ')', false);
+            });
+          }
+        }).catch(function (err) {
+          recordLog('خطأ شبكة في EmailJS (' + ((err && err.message) || 'تعذّر الاتصال') + ')', false);
         });
         return;
       }
 
-      if ((provider === 'backend' || provider === 'auto') && cfg.backendUrl && window.fetch) {
+      if ((provider === 'backend' || provider === 'auto') && hasBackendConfig(cfg) && window.fetch) {
         var headers = { 'Content-Type': 'application/json' };
         if (cfg.backendToken) headers.Authorization = cfg.backendToken;
         fetch(cfg.backendUrl, {
           method: 'POST',
           headers: headers,
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            to: payload.to,
+            mode: payload.mode,
+            subject: payload.subject,
+            message: payload.message
+          })
         }).then(function (r) {
-          finish(r.ok ? 'Backend API' : 'محاكاة (تحقق من Backend)');
-        }).catch(function () {
-          finish('محاكاة فورية');
+          if (r.ok) {
+            recordLog('Backend API (إرسال فعلي)', true);
+          } else {
+            recordLog('فشل Backend API (' + r.status + ')', false);
+          }
+        }).catch(function (err) {
+          recordLog('خطأ شبكة في Backend API (' + ((err && err.message) || 'تعذّر الاتصال') + ')', false);
         });
         return;
       }
 
-      finish('محاكاة فورية');
+      recordLog('محاكاة فقط (لم يتم إرسال بريد فعلي)', false);
+    }
+
+    function openMailtoForPayload(payload) {
+      if (!payload || !payload.to) {
+        notify('اكتب إيميل المستلم أولًا.');
+        return;
+      }
+      var mailtoUrl = 'mailto:' + encodeURIComponent(payload.to) +
+        '?subject=' + encodeURIComponent('[' + payload.mode + '] ' + (payload.subject || '')) +
+        '&body=' + encodeURIComponent(payload.message || '');
+      try {
+        window.location.href = mailtoUrl;
+        state.mailLogs.unshift({
+          id: uid('lg'),
+          to: payload.to,
+          mode: payload.mode,
+          subject: payload.subject || 'بدون عنوان',
+          message: payload.message || '',
+          channel: 'تطبيق البريد (mailto)',
+          isReal: true
+        });
+        persist();
+        renderSchedulesAndLogs();
+        notify('تم فتح تطبيق البريد الإلكتروني للمرسل إليه: ' + payload.to);
+      } catch (e) {
+        notify('تعذّر فتح تطبيق البريد في هذا المتصفح.');
+      }
     }
 
     function renderSchedulesAndLogs() {
@@ -1818,11 +1586,12 @@
           var lHtml = '';
           for (var j = 0; j < state.mailLogs.length; j++) {
             var l = state.mailLogs[j];
+            var badgeCls = l.isReal ? 'badge badge-ok' : 'badge badge-warn';
             lHtml += '<tr>' +
               '<td><span class="badge">' + esc(l.mode) + '</span></td>' +
               '<td>' + esc(l.to) + '</td>' +
               '<td>' + esc(l.subject) + '</td>' +
-              '<td>' + esc(l.channel) + '</td>' +
+              '<td><span class="' + badgeCls + '">' + esc(l.channel) + '</span></td>' +
               '<td><button type="button" class="btn btn-danger btn-sm" onclick="appRun(\'delete-log\',\'' + esc(l.id) + '\')">حذف</button></td>' +
             '</tr>';
           }
@@ -1855,7 +1624,7 @@
         '<div class="slide-media-box">' + imgHtml + '</div></div>';
     }
 
-    function renderDeck(updateJsonText) {
+    function renderDeck() {
       var deck = state.deck;
       var sl = currentSlide();
       var total = deck.slides.length;
@@ -1917,13 +1686,6 @@
         thumbs.innerHTML = thHtml;
       }
 
-      if (updateJsonText !== false) {
-        var jEditor = document.getElementById('jsonRawEditor');
-        if (jEditor && document.activeElement !== jEditor) {
-          jEditor.value = JSON.stringify(state.deck, null, 2);
-        }
-      }
-
       var overlay = document.getElementById('presenterOverlay');
       if (overlay && overlay.classList.contains('open')) {
         var pTitleTop = document.getElementById('presenterDeckTitle');
@@ -1947,44 +1709,6 @@
         notify('تم إرفاق الصورة بالشريحة.');
       };
       r.readAsDataURL(files[0]);
-    }
-
-    function importDeckObject(parsed) {
-      var slidesArr = Array.isArray(parsed && parsed.slides) ? parsed.slides : (Array.isArray(parsed) ? parsed : null);
-      if (!slidesArr || !slidesArr.length) {
-        notify('ملف JSON يجب أن يحتوي على شرائح.');
-        return;
-      }
-      state.deck = {
-        title: (parsed && parsed.title) || state.deck.title || 'عرض مستورد',
-        theme: (parsed && parsed.theme) || state.deck.theme || 'theme-midnight',
-        currentIndex: 0,
-        slides: slidesArr.map(function (s, idx) {
-          return {
-            id: (s && s.id) || uid('sl'),
-            title: (s && s.title) || ('شريحة ' + (idx + 1)),
-            text: (s && s.text) || '',
-            imageData: (s && s.imageData) || '',
-            imageUrl: (s && s.imageUrl) || ''
-          };
-        })
-      };
-      persist();
-      renderDeck();
-      notify('تم استيراد الشرائح؛ يمكنك التعديل عليها الآن.');
-    }
-
-    function appHandleImportJson(files) {
-      if (!files || !files[0]) return;
-      var r = new FileReader();
-      r.onload = function () {
-        try {
-          importDeckObject(JSON.parse(String(r.result || '{}')));
-        } catch (err) {
-          notify('ملف JSON غير صالح.');
-        }
-      };
-      r.readAsText(files[0]);
     }
 
     function appHandleImportBackup(files) {
@@ -2044,17 +1768,7 @@
             email: 'manager@example.com',
             sheetName: 'شيت المتابعة اليومي',
             focusTopic: 'البنود المتأخرة',
-            time: '2026-12-05T10:00'
-          }
-        ];
-        state.mailLogs = [
-          {
-            id: uid('lg'),
-            to: 'manager@example.com',
-            mode: 'تنبيه عاجل',
-            subject: 'تنبيه: بند متأخر في شيت المتابعة',
-            message: 'يرجى مراجعة بند توريد أجهزة.',
-            channel: 'محاكاة فورية'
+            time: '2026-12-06T12:00'
           }
         ];
         state.deck = {
@@ -2071,8 +1785,8 @@
             },
             {
               id: uid('s2'),
-              title: 'تصدير البريزينتيشن بصيغ متعددة',
-              text: '• تنزيل العرض كـ PDF أو Word أو PPT أو PPTX.\n• إعادة استيراد JSON للتعديل في أي وقت.',
+              title: 'تنزيل البريزينتيشن PDF وWord',
+              text: '• تنزيل العرض مباشرة كـ PDF أو Word (.doc).\n• إرسال تقارير وشيتات وتنبيهات فعلية للبريد.',
               imageData: '',
               imageUrl: ''
             }
@@ -2164,7 +1878,7 @@
         var mm = document.getElementById('mailMode');
         var ms = document.getElementById('mailSubject');
         var mmsg = document.getElementById('mailMessage');
-        if (mm) mm.value = 'تنبيه عاجل';
+        if (mm) mm.value = 'رسالة تنبيه (Alert)';
         if (ms) ms.value = 'تنبيه من نتائج البحث (' + picked[0].fileName + ')';
         if (mmsg) mmsg.value = picked.map(function (x) { return '• ' + x.text; }).join('\n');
         notify('تم نقل النتيجة إلى نموذج التنبيه.');
@@ -2203,11 +1917,15 @@
         if (sc) {
           sendEmail({
             to: sc.email,
-            mode: 'ملخص شيت',
+            mode: 'شيت (Sheet)',
             subject: 'تقرير الشيت: ' + sc.sheetName,
-            message: 'المطلوب مراجعته: ' + sc.focusTopic
-          }, function (ch) {
-            notify('تم إرسال تقرير الشيت إلى ' + sc.email + ' (' + ch + ')');
+            message: 'الشيت: ' + sc.sheetName + '\nالمطلوب مراجعته: ' + sc.focusTopic + '\nالوقت المجدول: ' + String(sc.time || '').replace('T', ' ')
+          }, function (ch, isReal) {
+            if (isReal) {
+              notify('تم الإرسال الفعلي إلى ' + sc.email + ' عبر ' + ch);
+            } else {
+              notify('تنبيه: لم يتم إرسال بريد فعلي (' + ch + '). أضف بيانات EmailJS أو API من تبويب الربط.');
+            }
           });
         }
       } else if (act === 'delete-sched') {
@@ -2217,15 +1935,26 @@
         notify('تم حذف الجدولة.');
       } else if (act === 'send-direct-mail') {
         var to = ((document.getElementById('mailRecipient') || {}).value || '').trim();
-        var mode = ((document.getElementById('mailMode') || {}).value || 'تقرير مخصص');
+        var mode = ((document.getElementById('mailMode') || {}).value || 'تقرير (Report)');
         var sub = ((document.getElementById('mailSubject') || {}).value || '').trim();
         var msg = ((document.getElementById('mailMessage') || {}).value || '').trim();
         if (!to || !sub || !msg) {
-          notify('أكمل بيانات الإيميل والرسالة.');
+          notify('أكمل إيميل المستلم والعنوان ونص الرسالة.');
           return;
         }
-        sendEmail({ to: to, mode: mode, subject: sub, message: msg }, function (ch) {
-          notify('تم الإرسال إلى ' + to + ' عبر ' + ch);
+        sendEmail({ to: to, mode: mode, subject: sub, message: msg }, function (ch, isReal) {
+          if (isReal) {
+            notify('تم إرسال ' + mode + ' فعليًا إلى ' + to + ' عبر ' + ch);
+          } else {
+            notify('لم يتم إرسال بريد فعلي (' + ch + '). اضبط EmailJS أو Backend API في تبويب «4. الربط والبيانات» أو استخدم «فتح في تطبيق البريد».');
+          }
+        });
+      } else if (act === 'open-mailto') {
+        openMailtoForPayload({
+          to: ((document.getElementById('mailRecipient') || {}).value || '').trim(),
+          mode: ((document.getElementById('mailMode') || {}).value || 'تقرير (Report)'),
+          subject: ((document.getElementById('mailSubject') || {}).value || '').trim(),
+          message: ((document.getElementById('mailMessage') || {}).value || '').trim()
         });
       } else if (act === 'fill-top-match') {
         if (!lastMatches.length) {
@@ -2240,11 +1969,15 @@
       } else if (act === 'preview-mail') {
         var pBox = document.getElementById('mailPreviewBox');
         var pTo = (document.getElementById('mailRecipient') || {}).value || '';
+        var pMode = (document.getElementById('mailMode') || {}).value || '';
         var pSub = (document.getElementById('mailSubject') || {}).value || '';
         var pMsg = (document.getElementById('mailMessage') || {}).value || '';
         if (pBox) {
           pBox.style.display = 'block';
-          pBox.innerHTML = '<strong>معاينة إلى:</strong> ' + esc(pTo) + '<br><strong>العنوان:</strong> ' + esc(pSub) + '<p>' + esc(pMsg) + '</p>';
+          pBox.innerHTML = '<strong>النوع:</strong> ' + esc(pMode) +
+            '<br><strong>إلى:</strong> ' + esc(pTo) +
+            '<br><strong>العنوان:</strong> ' + esc(pSub) +
+            '<p style="white-space:pre-line;">' + esc(pMsg) + '</p>';
         }
       } else if (act === 'clear-mail-form') {
         var dform = document.getElementById('directMailForm');
@@ -2263,7 +1996,7 @@
       } else if (act === 'deck-title') {
         state.deck.title = arg;
         persist();
-        renderDeck(false);
+        renderDeck();
       } else if (act === 'set-theme') {
         state.deck.theme = arg;
         persist();
@@ -2337,7 +2070,7 @@
       } else if (act === 'open-presenter') {
         var ov = document.getElementById('presenterOverlay');
         if (ov) ov.classList.add('open');
-        renderDeck(false);
+        renderDeck();
         notify('تم تشغيل وضع عرض البريزينتيشن.');
       } else if (act === 'close-presenter') {
         var ov2 = document.getElementById('presenterOverlay');
@@ -2346,26 +2079,10 @@
         exportAsPDF();
       } else if (act === 'export-word') {
         exportAsWordDoc();
-      } else if (act === 'export-ppt') {
-        exportAsLegacyPPT();
-      } else if (act === 'export-pptx') {
-        exportAsPPTX();
-      } else if (act === 'export-json') {
-        downloadTextFile(safeBaseFileName() + '.json', JSON.stringify(state.deck, null, 2), 'application/json;charset=utf-8');
-      } else if (act === 'import-json-pick') {
-        var ij = document.getElementById('importJsonInput');
-        if (ij) ij.click();
-      } else if (act === 'apply-json-editor') {
-        var je = document.getElementById('jsonRawEditor');
-        try {
-          importDeckObject(JSON.parse(je ? je.value : '{}'));
-        } catch (err) {
-          notify('خطأ في صيغة JSON.');
-        }
-      } else if (act === 'sync-json-editor') {
-        var je2 = document.getElementById('jsonRawEditor');
-        if (je2) je2.value = JSON.stringify(state.deck, null, 2);
-        notify('تم تحديث محرر JSON.');
+      } else if (act === 'provider-changed') {
+        state.integration.provider = arg || 'auto';
+        persist();
+        updateMailGatewayBadge();
       } else if (act === 'save-integration') {
         state.integration = {
           provider: (document.getElementById('deliveryProvider') || {}).value || 'auto',
@@ -2376,15 +2093,26 @@
           backendToken: ((document.getElementById('backendAuthToken') || {}).value || '').trim()
         };
         persist();
+        updateMailGatewayBadge();
         notify('تم حفظ إعدادات الربط.');
       } else if (act === 'test-connection') {
+        var testTarget = ((document.getElementById('mailRecipient') || {}).value || '').trim() ||
+          (state.schedules[0] && state.schedules[0].email) || '';
+        if (!testTarget) {
+          notify('اكتب بريدًا إلكترونيًا في حقل «إيميل المستلم الفعلي» أولًا لاختبار الإرسال.');
+          return;
+        }
         sendEmail({
-          to: (state.schedules[0] && state.schedules[0].email) || 'test@example.com',
-          mode: 'اختبار',
-          subject: 'اختبار قناة الإرسال',
-          message: 'رسالة اختبار للتحقق من عمل النظام.'
-        }, function (ch) {
-          notify('تم الاختبار عبر: ' + ch);
+          to: testTarget,
+          mode: 'اختبار (Test)',
+          subject: 'اختبار إرسال فعلي من مُنسّق المعرفة والتقارير',
+          message: 'هذه رسالة اختبار للتحقق من وصول البريد فعليًا إلى ' + testTarget
+        }, function (ch, isReal) {
+          if (isReal) {
+            notify('تم الإرسال الفعلي إلى ' + testTarget + ' عبر ' + ch);
+          } else {
+            notify('لم يتم إرسال بريد فعلي (' + ch + '). أدخل بيانات EmailJS أو Backend API أولًا.');
+          }
         });
       } else if (act === 'export-backup') {
         downloadTextFile('workspace_backup.json', JSON.stringify(state, null, 2), 'application/json;charset=utf-8');
@@ -2404,10 +2132,6 @@
     }
 
     function renderAll() {
-      var badge = document.getElementById('storageModeBadge');
-      if (badge) {
-        badge.textContent = hasLocalStorage ? 'التخزين المحلي: مفعّل' : 'التخزين: وضع الذاكرة الآمن';
-      }
       applyTheme();
       setActiveTab(state.activeTab);
       updateKPIs();
