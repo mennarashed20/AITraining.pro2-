@@ -620,7 +620,7 @@
         <div class="brand-logo" aria-hidden="true">ذ</div>
         <div>
           <h1 class="brand-title">مُنسّق المعرفة والتقارير الذكي</h1>
-          <p class="brand-sub">تنزيل البريزينتيشن PDF أو Word + إرسال فعلي عبر EmailJS أو API</p>
+          <p class="brand-sub">رفع أي امتداد + بحث ذكي + PDF/Word + إرسال بريد فعلي</p>
         </div>
       </div>
 
@@ -640,7 +640,7 @@
 
   <div style="padding-inline: 20px;">
     <div class="status-banner" role="status">
-      <span id="liveStatusText">النظام جاهز — يمكنك تنزيل البريزينتيشن PDF أو Word وإعداد الإرسال الفعلي للبريد.</span>
+      <span id="liveStatusText">النظام جاهز — يمكنك رفع أي امتداد والبحث بداخله وتنزيل البريزينتيشن PDF أو Word.</span>
       <span id="mailGatewayBadge" class="badge badge-warn">حالة البريد: محاكاة (أضف مفاتيح EmailJS أو API للإرسال الفعلي)</span>
     </div>
   </div>
@@ -652,7 +652,7 @@
           <span class="kpi-label">الملفات المرفوعة</span>
           <span id="kpiFiles" class="kpi-value">0</span>
         </div>
-        <span class="kpi-pill">فهرسة</span>
+        <span class="kpi-pill">أي امتداد</span>
       </div>
       <div class="kpi-card">
         <div>
@@ -683,17 +683,17 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">رفع أي ملف والبحث داخله</h2>
-              <p class="card-desc">ارفع أي ملف نصي أو بيانات أو كود أو أضف نصًا مباشرًا للبحث</p>
+              <h2 class="card-title">رفع أي ملف بأي امتداد والبحث داخله</h2>
+              <p class="card-desc">يقبل أي امتداد (TXT, CSV, JSON, PDF, DOCX, XLSX, PPTX, LOG, CODE وأي امتداد آخر)</p>
             </div>
             <button type="button" class="btn btn-danger btn-sm" onclick="appRun('clear-files')">مسح الملفات</button>
           </div>
 
           <div id="dropzone" class="dropzone" tabindex="0" role="button" onclick="appRun('pick-files')">
-            <strong>اضغط هنا لاختيار ملف من جهازك أو اسحب الملفات إلى هنا</strong>
-            <div class="file-meta">يدعم ملفات متعددة بأي امتداد مقروء نصيًا</div>
+            <strong>اضغط هنا لاختيار ملف بأي امتداد أو اسحب الملفات إلى هنا</strong>
+            <div class="file-meta">يتم استخراج النص تلقائيًا للملفات النصية ومستندات الأوفيس والمضغوطة والـ PDF</div>
           </div>
-          <input type="file" id="fileInput" multiple hidden onchange="appHandleFiles(this.files); this.value='';" />
+          <input type="file" id="fileInput" accept="*/*" multiple hidden onchange="appHandleFiles(this.files); this.value='';" />
 
           <div class="field">
             <label for="quickNoteTitle">إضافة نص أو معلومة مباشرة للفهرس</label>
@@ -704,7 +704,7 @@
           </div>
           <div class="btn-row">
             <button type="button" class="btn btn-secondary" onclick="appRun('add-note')">إضافة النص للفهرس</button>
-            <button type="button" class="btn btn-primary" onclick="appRun('pick-files')">اختيار ملف</button>
+            <button type="button" class="btn btn-primary" onclick="appRun('pick-files')">اختيار ملف بأي امتداد</button>
           </div>
 
           <div id="uploadedFilesList"></div>
@@ -714,7 +714,7 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">البحث عن معلومة داخل الملفات</h2>
-              <p class="card-desc">ابحث بأي كلمة أو رقم أو عبارة وحوّل النتيجة إلى تنبيه</p>
+              <p class="card-desc">يبحث مع تطبيع الحروف العربية والأحرف الكبيرة والصغيرة</p>
             </div>
             <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('reset-search')">إعادة ضبط</button>
           </div>
@@ -722,7 +722,7 @@
           <div class="form-grid">
             <div class="field">
               <label for="searchQueryInput">كلمة أو معلومة البحث</label>
-              <input type="text" id="searchQueryInput" placeholder="اكتب كلمة للبحث..." onkeydown="if(event.key==='Enter'){appRun('run-search');}" />
+              <input type="text" id="searchQueryInput" placeholder="اكتب كلمة موجودة في الملف..." onkeydown="if(event.key==='Enter'){appRun('run-search');}" />
             </div>
             <div class="field">
               <label for="searchFileFilter">النطاق</label>
@@ -803,7 +803,7 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">إرسال تقرير أو شيت أو تنبيه لإيميل فعلي</h2>
-              <p class="card-desc">يُرسل فعليًا عند ضبط EmailJS أو Backend API، أو يفتح تطبيق بريدك عبر mailto</p>
+              <p class="card-desc">يُرسل فعليًا عبر EmailJS أو Backend API المضبوط في تبويب الربط، أو يفتح تطبيق البريد</p>
             </div>
             <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('fill-top-match')">جلب آخر نتيجة بحث</button>
           </div>
@@ -1005,8 +1005,8 @@
             </div>
             <div class="form-grid">
               <div class="field">
-                <label for="backendEndpointUrl">Backend Endpoint URL</label>
-                <input type="url" id="backendEndpointUrl" placeholder="https://your-domain.com/api/send-email" />
+                <label for="backendEndpointUrl">Backend Endpoint URL (مكان ربط الباكاند)</label>
+                <input type="url" id="backendEndpointUrl" placeholder="https://your-server.com/api/send-email" />
               </div>
               <div class="field">
                 <label for="backendAuthToken">Bearer Token / API Key (اختياري)</label>
@@ -1038,10 +1038,8 @@
     </section>
   </main>
 
-  <!-- Printable All-Slides Deck for PDF -->
   <div id="printSlidesDeck"></div>
 
-  <!-- Presentation Viewer Overlay -->
   <div id="presenterOverlay" class="presenter-overlay" role="dialog" aria-modal="true" aria-label="عرض البريزينتيشن">
     <div class="btn-row" style="justify-content: space-between; color: #fff;">
       <strong id="presenterDeckTitle">عرض تقديمي</strong>
@@ -1061,7 +1059,7 @@
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <script>
-    var STORAGE_KEY = 'smart_knowledge_deck_pdf_word_mail_v5';
+    var STORAGE_KEY = 'smart_knowledge_any_ext_search_v6';
     var memoryStore = null;
     var hasLocalStorage = false;
     var lastMatches = [];
@@ -1097,7 +1095,7 @@
         {
           id: 's1',
           title: 'نظرة عامة على المتابعة والتقارير',
-          text: '• رفع أي ملف والبحث الفوري عن أي معلومة بداخله.\n• جدولة الشيتات وإرسال تقارير وتنبيهات فعلية لبريد المستلم.',
+          text: '• رفع أي ملف بأي امتداد والبحث الفوري عن أي معلومة بداخله.\n• جدولة الشيتات وإرسال تقارير وتنبيهات فعلية لبريد المستلم.',
           imageData: '',
           imageUrl: ''
         },
@@ -1114,7 +1112,7 @@
     function createDefaultState() {
       return {
         darkMode: true,
-        activeTab: 'slides-tab',
+        activeTab: 'files-tab',
         files: [],
         schedules: [],
         mailLogs: [],
@@ -1193,6 +1191,17 @@
       return String(s || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
 
+    function normalizeSearchText(s) {
+      return String(s || '')
+        .toLowerCase()
+        .replace(/[إأآا]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .replace(/ؤ/g, 'و')
+        .replace(/ئ/g, 'ي')
+        .replace(/[\u064B-\u065F\u0670]/g, '');
+    }
+
     function uid(prefix) {
       return (prefix || 'id') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
     }
@@ -1200,6 +1209,195 @@
     function safeBaseFileName() {
       var raw = (state.deck && state.deck.title) ? state.deck.title.trim() : 'presentation';
       return raw.replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, '_') || 'presentation';
+    }
+
+    /* ZIP / DOCX / XLSX / PPTX Text Extractor */
+    function readUint16LE(bytes, pos) {
+      return bytes[pos] | (bytes[pos + 1] << 8);
+    }
+
+    function readUint32LE(bytes, pos) {
+      return (bytes[pos] | (bytes[pos + 1] << 8) | (bytes[pos + 2] << 16) | (bytes[pos + 3] << 24)) >>> 0;
+    }
+
+    function inflateRawDeflate(dataBytes) {
+      if (typeof window.DecompressionStream !== 'function') return null;
+      return new Promise(function (resolve) {
+        try {
+          var ds = new window.DecompressionStream('deflate-raw');
+          var writer = ds.writable.getWriter();
+          writer.write(dataBytes);
+          writer.close();
+          new Response(ds.readable).arrayBuffer().then(function (buf) {
+            resolve(new Uint8Array(buf));
+          }).catch(function () {
+            resolve(null);
+          });
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
+    function decodeXmlText(xmlStr) {
+      var withoutTags = String(xmlStr || '').replace(/<[^>]+>/g, ' ');
+      return withoutTags
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&apos;/g, "'")
+        .replace(/&#(\d+);/g, function (_, num) { return String.fromCharCode(Number(num)); })
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function extractTextFromZipBuffer(arrayBuffer) {
+      var bytes = new Uint8Array(arrayBuffer);
+      if (bytes.length < 4 || bytes[0] !== 0x50 || bytes[1] !== 0x4b) {
+        return Promise.resolve('');
+      }
+
+      var tasks = [];
+      var pos = 0;
+
+      while (pos + 30 <= bytes.length) {
+        var sig = readUint32LE(bytes, pos);
+        if (sig !== 0x04034b50) break;
+        var method = readUint16LE(bytes, pos + 8);
+        var compSize = readUint32LE(bytes, pos + 18);
+        var nameLen = readUint16LE(bytes, pos + 26);
+        var extraLen = readUint16LE(bytes, pos + 28);
+        var nameStart = pos + 30;
+        var nameEnd = nameStart + nameLen;
+        if (nameEnd > bytes.length) break;
+
+        var entryName = '';
+        for (var n = nameStart; n < nameEnd; n++) {
+          entryName += String.fromCharCode(bytes[n]);
+        }
+
+        var dataStart = nameEnd + extraLen;
+        var dataEnd = dataStart + compSize;
+        if (dataEnd > bytes.length) break;
+
+        var slice = bytes.slice(dataStart, dataEnd);
+        var lower = entryName.toLowerCase();
+        var isInteresting = /\.(xml|txt|csv|json|md|html|htm|log)$/i.test(lower) ||
+          lower.indexOf('word/document') > -1 ||
+          lower.indexOf('ppt/slides/slide') > -1 ||
+          lower.indexOf('xl/sharedstrings') > -1 ||
+          lower.indexOf('xl/worksheets/sheet') > -1;
+
+        if (isInteresting && compSize > 0) {
+          tasks.push((function (entryTitle, compMethod, rawSlice) {
+            var done = function (rawBytes) {
+              var txt = '';
+              try {
+                txt = window.TextDecoder ? new window.TextDecoder('utf-8', { fatal: false }).decode(rawBytes) : '';
+              } catch (e) {}
+              if (!txt) {
+                for (var b = 0; b < rawBytes.length; b++) {
+                  if (rawBytes[b] >= 32 && rawBytes[b] <= 126) txt += String.fromCharCode(rawBytes[b]);
+                }
+              }
+              var cleaned = lower.endsWith('.xml') ? decodeXmlText(txt) : txt.trim();
+              return cleaned ? ('[' + entryTitle + ']\n' + cleaned) : '';
+            };
+
+            if (compMethod === 0) {
+              return Promise.resolve(done(slice));
+            }
+            if (compMethod === 8) {
+              return inflateRawDeflate(slice).then(function (inflated) {
+                return inflated ? done(inflated) : '';
+              });
+            }
+            return Promise.resolve('');
+          })(entryName, method, slice));
+        }
+
+        pos = dataEnd;
+      }
+
+      return Promise.all(tasks).then(function (parts) {
+        return parts.filter(Boolean).join('\n\n');
+      });
+    }
+
+    function extractPrintableRuns(arrayBuffer, fileName) {
+      var bytes = new Uint8Array(arrayBuffer);
+      var utf8Str = '';
+      try {
+        if (window.TextDecoder) {
+          utf8Str = new window.TextDecoder('utf-8', { fatal: false }).decode(bytes);
+        }
+      } catch (e) {}
+
+      var printableRatio = 0;
+      if (utf8Str.length > 0) {
+        var sample = utf8Str.slice(0, Math.min(utf8Str.length, 4000));
+        var goodChars = 0;
+        for (var i = 0; i < sample.length; i++) {
+          var code = sample.charCodeAt(i);
+          if (code === 9 || code === 10 || code === 13 || (code >= 32 && code !== 127 && code !== 65533)) {
+            goodChars++;
+          }
+        }
+        printableRatio = goodChars / sample.length;
+      }
+
+      if (printableRatio > 0.75) {
+        return utf8Str;
+      }
+
+      var runs = [];
+      var current = '';
+      for (var j = 0; j < bytes.length; j++) {
+        var ch = bytes[j];
+        if ((ch >= 32 && ch <= 126) || ch === 10 || ch === 13) {
+          current += String.fromCharCode(ch);
+        } else {
+          if (current.trim().length >= 4) {
+            runs.push(current.trim());
+          }
+          current = '';
+        }
+      }
+      if (current.trim().length >= 4) runs.push(current.trim());
+
+      var extracted = runs.join('\n');
+      return extracted || ('ملف مرفوع: ' + fileName + ' (حجم ' + Math.max(1, Math.round(bytes.length / 1024)) + ' KB)');
+    }
+
+    function extractFileContent(file) {
+      return new Promise(function (resolve) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          var buf = reader.result;
+          if (!(buf instanceof ArrayBuffer)) {
+            resolve(String(buf || ''));
+            return;
+          }
+          var bytes = new Uint8Array(buf);
+          var isZip = bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4b;
+          if (isZip) {
+            extractTextFromZipBuffer(buf).then(function (zipText) {
+              if (zipText && zipText.trim().length > 0) {
+                resolve(zipText);
+              } else {
+                resolve(extractPrintableRuns(buf, file.name));
+              }
+            });
+            return;
+          }
+          resolve(extractPrintableRuns(buf, file.name));
+        };
+        reader.onerror = function () {
+          resolve('ملف مرفوع: ' + file.name);
+        };
+        reader.readAsArrayBuffer(file);
+      });
     }
 
     function hasEmailJSConfig(cfg) {
@@ -1373,22 +1571,19 @@
       if (!files || !files.length) return;
       for (var i = 0; i < files.length; i++) {
         (function (file) {
-          var reader = new FileReader();
-          reader.onload = function () {
-            var txt = typeof reader.result === 'string' ? reader.result : '';
-            var ext = file.name.indexOf('.') > -1 ? file.name.split('.').pop().toUpperCase() : 'FILE';
+          extractFileContent(file).then(function (txt) {
+            var ext = file.name.indexOf('.') > -1 ? file.name.split('.').pop().toUpperCase() : 'ANY';
             state.files.unshift({
               id: uid('f'),
               name: file.name,
               ext: ext,
-              sizeKB: Math.max(1, Math.round((file.size || txt.length) / 1024)),
-              content: txt || '[ملف مرفوع]'
+              sizeKB: Math.max(1, Math.round((file.size || (txt ? txt.length : 1)) / 1024)),
+              content: txt || file.name
             });
             persist();
             renderFiles();
-            notify('تم رفع الملف: ' + file.name);
-          };
-          reader.readAsText(file);
+            notify('تم رفع الملف وفهرسته: ' + file.name);
+          });
         })(files[i]);
       }
     }
@@ -1410,18 +1605,36 @@
 
       var targets = fid === 'ALL' ? state.files : state.files.filter(function (f) { return f.id === fid; });
       var matches = [];
-      var lq = q.toLowerCase();
+      var normQ = normalizeSearchText(q);
+      var rawQ = q.toLowerCase();
 
       for (var i = 0; i < targets.length; i++) {
-        var lines = String(targets[i].content || '').split(/\r?\n/);
+        var rawContent = String(targets[i].content || '');
+        var lines = rawContent.split(/\r?\n/);
+        var foundInFile = false;
+
         for (var j = 0; j < lines.length; j++) {
-          if (lines[j].toLowerCase().indexOf(lq) > -1) {
+          var line = lines[j].trim();
+          if (!line) continue;
+          if (line.toLowerCase().indexOf(rawQ) > -1 || normalizeSearchText(line).indexOf(normQ) > -1) {
             matches.push({
               fileName: targets[i].name,
               lineNumber: j + 1,
-              text: lines[j].trim()
+              text: line.length > 450 ? (line.slice(0, 450) + '...') : line
             });
+            foundInFile = true;
           }
+        }
+
+        if (!foundInFile && (rawContent.toLowerCase().indexOf(rawQ) > -1 || normalizeSearchText(rawContent).indexOf(normQ) > -1)) {
+          var idxPos = normalizeSearchText(rawContent).indexOf(normQ);
+          var startIdx = Math.max(0, (idxPos > -1 ? idxPos : 0) - 90);
+          var snippet = rawContent.slice(startIdx, startIdx + 280).trim();
+          matches.push({
+            fileName: targets[i].name,
+            lineNumber: 1,
+            text: snippet || rawContent.slice(0, 220)
+          });
         }
       }
 
@@ -1430,19 +1643,20 @@
       if (!resEl) return;
 
       if (!matches.length) {
-        resEl.innerHTML = '<div class="match-card">لا توجد نتائج مطابقة.</div>';
+        resEl.innerHTML = '<div class="match-card">لا توجد نتائج مطابقة للكلمة داخل الملفات المرفوعة.</div>';
         return;
       }
 
-      var re = new RegExp('(' + escReg(q) + ')', 'gi');
+      var reRaw = new RegExp('(' + escReg(q) + ')', 'gi');
       var out = '';
       for (var m = 0; m < Math.min(matches.length, 30); m++) {
+        var highlighted = esc(matches[m].text).replace(reRaw, '<mark>$1</mark>');
         out += '<div class="match-card">' +
           '<div class="btn-row" style="justify-content:space-between;margin-bottom:6px;">' +
             '<span class="file-meta"><strong>' + esc(matches[m].fileName) + '</strong> — سطر ' + matches[m].lineNumber + '</span>' +
             '<button type="button" class="btn btn-warning btn-sm" onclick="appRun(\'alert-match\',' + m + ')">إرسال كتنبيه</button>' +
           '</div>' +
-          '<div>' + esc(matches[m].text).replace(re, '<mark>$1</mark>') + '</div>' +
+          '<div>' + highlighted + '</div>' +
         '</div>';
       }
       resEl.innerHTML = out;
