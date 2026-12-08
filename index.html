@@ -385,44 +385,21 @@
       color: var(--text-muted);
     }
 
-    .file-viewer-panel {
-      margin-top: 16px;
+    .original-bar {
+      margin-top: 14px;
       background: var(--bg-input);
-      border: 2px solid var(--accent);
+      border: 1px solid var(--accent);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 12px 14px;
     }
 
-    .file-viewer-scroll {
-      max-height: 290px;
-      overflow-y: auto;
-      background: var(--bg-surface);
+    .original-frame {
+      width: 100%;
+      height: 360px;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 10px 12px;
+      background: #ffffff;
       margin-top: 10px;
-      font-size: 0.86rem;
-    }
-
-    .doc-line {
-      padding: 4px 8px;
-      border-radius: 4px;
-      margin-bottom: 3px;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .doc-line-num {
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      margin-inline-end: 8px;
-      user-select: none;
-    }
-
-    .doc-line.matched-line {
-      background: rgba(245, 158, 11, 0.25);
-      border-inline-start: 3px solid var(--warning);
-      font-weight: 700;
     }
 
     mark {
@@ -674,7 +651,7 @@
         <div class="brand-logo" aria-hidden="true">ذ</div>
         <div>
           <h1 class="brand-title">مُنسّق المعرفة والتقارير الذكي</h1>
-          <p class="brand-sub">رفع أي امتداد + فتح الملف وعرض الجزء + PDF/Word + إرسال بريد فعلي</p>
+          <p class="brand-sub">رفع أي امتداد + فتح الملف بأصله + PDF/Word + إرسال بريد فعلي</p>
         </div>
       </div>
 
@@ -694,7 +671,7 @@
 
   <div style="padding-inline: 20px;">
     <div class="status-banner" role="status">
-      <span id="liveStatusText">النظام جاهز — اضغط على أي نتيجة بحث لفتح الملف ورؤية الجزء المطابق قبل إرسال التنبيه.</span>
+      <span id="liveStatusText">النظام جاهز — اضغط على نتيجة البحث لفتح الملف بأصله قبل إرسال التنبيه.</span>
       <span id="mailGatewayBadge" class="badge badge-warn">حالة البريد: محاكاة (أضف مفاتيح EmailJS أو API للإرسال الفعلي)</span>
     </div>
   </div>
@@ -745,7 +722,7 @@
 
           <div id="dropzone" class="dropzone" tabindex="0" role="button" onclick="appRun('pick-files')">
             <strong>اضغط هنا لاختيار ملف بأي امتداد أو اسحب الملفات إلى هنا</strong>
-            <div class="file-meta">يتم استخراج النص تلقائيًا للملفات النصية ومستندات الأوفيس والمضغوطة والـ PDF</div>
+            <div class="file-meta">يتم الاحتفاظ بالملف الأصلي لفتحه مباشرة عند الضغط على النتيجة</div>
           </div>
           <input type="file" id="fileInput" accept="*/*" multiple hidden onchange="appHandleFiles(this.files); this.value='';" />
 
@@ -767,8 +744,8 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">البحث وفتح الملف لمعاينة الجزء قبل التنبيه</h2>
-              <p class="card-desc">اضغط على أي نتيجة لفتح الملف والانتقال للجزء الظاهر قبل إرسال التنبيه</p>
+              <h2 class="card-title">البحث وفتح الملف بأصله قبل التنبيه</h2>
+              <p class="card-desc">عند ظهور النتيجة واضغط عليها يفتح الملف الأصلي لترى ما ظهر قبل إرسال التنبيه</p>
             </div>
             <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('reset-search')">إعادة ضبط</button>
           </div>
@@ -795,32 +772,20 @@
           <div id="searchSummary" class="file-meta" style="margin-top: 10px;">لم يتم البحث بعد.</div>
           <div id="searchResultsContainer"></div>
 
-          <!-- عارض الملف والجزء المطابق قبل إرسال التنبيه -->
-          <div id="inspectedFilePanel" class="file-viewer-panel" style="display: none;">
-            <div class="btn-row" style="justify-content: space-between; margin-bottom: 8px;">
+          <!-- شريط الملف الأصلي والجزء الذي ظهر في البحث -->
+          <div id="originalFileBar" class="original-bar" style="display: none;">
+            <div class="btn-row" style="justify-content: space-between;">
               <div>
-                <strong id="inspectedFileTitle">عارض الملف</strong>
-                <div id="inspectedMatchMeta" class="file-meta"></div>
+                <strong id="origFileNameLabel">الملف الأصلي</strong>
+                <div id="origFileMatchText" class="file-meta" style="margin-top: 4px;"></div>
               </div>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('close-inspector')">إغلاق العارض</button>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" onclick="appRun('open-original-tab')">فتح الملف الأصلي</button>
+                <button type="button" class="btn btn-warning btn-sm" onclick="appRun('send-orig-alert')">إرسال هذا الجزء كتنبيه</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('close-orig-bar')">إغلاق</button>
+              </div>
             </div>
-
-            <div class="match-card" style="margin-top: 0; cursor: default;">
-              <div class="file-meta"><strong>الجزء الذي ظهر لك في البحث:</strong></div>
-              <div id="inspectedSnippetBox" style="margin-top: 4px; font-weight: 700;"></div>
-            </div>
-
-            <div id="inspectedLinesContainer" class="file-viewer-scroll"></div>
-
-            <div class="field" style="margin-top: 12px;">
-              <label for="inspectedEditableText">محتوى الملف الكامل (يمكنك التعديل وحفظه مباشرة)</label>
-              <textarea id="inspectedEditableText" style="min-height: 110px;"></textarea>
-            </div>
-
-            <div class="btn-row">
-              <button type="button" class="btn btn-warning" onclick="appRun('send-inspected-alert')">إرسال هذا الجزء كتنبيه</button>
-              <button type="button" class="btn btn-success" onclick="appRun('save-inspected-file')">حفظ التعديل على الملف</button>
-            </div>
+            <div id="origEmbedContainer"></div>
           </div>
         </div>
       </div>
@@ -1141,13 +1106,13 @@
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <script>
-    var STORAGE_KEY = 'smart_knowledge_any_ext_search_v8';
+    var STORAGE_KEY = 'smart_knowledge_any_ext_search_v9';
     var memoryStore = null;
     var hasLocalStorage = false;
+    var rawFileStore = {};
     var lastMatches = [];
     var lastSearchTerm = '';
-    var selectedMatchIndex = -1;
-    var inspectedState = null;
+    var activeOrigMatch = null;
 
     try {
       window.localStorage.setItem('__test_key__', '1');
@@ -1484,6 +1449,77 @@
       });
     }
 
+    function getOriginalBlobUrl(fileObj) {
+      if (!fileObj) return '';
+      if (rawFileStore[fileObj.id] && rawFileStore[fileObj.id].url) {
+        return rawFileStore[fileObj.id].url;
+      }
+      try {
+        var mime = fileObj.mimeType || 'application/octet-stream';
+        var blob = new Blob([fileObj.content || ''], { type: mime });
+        var url = URL.createObjectURL(blob);
+        rawFileStore[fileObj.id] = { blob: blob, url: url };
+        return url;
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function openOriginalFile(fileId, matchObj) {
+      var fileObj = state.files.find(function (f) { return f.id === fileId; });
+      if (!fileObj) return;
+
+      activeOrigMatch = {
+        fileId: fileObj.id,
+        fileName: fileObj.name,
+        lineNumber: (matchObj && matchObj.lineNumber) || 1,
+        text: (matchObj && matchObj.text) || '',
+        query: lastSearchTerm || ''
+      };
+
+      var url = getOriginalBlobUrl(fileObj);
+      var bar = document.getElementById('originalFileBar');
+      var lbl = document.getElementById('origFileNameLabel');
+      var mTxt = document.getElementById('origFileMatchText');
+      var emb = document.getElementById('origEmbedContainer');
+
+      if (bar) bar.style.display = 'block';
+      if (lbl) lbl.textContent = 'الملف الأصلي: ' + fileObj.name + ' (' + fileObj.ext + ')';
+      if (mTxt) {
+        var q = activeOrigMatch.query;
+        var snippet = activeOrigMatch.text || 'تم فتح الملف الأصلي';
+        mTxt.innerHTML = 'الجزء الذي ظهر لك في البحث (سطر ' + activeOrigMatch.lineNumber + '): ' +
+          (q ? esc(snippet).replace(new RegExp('(' + escReg(q) + ')', 'gi'), '<mark>$1</mark>') : esc(snippet));
+      }
+
+      var lowerName = String(fileObj.name || '').toLowerCase();
+      var isPdf = lowerName.endsWith('.pdf') || fileObj.mimeType === 'application/pdf';
+      var isImg = /\.(png|jpg|jpeg|gif|webp|bmp|svg)$/i.test(lowerName) || String(fileObj.mimeType || '').startsWith('image/');
+
+      if (emb && url) {
+        if (isImg) {
+          emb.innerHTML = '<div class="slide-media-box" style="margin-top:10px;max-height:360px;"><img src="' + esc(url) + '" alt="' + esc(fileObj.name) + '" /></div>';
+        } else if (isPdf) {
+          emb.innerHTML = '<iframe class="original-frame" src="' + esc(url) + '" title="' + esc(fileObj.name) + '"></iframe>';
+        } else {
+          emb.innerHTML = '<iframe class="original-frame" src="' + esc(url) + '" title="' + esc(fileObj.name) + '"></iframe>';
+        }
+      }
+
+      if (url) {
+        try {
+          var win = window.open(url, '_blank', 'noopener,noreferrer');
+          if (win) {
+            notify('تم فتح الملف الأصلي "' + fileObj.name + '" كما هو.');
+          } else {
+            notify('تم عرض الملف الأصلي "' + fileObj.name + '" بالأسفل — اضغط «فتح الملف الأصلي» لفتحه في تبويب مستقل.');
+          }
+        } catch (e) {
+          notify('تم عرض الملف الأصلي "' + fileObj.name + '".');
+        }
+      }
+    }
+
     function hasEmailJSConfig(cfg) {
       return !!(cfg && cfg.emailjsPublicKey && cfg.emailjsServiceId && cfg.emailjsTemplateId);
     }
@@ -1633,7 +1669,7 @@
             html += '<div class="file-item">' +
               '<div><strong>' + esc(f.name) + '</strong><div class="file-meta">' + esc(f.ext) + ' • ' + f.sizeKB + ' KB</div></div>' +
               '<div class="btn-row">' +
-                '<button type="button" class="btn btn-secondary btn-sm" onclick="appRun(\'open-file-view\',\'' + esc(f.id) + '\')">فتح الملف</button>' +
+                '<button type="button" class="btn btn-primary btn-sm" onclick="appRun(\'open-orig-file\',\'' + esc(f.id) + '\')">فتح الملف الأصلي</button>' +
                 '<button type="button" class="btn btn-secondary btn-sm" onclick="appRun(\'focus-file\',\'' + esc(f.id) + '\')">بحث هنا</button>' +
                 '<button type="button" class="btn btn-danger btn-sm" onclick="appRun(\'delete-file\',\'' + esc(f.id) + '\')">حذف</button>' +
               '</div></div>';
@@ -1652,85 +1688,30 @@
       }
     }
 
-    function openFileInspector(fileId, lineNumber, snippetText, queryTerm) {
-      var file = state.files.find(function (f) { return f.id === fileId; });
-      if (!file) return;
-
-      inspectedState = {
-        fileId: file.id,
-        fileName: file.name,
-        lineNumber: lineNumber || 1,
-        snippet: snippetText || '',
-        query: queryTerm || lastSearchTerm || ''
-      };
-
-      var panel = document.getElementById('inspectedFilePanel');
-      var titleEl = document.getElementById('inspectedFileTitle');
-      var metaEl = document.getElementById('inspectedMatchMeta');
-      var snipEl = document.getElementById('inspectedSnippetBox');
-      var linesBox = document.getElementById('inspectedLinesContainer');
-      var editArea = document.getElementById('inspectedEditableText');
-
-      if (!panel) return;
-      panel.style.display = 'block';
-
-      if (titleEl) titleEl.textContent = 'الملف: ' + file.name;
-      if (metaEl) metaEl.textContent = 'السطر المطابق: ' + (lineNumber || 1) + (inspectedState.query ? ' • كلمة البحث: "' + inspectedState.query + '"' : '');
-
-      var rawText = String(file.content || '');
-      var lines = rawText.split(/\r?\n/);
-      var chosenSnippet = snippetText || (lines[(lineNumber || 1) - 1] || rawText.slice(0, 260));
-      inspectedState.snippet = chosenSnippet;
-
-      var reRaw = inspectedState.query ? new RegExp('(' + escReg(inspectedState.query) + ')', 'gi') : null;
-      if (snipEl) {
-        snipEl.innerHTML = reRaw ? esc(chosenSnippet).replace(reRaw, '<mark>$1</mark>') : esc(chosenSnippet);
-      }
-
-      if (editArea) {
-        editArea.value = rawText;
-      }
-
-      if (linesBox) {
-        var targetLine = Number(lineNumber || 1);
-        var startLine = Math.max(1, targetLine - 25);
-        var endLine = Math.min(lines.length, targetLine + 35);
-        var linesHtml = '';
-        for (var idx = startLine - 1; idx < endLine; idx++) {
-          var lNum = idx + 1;
-          var isMatch = (lNum === targetLine);
-          var lineContent = reRaw ? esc(lines[idx]).replace(reRaw, '<mark>$1</mark>') : esc(lines[idx]);
-          linesHtml += '<div id="doc_line_' + lNum + '" class="doc-line ' + (isMatch ? 'matched-line' : '') + '">' +
-            '<span class="doc-line-num">' + lNum + '</span>' + lineContent +
-          '</div>';
-        }
-        linesBox.innerHTML = linesHtml || '<div class="file-meta">لا يوجد نص مقروء في هذا الملف.</div>';
-        var targetEl = document.getElementById('doc_line_' + targetLine);
-        if (targetEl && typeof targetEl.scrollIntoView === 'function') {
-          targetEl.scrollIntoView({ block: 'center' });
-        }
-      }
-
-      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      notify('تم فتح الملف "' + file.name + '" وعرض الجزء المطابق في السطر ' + (lineNumber || 1) + '.');
-    }
-
     function appHandleFiles(files) {
       if (!files || !files.length) return;
       for (var i = 0; i < files.length; i++) {
         (function (file) {
+          var fileId = uid('f');
+          var blobUrl = '';
+          try {
+            blobUrl = URL.createObjectURL(file);
+          } catch (e) {}
+          rawFileStore[fileId] = { blob: file, url: blobUrl };
+
           extractFileContent(file).then(function (txt) {
             var ext = file.name.indexOf('.') > -1 ? file.name.split('.').pop().toUpperCase() : 'ANY';
             state.files.unshift({
-              id: uid('f'),
+              id: fileId,
               name: file.name,
               ext: ext,
+              mimeType: file.type || 'application/octet-stream',
               sizeKB: Math.max(1, Math.round((file.size || (txt ? txt.length : 1)) / 1024)),
               content: txt || file.name
             });
             persist();
             renderFiles();
-            notify('تم رفع الملف وفهرسته: ' + file.name);
+            notify('تم رفع الملف وحفظ نسخته الأصلية: ' + file.name);
           });
         })(files[i]);
       }
@@ -1745,7 +1726,6 @@
       var fid = fEl ? fEl.value : 'ALL';
 
       lastSearchTerm = q;
-      selectedMatchIndex = -1;
 
       if (!q) {
         if (sumEl) sumEl.textContent = 'اكتب كلمة أو معلومة للبحث.';
@@ -1792,7 +1772,7 @@
       }
 
       lastMatches = matches;
-      if (sumEl) sumEl.textContent = 'عدد النتائج المطابقة لـ "' + q + '": ' + matches.length + ' (اضغط على أي نتيجة لفتح الملف ورؤية الجزء)';
+      if (sumEl) sumEl.textContent = 'عدد النتائج المطابقة لـ "' + q + '": ' + matches.length + ' (اضغط على أي نتيجة لفتح الملف بأصله)';
       if (!resEl) return;
 
       if (!matches.length) {
@@ -1804,11 +1784,11 @@
       var out = '';
       for (var m = 0; m < Math.min(matches.length, 30); m++) {
         var highlighted = esc(matches[m].text).replace(reRaw, '<mark>$1</mark>');
-        out += '<div id="match_card_' + m + '" class="match-card" onclick="appRun(\'inspect-match\',' + m + ')">' +
+        out += '<div id="match_card_' + m + '" class="match-card" onclick="appRun(\'open-match-orig\',' + m + ')">' +
           '<div class="btn-row" style="justify-content:space-between;margin-bottom:6px;">' +
             '<span class="file-meta"><strong>' + esc(matches[m].fileName) + '</strong> — سطر ' + matches[m].lineNumber + '</span>' +
             '<div class="btn-row">' +
-              '<button type="button" class="btn btn-primary btn-sm" onclick="event.stopPropagation(); appRun(\'inspect-match\',' + m + ')">فتح الملف وعرض الجزء</button>' +
+              '<button type="button" class="btn btn-primary btn-sm" onclick="event.stopPropagation(); appRun(\'open-match-orig\',' + m + ')">فتح الملف الأصلي</button>' +
               '<button type="button" class="btn btn-warning btn-sm" onclick="event.stopPropagation(); appRun(\'alert-match\',' + m + ')">إرسال كتنبيه</button>' +
             '</div>' +
           '</div>' +
@@ -1816,7 +1796,7 @@
         '</div>';
       }
       resEl.innerHTML = out;
-      notify('اكتمل البحث: ' + matches.length + ' نتيجة. اضغط على أي نتيجة لفتح الملف.');
+      notify('اكتمل البحث: ' + matches.length + ' نتيجة. اضغط على أي نتيجة لفتح الملف بأصله.');
     }
 
     function sendEmail(payload, cb) {
@@ -2123,13 +2103,21 @@
         applyTheme();
         notify(state.darkMode ? 'تم تفعيل الوضع الليلي.' : 'تم تفعيل الوضع النهاري.');
       } else if (act === 'load-sample') {
+        var sId = uid('f');
+        var sTxt = 'البند,القسم,الحالة\nتوريد أجهزة,المشتريات,متأخر\nمراجعة الجرد,المخازن,مكتمل\nمتابعة الفواتير,الحسابات,قيد المراجعة';
+        try {
+          var sBlob = new Blob([sTxt], { type: 'text/csv;charset=utf-8' });
+          rawFileStore[sId] = { blob: sBlob, url: URL.createObjectURL(sBlob) };
+        } catch (e) {}
+
         state.files = [
           {
-            id: uid('f'),
+            id: sId,
             name: 'report_sample.csv',
             ext: 'CSV',
+            mimeType: 'text/csv;charset=utf-8',
             sizeKB: 2,
-            content: 'البند,القسم,الحالة\nتوريد أجهزة,المشتريات,متأخر\nمراجعة الجرد,المخازن,مكتمل\nمتابعة الفواتير,الحسابات,قيد المراجعة'
+            content: sTxt
           }
         ];
         state.schedules = [
@@ -2177,10 +2165,16 @@
           return;
         }
         var titleVal = (nt && nt.value.trim()) ? nt.value.trim() : ('ملاحظة_' + (state.files.length + 1));
+        var nId = uid('n');
+        try {
+          var nBlob = new Blob([bodyVal], { type: 'text/plain;charset=utf-8' });
+          rawFileStore[nId] = { blob: nBlob, url: URL.createObjectURL(nBlob) };
+        } catch (e) {}
         state.files.unshift({
-          id: uid('n'),
+          id: nId,
           name: titleVal + '.txt',
           ext: 'TXT',
+          mimeType: 'text/plain;charset=utf-8',
           sizeKB: Math.max(1, Math.round(bodyVal.length / 1024)),
           content: bodyVal
         });
@@ -2192,9 +2186,9 @@
       } else if (act === 'clear-files') {
         state.files = [];
         lastMatches = [];
-        inspectedState = null;
-        var inspPanel = document.getElementById('inspectedFilePanel');
-        if (inspPanel) inspPanel.style.display = 'none';
+        activeOrigMatch = null;
+        var ob = document.getElementById('originalFileBar');
+        if (ob) ob.style.display = 'none';
         persist();
         renderFiles();
         var rc = document.getElementById('searchResultsContainer');
@@ -2202,8 +2196,45 @@
         if (rc) rc.innerHTML = '';
         if (sm) sm.textContent = 'تم مسح الملفات.';
         notify('تم مسح جميع الملفات.');
-      } else if (act === 'open-file-view') {
-        openFileInspector(arg, 1, '', lastSearchTerm);
+      } else if (act === 'open-orig-file') {
+        openOriginalFile(arg, null);
+      } else if (act === 'open-match-orig') {
+        var mt = lastMatches[arg];
+        if (!mt) return;
+        var allCards = document.querySelectorAll('#searchResultsContainer .match-card');
+        for (var cIdx = 0; cIdx < allCards.length; cIdx++) {
+          allCards[cIdx].classList.toggle('selected', cIdx === arg);
+        }
+        openOriginalFile(mt.fileId, mt);
+      } else if (act === 'open-original-tab') {
+        if (!activeOrigMatch) return;
+        var fTarget = state.files.find(function (f) { return f.id === activeOrigMatch.fileId; });
+        var origUrl = getOriginalBlobUrl(fTarget);
+        if (origUrl) {
+          var a = document.createElement('a');
+          a.href = origUrl;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.download = fTarget ? fTarget.name : 'file';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          notify('تم فتح الملف الأصلي.');
+        }
+      } else if (act === 'close-orig-bar') {
+        activeOrigMatch = null;
+        var obClose = document.getElementById('originalFileBar');
+        if (obClose) obClose.style.display = 'none';
+      } else if (act === 'send-orig-alert') {
+        if (!activeOrigMatch) return;
+        setActiveTab('reports-tab');
+        var mmO = document.getElementById('mailMode');
+        var msO = document.getElementById('mailSubject');
+        var mmsgO = document.getElementById('mailMessage');
+        if (mmO) mmO.value = 'رسالة تنبيه (Alert)';
+        if (msO) msO.value = 'تنبيه من الملف الأصلي (' + activeOrigMatch.fileName + ')';
+        if (mmsgO) mmsgO.value = activeOrigMatch.text || ('السطر ' + activeOrigMatch.lineNumber + ' في ' + activeOrigMatch.fileName);
+        notify('تم نقل الجزء المحدد إلى نموذج التنبيه.');
       } else if (act === 'focus-file') {
         var sf = document.getElementById('searchFileFilter');
         var sq = document.getElementById('searchQueryInput');
@@ -2212,69 +2243,34 @@
         notify('تم تحديد الملف للبحث فيه.');
       } else if (act === 'delete-file') {
         state.files = state.files.filter(function (f) { return f.id !== arg; });
-        if (inspectedState && inspectedState.fileId === arg) {
-          inspectedState = null;
-          var pClose = document.getElementById('inspectedFilePanel');
-          if (pClose) pClose.style.display = 'none';
+        if (rawFileStore[arg] && rawFileStore[arg].url) {
+          try { URL.revokeObjectURL(rawFileStore[arg].url); } catch (e) {}
+          delete rawFileStore[arg];
+        }
+        if (activeOrigMatch && activeOrigMatch.fileId === arg) {
+          activeOrigMatch = null;
+          var obDel = document.getElementById('originalFileBar');
+          if (obDel) obDel.style.display = 'none';
         }
         persist();
         renderFiles();
         notify('تم حذف الملف.');
       } else if (act === 'run-search') {
         runSearch();
-      } else if (act === 'inspect-match') {
-        var mt = lastMatches[arg];
-        if (!mt) return;
-        selectedMatchIndex = arg;
-        var allCards = document.querySelectorAll('#searchResultsContainer .match-card');
-        for (var cIdx = 0; cIdx < allCards.length; cIdx++) {
-          allCards[cIdx].classList.toggle('selected', cIdx === arg);
-        }
-        openFileInspector(mt.fileId, mt.lineNumber, mt.text, lastSearchTerm);
-      } else if (act === 'close-inspector') {
-        inspectedState = null;
-        var pHide = document.getElementById('inspectedFilePanel');
-        if (pHide) pHide.style.display = 'none';
-      } else if (act === 'save-inspected-file') {
-        if (!inspectedState) return;
-        var edArea = document.getElementById('inspectedEditableText');
-        var newContent = edArea ? edArea.value : '';
-        var fObj = state.files.find(function (f) { return f.id === inspectedState.fileId; });
-        if (fObj) {
-          fObj.content = newContent;
-          fObj.sizeKB = Math.max(1, Math.round(newContent.length / 1024));
-          persist();
-          renderFiles();
-          openFileInspector(fObj.id, inspectedState.lineNumber, '', inspectedState.query);
-          notify('تم حفظ التعديلات على الملف: ' + fObj.name);
-        }
-      } else if (act === 'send-inspected-alert') {
-        var edNow = document.getElementById('inspectedEditableText');
-        var snippetToSend = (inspectedState && inspectedState.snippet) || (edNow ? edNow.value.slice(0, 300) : '');
-        var fileLabel = (inspectedState && inspectedState.fileName) || 'الملف';
-        setActiveTab('reports-tab');
-        var mmInsp = document.getElementById('mailMode');
-        var msInsp = document.getElementById('mailSubject');
-        var mmsgInsp = document.getElementById('mailMessage');
-        if (mmInsp) mmInsp.value = 'رسالة تنبيه (Alert)';
-        if (msInsp) msInsp.value = 'تنبيه من الملف (' + fileLabel + ')';
-        if (mmsgInsp) mmsgInsp.value = snippetToSend;
-        notify('تم نقل الجزء المحدد من الملف إلى نموذج التنبيه.');
       } else if (act === 'reset-search') {
         var sq2 = document.getElementById('searchQueryInput');
         var sf2 = document.getElementById('searchFileFilter');
         var rc2 = document.getElementById('searchResultsContainer');
         var sm2 = document.getElementById('searchSummary');
-        var inspReset = document.getElementById('inspectedFilePanel');
+        var obReset = document.getElementById('originalFileBar');
         if (sq2) sq2.value = '';
         if (sf2) sf2.value = 'ALL';
         if (rc2) rc2.innerHTML = '';
         if (sm2) sm2.textContent = 'لم يتم البحث بعد.';
-        if (inspReset) inspReset.style.display = 'none';
+        if (obReset) obReset.style.display = 'none';
         lastMatches = [];
         lastSearchTerm = '';
-        selectedMatchIndex = -1;
-        inspectedState = null;
+        activeOrigMatch = null;
         notify('تمت إعادة ضبط البحث.');
       } else if (act === 'copy-matches') {
         if (!lastMatches.length) {
@@ -2549,7 +2545,7 @@
         }
         state = createDefaultState();
         lastMatches = [];
-        inspectedState = null;
+        activeOrigMatch = null;
         renderAll();
         notify('تمت إعادة ضبط النظام.');
       }
