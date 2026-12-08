@@ -1,1 +1,2155 @@
-<!DOCTYPE html> <html lang="ar" dir="rtl"> <head>   <meta charset="UTF-8" />   <meta name="viewport" content="width=device-width, initial-scale=1.0" />   <title>مُنسّق المعرفة والتقارير الذكي</title>   <style>     :root {       --bg-app: #0b1120;       --bg-surface: #111827;       --bg-elevated: #1e293b;       --bg-input: #0f172a;       --text-primary: #f8fafc;       --text-secondary: #cbd5e1;       --text-muted: #94a3b8;       --accent: #0ea5e9;       --accent-hover: #0284c7;       --accent-soft: rgba(14, 165, 233, 0.16);       --success: #10b981;       --warning: #f59e0b;       --danger: #ef4444;       --border: rgba(148, 163, 184, 0.22);       --border-strong: rgba(148, 163, 184, 0.36);       --radius-sm: 8px;       --radius-md: 14px;       --radius-lg: 20px;       --font-sans: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;     }      body.light-theme {       --bg-app: #f1f5f9;       --bg-surface: #ffffff;       --bg-elevated: #f8fafc;       --bg-input: #f1f5f9;       --text-primary: #0f172a;       --text-secondary: #334155;       --text-muted: #64748b;       --accent: #0284c7;       --accent-hover: #0369a1;       --accent-soft: rgba(2, 132, 199, 0.12);       --border: rgba(15, 23, 42, 0.14);       --border-strong: rgba(15, 23, 42, 0.26);     }      *, *::before, *::after {       box-sizing: border-box;     }      body {       margin: 0;       font-family: var(--font-sans);       background-color: var(--bg-app);       color: var(--text-primary);       line-height: 1.65;       min-height: 100vh;     }      .topbar {       position: sticky;       top: 0;       z-index: 40;       background: var(--bg-surface);       border-bottom: 1px solid var(--border);     }      .topbar-inner {       max-width: 1320px;       margin-inline: auto;       padding: 12px 20px;       display: flex;       align-items: center;       justify-content: space-between;       gap: 12px;       flex-wrap: wrap;     }      .brand {       display: flex;       align-items: center;       gap: 12px;     }      .brand-logo {       width: 42px;       height: 42px;       border-radius: 12px;       background: linear-gradient(135deg, #0ea5e9, #10b981);       display: grid;       place-items: center;       color: #ffffff;       font-weight: 800;       font-size: 1.15rem;     }      .brand-title {       margin: 0;       font-size: 1.08rem;       font-weight: 800;     }      .brand-sub {       margin: 0;       font-size: 0.78rem;       color: var(--text-muted);     }      .nav-tabs, .header-actions, .btn-row {       display: flex;       align-items: center;       gap: 8px;       flex-wrap: wrap;     }      .nav-btn {       border: 1px solid transparent;       background: transparent;       color: var(--text-secondary);       font-family: inherit;       font-size: 0.9rem;       font-weight: 700;       padding: 8px 14px;       border-radius: var(--radius-sm);       cursor: pointer;     }      .nav-btn:hover {       background: var(--bg-elevated);       color: var(--text-primary);     }      .nav-btn.active {       background: var(--accent-soft);       color: var(--accent);       border-color: var(--accent);     }      .status-banner {       max-width: 1320px;       margin: 14px auto 0;       padding: 10px 18px;       background: var(--accent-soft);       border: 1px solid var(--accent);       border-radius: var(--radius-md);       font-size: 0.86rem;       font-weight: 700;       color: var(--text-primary);       display: flex;       justify-content: space-between;       align-items: center;       gap: 10px;       flex-wrap: wrap;     }      .container {       max-width: 1320px;       margin-inline: auto;       padding: 18px 20px 64px;     }      .kpi-grid {       display: grid;       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));       gap: 14px;       margin-bottom: 22px;     }      .kpi-card {       background: var(--bg-surface);       border: 1px solid var(--border);       border-radius: var(--radius-md);       padding: 14px 18px;       display: flex;       justify-content: space-between;       align-items: center;     }      .kpi-label {       font-size: 0.82rem;       color: var(--text-muted);       display: block;     }      .kpi-value {       font-size: 1.5rem;       font-weight: 800;     }      .kpi-pill {       font-size: 0.75rem;       padding: 4px 10px;       border-radius: 999px;       background: var(--accent-soft);       color: var(--accent);       font-weight: 700;     }      .section-panel {       display: none;     }      .section-panel.active {       display: block;     }      .grid-2 {       display: grid;       grid-template-columns: repeat(2, minmax(0, 1fr));       gap: 20px;     }      @media (max-width: 960px) {       .grid-2 {         grid-template-columns: 1fr;       }     }      .card {       background: var(--bg-surface);       border: 1px solid var(--border);       border-radius: var(--radius-lg);       padding: 20px;       margin-bottom: 20px;     }      .card-header {       display: flex;       align-items: center;       justify-content: space-between;       gap: 12px;       flex-wrap: wrap;       margin-bottom: 16px;       padding-bottom: 12px;       border-bottom: 1px solid var(--border);     }      .card-title {       margin: 0;       font-size: 1.1rem;       font-weight: 700;     }      .card-desc {       margin: 4px 0 0;       font-size: 0.85rem;       color: var(--text-muted);     }      .form-grid {       display: grid;       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));       gap: 12px;     }      .field {       display: flex;       flex-direction: column;       gap: 6px;       margin-bottom: 12px;     }      label {       font-size: 0.86rem;       font-weight: 600;       color: var(--text-secondary);     }      input[type="text"],     input[type="email"],     input[type="datetime-local"],     input[type="url"],     select,     textarea {       width: 100%;       font-family: inherit;       font-size: 0.92rem;       color: var(--text-primary);       background: var(--bg-input);       border: 1px solid var(--border-strong);       border-radius: var(--radius-sm);       padding: 10px 12px;     }      textarea {       min-height: 90px;       resize: vertical;     }      .btn {       font-family: inherit;       font-size: 0.88rem;       font-weight: 700;       border: 1px solid transparent;       border-radius: var(--radius-sm);       padding: 9px 14px;       cursor: pointer;       display: inline-flex;       align-items: center;       justify-content: center;       gap: 6px;     }      .btn-primary {       background: var(--accent);       color: #ffffff;     }      .btn-primary:hover {       background: var(--accent-hover);     }      .btn-secondary {       background: var(--bg-elevated);       color: var(--text-primary);       border-color: var(--border-strong);     }      .btn-success {       background: var(--success);       color: #ffffff;     }      .btn-warning {       background: var(--warning);       color: #0f172a;     }      .btn-danger {       background: transparent;       color: var(--danger);       border-color: var(--danger);     }      .btn-sm {       padding: 6px 11px;       font-size: 0.8rem;     }      .dropzone {       border: 2px dashed var(--border-strong);       border-radius: var(--radius-md);       padding: 22px 16px;       text-align: center;       background: var(--bg-input);       cursor: pointer;       margin-bottom: 14px;     }      .dropzone.dragover {       border-color: var(--accent);       background: var(--accent-soft);     }      .file-item, .match-card {       background: var(--bg-elevated);       border: 1px solid var(--border);       border-radius: var(--radius-md);       padding: 12px 14px;       margin-top: 10px;     }      .match-card {       cursor: pointer;       transition: border-color 0.15s ease, background-color 0.15s ease;     }      .match-card:hover {       border-color: var(--accent);     }      .match-card.selected {       border-color: var(--accent);       background: var(--accent-soft);     }      .file-item {       display: flex;       align-items: center;       justify-content: space-between;       gap: 10px;       flex-wrap: wrap;     }      .file-meta {       font-size: 0.78rem;       color: var(--text-muted);     }      .modal-backdrop {       position: fixed;       inset: 0;       z-index: 90;       background: rgba(2, 6, 23, 0.78);       display: none;       align-items: center;       justify-content: center;       padding: 18px;     }      .modal-backdrop.open {       display: flex;     }      .modal-dialog {       width: 100%;       max-width: 820px;       max-height: 90vh;       overflow-y: auto;       background: var(--bg-surface);       border: 1px solid var(--border-strong);       border-radius: var(--radius-lg);       padding: 20px;     }      .file-viewer-scroll {       max-height: 270px;       overflow-y: auto;       background: var(--bg-input);       border: 1px solid var(--border);       border-radius: var(--radius-sm);       padding: 10px 12px;       margin-top: 10px;       font-size: 0.86rem;     }      .doc-line {       padding: 4px 8px;       border-radius: 5px;       margin-bottom: 3px;       white-space: pre-wrap;       word-break: break-word;       cursor: pointer;     }      .doc-line:hover {       background: var(--bg-elevated);     }      .doc-line-num {       color: var(--text-muted);       font-size: 0.75rem;       margin-inline-end: 8px;       user-select: none;     }      .doc-line.matched-line {       background: rgba(245, 158, 11, 0.25);       border-inline-start: 3px solid var(--warning);       font-weight: 700;     }      mark {       background: rgba(245, 158, 11, 0.44);       color: inherit;       padding: 1px 4px;       border-radius: 4px;     }      .table-wrap {       overflow-x: auto;       border: 1px solid var(--border);       border-radius: var(--radius-md);       margin-top: 12px;     }      table {       width: 100%;       border-collapse: collapse;       font-size: 0.86rem;     }      th, td {       padding: 10px 12px;       text-align: start;       border-bottom: 1px solid var(--border);     }      th {       background: var(--bg-elevated);       font-weight: 700;     }      .badge {       display: inline-block;       padding: 3px 9px;       border-radius: 999px;       font-size: 0.75rem;       font-weight: 700;       background: var(--accent-soft);       color: var(--accent);     }      .badge-warn {       background: rgba(245, 158, 11, 0.2);       color: #f59e0b;     }      .badge-ok {       background: rgba(16, 185, 129, 0.2);       color: #10b981;     }      .theme-selector {       display: grid;       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));       gap: 10px;       margin-bottom: 14px;     }      .theme-option {       border: 2px solid var(--border);       border-radius: var(--radius-md);       padding: 10px;       cursor: pointer;       background: var(--bg-input);       text-align: start;       font-family: inherit;       color: var(--text-primary);     }      .theme-option.active {       border-color: var(--accent);     }      .theme-swatch {       height: 24px;       border-radius: 6px;       margin-bottom: 6px;     }      .slide-canvas {       border-radius: var(--radius-lg);       padding: 26px;       min-height: 320px;       display: grid;       grid-template-columns: 1.15fr 0.85fr;       gap: 20px;       align-items: center;       border: 1px solid var(--border-strong);     }      @media (max-width: 780px) {       .slide-canvas {         grid-template-columns: 1fr;       }     }      .slide-canvas.theme-midnight {       background: linear-gradient(135deg, #0f172a, #1e293b 65%, #0c4a6e);       color: #f8fafc;     }      .slide-canvas.theme-ivory {       background: linear-gradient(135deg, #ffffff, #e2e8f0);       color: #0f172a;     }      .slide-canvas.theme-emerald {       background: linear-gradient(135deg, #064e3b, #0f766e);       color: #ecfdf5;     }      .slide-canvas.theme-crimson {       background: linear-gradient(135deg, #4c0519, #9f1239);       color: #fff1f2;     }      .slide-heading {       margin: 6px 0 10px;       font-size: 1.55rem;       font-weight: 800;     }      .slide-body {       margin: 0;       white-space: pre-wrap;     }      .slide-media-box {       border-radius: var(--radius-md);       min-height: 200px;       max-height: 260px;       overflow: hidden;       display: grid;       place-items: center;       background: rgba(0, 0, 0, 0.2);       padding: 8px;     }      .slide-media-box img {       max-width: 100%;       max-height: 240px;       object-fit: cover;       border-radius: 8px;     }      .slide-thumbs {       display: flex;       gap: 8px;       overflow-x: auto;       margin-top: 12px;       padding-bottom: 4px;     }      .thumb-btn {       min-width: 140px;       background: var(--bg-elevated);       border: 2px solid var(--border);       border-radius: var(--radius-sm);       padding: 8px 10px;       text-align: start;       cursor: pointer;       color: var(--text-primary);       font-family: inherit;     }      .thumb-btn.active {       border-color: var(--accent);     }      .presenter-overlay {       position: fixed;       inset: 0;       z-index: 100;       background: #020617;       display: none;       flex-direction: column;       justify-content: space-between;       padding: 20px;     }      .presenter-overlay.open {       display: flex;     }      .presenter-stage {       flex: 1;       display: grid;       place-items: center;     }      .presenter-stage .slide-canvas {       width: 100%;       max-width: 1080px;       min-height: 420px;     }      .toast-container {       position: fixed;       bottom: 20px;       left: 20px;       z-index: 120;       display: flex;       flex-direction: column;       gap: 8px;       max-width: 380px;     }      .toast {       background: var(--bg-surface);       color: var(--text-primary);       border: 1px solid var(--border-strong);       border-inline-start: 4px solid var(--accent);       border-radius: var(--radius-md);       padding: 10px 14px;       font-size: 0.88rem;       font-weight: 700;     }      #printSlidesDeck {       display: none;     }      @media print {       .topbar, .status-banner, .container, .presenter-overlay, .modal-backdrop, .toast-container {         display: none !important;       }       #printSlidesDeck {         display: block !important;         padding: 12px;       }       .print-slide-page {         page-break-after: always;         break-after: page;         margin-bottom: 18px;       }       .print-slide-page:last-child {         page-break-after: auto;         break-after: auto;       }     }   </style> </head> <body>   <header class="topbar">     <div class="topbar-inner">       <div class="brand">         <div class="brand-logo" aria-hidden="true">ذ</div>         <div>           <h1 class="brand-title">مُنسّق المعرفة والتقارير الذكي</h1>           <p class="brand-sub">رفع أي امتداد + معاينة الجزء قبل التنبيه + PDF/Word + إرسال بريد فعلي</p>         </div>       </div>        <nav class="nav-tabs" aria-label="الأقسام الرئيسية">         <button type="button" class="nav-btn active" data-tab="files-tab" onclick="appRun('tab','files-tab')">1. الملفات والبحث</button>         <button type="button" class="nav-btn" data-tab="reports-tab" onclick="appRun('tab','reports-tab')">2. التقارير والتنبيهات</button>         <button type="button" class="nav-btn" data-tab="slides-tab" onclick="appRun('tab','slides-tab')">3. صانع العروض</button>         <button type="button" class="nav-btn" data-tab="settings-tab" onclick="appRun('tab','settings-tab')">4. الربط والبيانات</button>       </nav>        <div class="header-actions">         <button type="button" id="themeToggleBtn" class="btn btn-secondary btn-sm" onclick="appRun('toggle-theme')">الوضع النهاري</button>         <button type="button" id="loadSampleBtn" class="btn btn-primary btn-sm" onclick="appRun('load-sample')">تحميل بيانات تجريبية</button>       </div>     </div>   </header>    <div style="padding-inline: 20px;">     <div class="status-banner" role="status">       <span id="liveStatusText">النظام جاهز — اضغط على أي نتيجة بحث لفتح الملف ورؤية الجزء الظاهر قبل إرسال التنبيه.</span>       <span id="mailGatewayBadge" class="badge badge-warn">حالة البريد: محاكاة (أضف مفاتيح EmailJS أو API للإرسال الفعلي)</span>     </div>   </div>    <main class="container">     <section class="kpi-grid" aria-label="إحصائيات المنصة">       <div class="kpi-card">         <div>           <span class="kpi-label">الملفات المرفوعة</span>           <span id="kpiFiles" class="kpi-value">0</span>         </div>         <span class="kpi-pill">أي امتداد</span>       </div>       <div class="kpi-card">         <div>           <span class="kpi-label">إيميلات الشيتات</span>           <span id="kpiSchedules" class="kpi-value">0</span>         </div>         <span class="kpi-pill">جدولة</span>       </div>       <div class="kpi-card">         <div>           <span class="kpi-label">التنبيهات والتقارير</span>           <span id="kpiLogs" class="kpi-value">0</span>         </div>         <span class="kpi-pill">سجل الإرسال</span>       </div>       <div class="kpi-card">         <div>           <span class="kpi-label">شرائح العرض</span>           <span id="kpiSlides" class="kpi-value">0</span>         </div>         <span class="kpi-pill">PDF / Word</span>       </div>     </section>      <!-- TAB 1 -->     <section id="files-tab" class="section-panel active">       <div class="grid-2">         <div class="card">           <div class="card-header">             <div>               <h2 class="card-title">رفع أي ملف بأي امتداد والبحث داخله</h2>               <p class="card-desc">يقبل أي امتداد (TXT, CSV, JSON, PDF, DOCX, XLSX, PPTX, LOG, CODE وأي امتداد آخر)</p>             </div>             <button type="button" class="btn btn-danger btn-sm" onclick="appRun('clear-files')">مسح الملفات</button>           </div>            <div id="dropzone" class="dropzone" tabindex="0" role="button" onclick="appRun('pick-files')">             <strong>اضغط هنا لاختيار ملف بأي امتداد أو اسحب الملفات إلى هنا</strong>             <div class="file-meta">يتم استخراج النص تلقائيًا للملفات النصية ومستندات الأوفيس والمضغوطة والـ PDF</div>           </div>           <input type="file" id="fileInput" accept="*/*" multiple hidden onchange="appHandleFiles(this.files); this.value='';" />            <div class="field">             <label for="quickNoteTitle">إضافة نص أو معلومة مباشرة للفهرس</label>             <input type="text" id="quickNoteTitle" placeholder="عنوان المعلومة (مثال: متابعة الفواتير)" />           </div>           <div class="field">             <textarea id="quickNoteBody" placeholder="اكتب أو الصق النص الذي تريد البحث فيه..."></textarea>           </div>           <div class="btn-row">             <button type="button" class="btn btn-secondary" onclick="appRun('add-note')">إضافة النص للفهرس</button>             <button type="button" class="btn btn-primary" onclick="appRun('pick-files')">اختيار ملف بأي امتداد</button>           </div>            <div id="uploadedFilesList"></div>         </div>          <div class="card">           <div class="card-header">             <div>               <h2 class="card-title">البحث وفتح الملف لمعاينة الجزء قبل التنبيه</h2>               <p class="card-desc">اضغط على أي نتيجة لفتح الملف ورؤية الجزء الظاهر قبل إرسال التنبيه</p>             </div>             <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('reset-search')">إعادة ضبط</button>           </div>            <div class="form-grid">             <div class="field">               <label for="searchQueryInput">كلمة أو معلومة البحث</label>               <input type="text" id="searchQueryInput" placeholder="اكتب كلمة موجودة في الملف..." onkeydown="if(event.key==='Enter'){appRun('run-search');}" />             </div>             <div class="field">               <label for="searchFileFilter">النطاق</label>               <select id="searchFileFilter">                 <option value="ALL">كل الملفات</option>               </select>             </div>           </div>            <div class="btn-row">             <button type="button" class="btn btn-primary" onclick="appRun('run-search')">بحث الآن</button>             <button type="button" class="btn btn-secondary" onclick="appRun('copy-matches')">نسخ النتائج</button>             <button type="button" class="btn btn-warning" onclick="appRun('matches-to-alert')">إرسال النتائج كتنبيه</button>           </div>            <div id="searchSummary" class="file-meta" style="margin-top: 10px;">لم يتم البحث بعد.</div>           <div id="searchResultsContainer"></div>         </div>       </div>     </section>      <!-- TAB 2 -->     <section id="reports-tab" class="section-panel">       <div class="grid-2">         <div class="card">           <div class="card-header">             <div>               <h2 class="card-title">إضافة إيميل وجدولة تقرير بشيت معين</h2>               <p class="card-desc">حدد الإيميل، الشيت، ما يهمه رؤيته، والوقت المطلوب</p>             </div>             <button type="button" class="btn btn-success btn-sm" onclick="appRun('export-schedules')">تصدير شيت CSV</button>           </div>            <form id="scheduleForm" onsubmit="event.preventDefault(); appRun('save-schedule');">             <div class="form-grid">               <div class="field">                 <label for="schedEmail">البريد الإلكتروني</label>                 <input type="email" id="schedEmail" required placeholder="user@example.com" />               </div>               <div class="field">                 <label for="schedSheetName">اسم الشيت</label>                 <input type="text" id="schedSheetName" required placeholder="مثال: شيت المخزون" />               </div>             </div>             <div class="form-grid">               <div class="field">                 <label for="schedFocusTopic">ما الذي يهمه رؤيته؟</label>                 <input type="text" id="schedFocusTopic" required placeholder="مثال: الأصناف منخفضة الرصيد" />               </div>               <div class="field">                 <label for="schedTime">الوقت المحدد</label>                 <input type="datetime-local" id="schedTime" required />               </div>             </div>             <div class="btn-row">               <button type="submit" class="btn btn-primary">حفظ الجدولة</button>               <button type="button" class="btn btn-secondary" onclick="appRun('clear-schedule-form')">تفريغ</button>             </div>           </form>            <div class="table-wrap">             <table>               <thead>                 <tr>                   <th>الإيميل</th>                   <th>الشيت</th>                   <th>المطلوب رؤيته</th>                   <th>الوقت</th>                   <th>إجراءات</th>                 </tr>               </thead>               <tbody id="schedulesTableBody"></tbody>             </table>           </div>         </div>          <div class="card">           <div class="card-header">             <div>               <h2 class="card-title">إرسال تقرير أو شيت أو تنبيه لإيميل فعلي</h2>               <p class="card-desc">يُرسل فعليًا عبر EmailJS أو Backend API المضبوط في تبويب الربط، أو يفتح تطبيق البريد</p>             </div>             <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('fill-top-match')">جلب آخر نتيجة بحث</button>           </div>            <form id="directMailForm" onsubmit="event.preventDefault(); appRun('send-direct-mail');">             <div class="form-grid">               <div class="field">                 <label for="mailRecipient">إيميل المستلم الفعلي</label>                 <input type="email" id="mailRecipient" required placeholder="name@example.com" />               </div>               <div class="field">                 <label for="mailMode">نوع الإرسال</label>                 <select id="mailMode">                   <option value="تقرير (Report)">تقرير (Report)</option>                   <option value="شيت (Sheet)">شيت (Sheet)</option>                   <option value="رسالة تنبيه (Alert)">رسالة تنبيه (Alert)</option>                 </select>               </div>             </div>             <div class="field">               <label for="mailSubject">العنوان</label>               <input type="text" id="mailSubject" required placeholder="عنوان التقرير أو الشيت أو التنبيه" />             </div>             <div class="field">               <label for="mailMessage">نص التقرير أو الشيت أو التنبيه</label>               <textarea id="mailMessage" required placeholder="اكتب تفاصيل التقرير أو بيانات الشيت أو نص التنبيه..."></textarea>             </div>             <div class="btn-row">               <button type="submit" class="btn btn-primary">إرسال فعلي الآن</button>               <button type="button" class="btn btn-success" onclick="appRun('open-mailto')">فتح في تطبيق البريد (mailto)</button>               <button type="button" class="btn btn-secondary" onclick="appRun('preview-mail')">معاينة</button>               <button type="button" class="btn btn-secondary" onclick="appRun('clear-mail-form')">تفريغ</button>             </div>           </form>            <div id="mailPreviewBox" class="match-card" style="display: none; cursor: default;"></div>            <div style="margin-top: 16px;">             <div class="btn-row" style="justify-content: space-between;">               <strong>سجل الإرسال والتنبيهات</strong>               <button type="button" class="btn btn-danger btn-sm" onclick="appRun('clear-logs')">مسح السجل</button>             </div>             <div class="table-wrap">               <table>                 <thead>                   <tr>                     <th>النوع</th>                     <th>إلى</th>                     <th>العنوان</th>                     <th>الحالة / القناة</th>                     <th>حذف</th>                   </tr>                 </thead>                 <tbody id="mailLogsTableBody"></tbody>               </table>             </div>           </div>         </div>       </div>     </section>      <!-- TAB 3 -->     <section id="slides-tab" class="section-panel">       <div class="grid-2">         <div class="card">           <div class="card-header">             <div>               <h2 class="card-title">إعداد البريزينتيشن وتنزيله PDF أو Word</h2>               <p class="card-desc">عدّل الشرائح والصور، اعرضها بملء الشاشة، ونزّلها كـ PDF أو Word مباشرة</p>             </div>           </div>            <div class="field">             <label for="deckTitleInput">عنوان العرض التقديمي</label>             <input type="text" id="deckTitleInput" oninput="appRun('deck-title', this.value)" />           </div>            <label style="display: block; margin-bottom: 6px;">قوالب التصميم الجاهزة:</label>           <div class="theme-selector">             <button type="button" class="theme-option active" data-theme="theme-midnight" onclick="appRun('set-theme','theme-midnight')">               <div class="theme-swatch" style="background: linear-gradient(135deg, #0f172a, #0ea5e9);"></div>               <strong>ليلي احترافي</strong>             </button>             <button type="button" class="theme-option" data-theme="theme-ivory" onclick="appRun('set-theme','theme-ivory')">               <div class="theme-swatch" style="background: linear-gradient(135deg, #ffffff, #cbd5e1);"></div>               <strong>ناصع عصري</strong>             </button>             <button type="button" class="theme-option" data-theme="theme-emerald" onclick="appRun('set-theme','theme-emerald')">               <div class="theme-swatch" style="background: linear-gradient(135deg, #064e3b, #10b981);"></div>               <strong>زمردي تنفيذي</strong>             </button>             <button type="button" class="theme-option" data-theme="theme-crimson" onclick="appRun('set-theme','theme-crimson')">               <div class="theme-swatch" style="background: linear-gradient(135deg, #4c0519, #e11d48);"></div>               <strong>عنابي رسمي</strong>             </button>           </div>            <div class="field">             <label for="slideTitleInput">عنوان الشريحة الحالية (#<span id="currentSlideNumEditor">1</span>)</label>             <input type="text" id="slideTitleInput" />           </div>           <div class="field">             <label for="slideTextInput">الكلام والنقاط في الشريحة الحالية</label>             <textarea id="slideTextInput"></textarea>           </div>           <div class="form-grid">             <div class="field">               <label for="slideImageFile">صورة من الجهاز</label>               <input type="file" id="slideImageFile" accept="image/*" onchange="appHandleSlideImage(this.files); this.value='';" />             </div>             <div class="field">               <label for="slideImageUrl">أو رابط صورة (URL)</label>               <input type="url" id="slideImageUrl" placeholder="https://..." />             </div>           </div>            <div class="btn-row" style="margin-bottom: 14px;">             <button type="button" class="btn btn-primary" onclick="appRun('apply-slide')">تحديث الشريحة</button>             <button type="button" class="btn btn-success" onclick="appRun('add-slide')">إضافة شريحة</button>             <button type="button" class="btn btn-secondary" onclick="appRun('duplicate-slide')">تكرار الشريحة</button>             <button type="button" class="btn btn-danger" onclick="appRun('delete-slide')">حذف الشريحة</button>             <button type="button" class="btn btn-secondary" onclick="appRun('clear-slide-img')">إزالة الصورة</button>           </div>            <div class="field" style="background: var(--bg-elevated); padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border);">             <label style="margin-bottom: 6px;">عرض البريزينتيشن وتنزيله PDF أو Word:</label>             <div class="btn-row">               <button type="button" class="btn btn-primary" onclick="appRun('open-presenter')">عرض البريزينتيشن</button>               <button type="button" class="btn btn-success" onclick="appRun('export-pdf')">تنزيل PDF</button>               <button type="button" class="btn btn-secondary" onclick="appRun('export-word')">تنزيل Word (.doc)</button>             </div>           </div>         </div>          <div class="card">           <div class="card-header">             <div>               <h2 id="previewDeckHeading" class="card-title">معاينة العرض التقديمي</h2>               <p class="card-desc">تنقل بين الشرائح أو اضغط «عرض البريزينتيشن» للتشغيل الكامل</p>             </div>             <div class="btn-row">               <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('prev-slide')">السابقة</button>               <span id="slideCounterBadge" class="kpi-pill">1 / 1</span>               <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('next-slide')">التالية</button>             </div>           </div>            <div id="slideCanvasPreview" class="slide-canvas theme-midnight">             <div>               <span id="previewSlideBadge" class="badge">شريحة 1</span>               <h3 id="previewSlideTitle" class="slide-heading">عنوان الشريحة</h3>               <p id="previewSlideText" class="slide-body"></p>             </div>             <div id="previewSlideMedia" class="slide-media-box">               <span class="file-meta">لا توجد صورة في هذه الشريحة</span>             </div>           </div>            <div id="slideThumbsContainer" class="slide-thumbs"></div>           <div id="fallbackOutputBox" class="match-card" style="display: none; cursor: default;"></div>         </div>       </div>     </section>      <!-- TAB 4 -->     <section id="settings-tab" class="section-panel">       <div class="grid-2">         <div class="card">           <div class="card-header">             <div>               <h2 class="card-title">تفعيل الإرسال الفعلي للبريد (EmailJS أو Backend API)</h2>               <p class="card-desc">أدخل بيانات EmailJS أو رابط Backend API لإرسال الرسائل فعليًا إلى أي بريد إلكتروني</p>             </div>           </div>            <form id="integrationForm" onsubmit="event.preventDefault(); appRun('save-integration');">             <div class="field">               <label for="deliveryProvider">قناة الإرسال</label>               <select id="deliveryProvider" onchange="appRun('provider-changed', this.value)">                 <option value="auto">تلقائي (EmailJS ثم Backend ثم محاكاة)</option>                 <option value="emailjs">EmailJS (إرسال فعلي من المتصفح)</option>                 <option value="backend">Backend API / خادم بريد (إرسال فعلي)</option>                 <option value="simulation">محاكاة فقط (بدون إرسال فعلي)</option>               </select>             </div>             <div class="form-grid">               <div class="field">                 <label for="emailjsPublicKey">EmailJS Public Key</label>                 <input type="text" id="emailjsPublicKey" placeholder="مثال: user_xxxxxxxxxx" />               </div>               <div class="field">                 <label for="emailjsServiceId">EmailJS Service ID</label>                 <input type="text" id="emailjsServiceId" placeholder="مثال: service_xxxxxxx" />               </div>               <div class="field">                 <label for="emailjsTemplateId">EmailJS Template ID</label>                 <input type="text" id="emailjsTemplateId" placeholder="مثال: template_xxxxxxx" />               </div>             </div>             <div class="form-grid">               <div class="field">                 <label for="backendEndpointUrl">Backend Endpoint URL (مكان ربط الباكاند)</label>                 <input type="url" id="backendEndpointUrl" placeholder="https://your-server.com/api/send-email" />               </div>               <div class="field">                 <label for="backendAuthToken">Bearer Token / API Key (اختياري)</label>                 <input type="text" id="backendAuthToken" placeholder="Bearer ..." />               </div>             </div>             <div class="btn-row">               <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>               <button type="button" class="btn btn-success" onclick="appRun('test-connection')">اختبار الإرسال</button>             </div>           </form>         </div>          <div class="card">           <div class="card-header">             <div>               <h2 class="card-title">النسخ الاحتياطي والبيانات</h2>               <p class="card-desc">حفظ تلقائي في المتصفح مع بديل في الذاكرة للبيئات المقيّدة</p>             </div>           </div>           <div class="btn-row">             <button type="button" class="btn btn-success" onclick="appRun('export-backup')">تصدير نسخة كاملة</button>             <button type="button" class="btn btn-secondary" onclick="appRun('import-backup-pick')">استعادة نسخة</button>             <button type="button" class="btn btn-danger" onclick="appRun('reset-all')">إعادة ضبط الكل</button>           </div>           <input type="file" id="importWorkspaceInput" accept=".json,application/json" hidden onchange="appHandleImportBackup(this.files); this.value='';" />         </div>       </div>     </section>   </main>    <!-- نافذة فتح الملف ومعاينة الجزء المطابق قبل إرسال التنبيه -->   <div id="fileModalOverlay" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalFileTitle">     <div class="modal-dialog">       <div class="btn-row" style="justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--border);">         <div>           <h2 id="modalFileTitle" class="card-title">معاينة الملف والجزء المطابق</h2>           <div id="modalMatchMeta" class="file-meta"></div>         </div>         <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('close-modal')">إغلاق</button>       </div>        <div class="match-card" style="cursor: default;">         <div class="file-meta"><strong>الجزء المحدد الذي ظهر لك في البحث:</strong></div>         <div id="modalSnippetBox" style="margin-top: 6px; font-weight: 700;"></div>       </div>        <div class="file-meta" style="margin-top: 10px;">محتوى الملف مع تظليل الجزء المطابق (اضغط على أي سطر لتحديده):</div>       <div id="modalLinesContainer" class="file-viewer-scroll"></div>        <div class="field" style="margin-top: 12px;">         <label for="modalEditableText">تعديل محتوى الملف (اختياري)</label>         <textarea id="modalEditableText" style="min-height: 95px;"></textarea>       </div>        <div class="btn-row" style="justify-content: flex-end;">         <button type="button" class="btn btn-success" onclick="appRun('save-modal-file')">حفظ التعديل على الملف</button>         <button type="button" class="btn btn-warning" onclick="appRun('send-modal-alert')">إرسال هذا الجزء كتنبيه</button>         <button type="button" class="btn btn-secondary" onclick="appRun('close-modal')">إغلاق</button>       </div>     </div>   </div>    <div id="printSlidesDeck"></div>    <div id="presenterOverlay" class="presenter-overlay" role="dialog" aria-modal="true" aria-label="عرض البريزينتيشن">     <div class="btn-row" style="justify-content: space-between; color: #fff;">       <strong id="presenterDeckTitle">عرض تقديمي</strong>       <div class="btn-row">         <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('prev-slide')">السابقة</button>         <span id="presenterCounter" class="kpi-pill">1 / 1</span>         <button type="button" class="btn btn-primary btn-sm" onclick="appRun('next-slide')">التالية</button>         <button type="button" class="btn btn-success btn-sm" onclick="appRun('export-pdf')">تنزيل PDF</button>         <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('export-word')">تنزيل Word</button>         <button type="button" class="btn btn-danger btn-sm" onclick="appRun('close-presenter')">خروج</button>       </div>     </div>     <div id="presenterStage" class="presenter-stage"></div>     <div class="file-meta">استخدم الأسهم للتنقل أو أزرار تنزيل PDF وWord أو زر الخروج</div>   </div>    <div id="toastContainer" class="toast-container" aria-live="polite"></div>    <script>     var STORAGE_KEY = 'smart_knowledge_any_ext_search_v8';     var memoryStore = null;     var hasLocalStorage = false;     var lastMatches = [];     var lastSearchTerm = '';     var selectedMatchIndex = -1;     var inspectedState = null;      try {       window.localStorage.setItem('__test_key__', '1');       window.localStorage.removeItem('__test_key__');       hasLocalStorage = true;     } catch (e) {       hasLocalStorage = false;     }      function readRawState() {       if (hasLocalStorage) {         try {           return window.localStorage.getItem(STORAGE_KEY);         } catch (e) {}       }       return memoryStore;     }      function writeRawState(str) {       memoryStore = str;       if (hasLocalStorage) {         try {           window.localStorage.setItem(STORAGE_KEY, str);         } catch (e) {}       }     }      function defaultSlides() {       return [         {           id: 's1',           title: 'نظرة عامة على المتابعة والتقارير',           text: '• رفع أي ملف بأي امتداد والبحث الفوري عن أي معلومة بداخله.\n• جدولة الشيتات وإرسال تقارير وتنبيهات فعلية لبريد المستلم.',           imageData: '',           imageUrl: ''         },         {           id: 's2',           title: 'عرض البريزينتيشن وتنزيله PDF أو Word',           text: '• تشغيل العرض بملء الشاشة وتخصيص القوالب والصور.\n• تنزيل العرض التقديمي مباشرة بصيغة PDF أو Word (.doc).',           imageData: '',           imageUrl: ''         }       ];     }      function createDefaultState() {       return {         darkMode: true,         activeTab: 'files-tab',         files: [],         schedules: [],         mailLogs: [],         deck: {           title: 'العرض التقديمي الاحترافي',           theme: 'theme-midnight',           currentIndex: 0,           slides: defaultSlides()         },         integration: {           provider: 'auto',           emailjsPublicKey: '',           emailjsServiceId: '',           emailjsTemplateId: '',           backendUrl: '',           backendToken: ''         }       };     }      var state = (function () {       var base = createDefaultState();       try {         var raw = readRawState();         if (!raw) return base;         var p = JSON.parse(raw);         return {           darkMode: typeof p.darkMode === 'boolean' ? p.darkMode : base.darkMode,           activeTab: p.activeTab || base.activeTab,           files: Array.isArray(p.files) ? p.files : [],           schedules: Array.isArray(p.schedules) ? p.schedules : [],           mailLogs: Array.isArray(p.mailLogs) ? p.mailLogs : [],           deck: {             title: (p.deck && p.deck.title) || base.deck.title,             theme: (p.deck && p.deck.theme) || base.deck.theme,             currentIndex: (p.deck && typeof p.deck.currentIndex === 'number') ? p.deck.currentIndex : 0,             slides: (p.deck && Array.isArray(p.deck.slides) && p.deck.slides.length) ? p.deck.slides : defaultSlides()           },           integration: Object.assign({}, base.integration, (p && p.integration) || {})         };       } catch (e) {         return base;       }     })();      function notify(msg) {       var statusEl = document.getElementById('liveStatusText');       if (statusEl) statusEl.textContent = msg;       var box = document.getElementById('toastContainer');       if (!box) return;       var item = document.createElement('div');       item.className = 'toast';       item.textContent = msg;       box.appendChild(item);       setTimeout(function () {         if (item && item.parentNode) item.parentNode.removeChild(item);       }, 3600);     }      function persist() {       try {         writeRawState(JSON.stringify(state));       } catch (e) {}       updateKPIs();     }      function esc(s) {       return String(s || '')         .replace(/&/g, '&')         .replace(/</g, '<')         .replace(/>/g, '>')         .replace(/"/g, '"');     }      function escReg(s) {       return String(s || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');     }      function normalizeSearchText(s) {       return String(s || '')         .toLowerCase()         .replace(/[إأآا]/g, 'ا')         .replace(/ى/g, 'ي')         .replace(/ة/g, 'ه')         .replace(/ؤ/g, 'و')         .replace(/ئ/g, 'ي')         .replace(/[\u064B-\u065F\u0670]/g, '');     }      function uid(prefix) {       return (prefix || 'id') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);     }      function safeBaseFileName() {       var raw = (state.deck && state.deck.title) ? state.deck.title.trim() : 'presentation';       return raw.replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, '_') || 'presentation';     }      function readUint16LE(bytes, pos) {       return bytes[pos] | (bytes[pos + 1] << 8);     }      function readUint32LE(bytes, pos) {       return (bytes[pos] | (bytes[pos + 1] << 8) | (bytes[pos + 2] << 16) | (bytes[pos + 3] << 24)) >>> 0;     }      function inflateRawDeflate(dataBytes) {       if (typeof window.DecompressionStream !== 'function') return null;       return new Promise(function (resolve) {         try {           var ds = new window.DecompressionStream('deflate-raw');           var writer = ds.writable.getWriter();           writer.write(dataBytes);           writer.close();           new Response(ds.readable).arrayBuffer().then(function (buf) {             resolve(new Uint8Array(buf));           }).catch(function () {             resolve(null);           });         } catch (e) {           resolve(null);         }       });     }      function decodeXmlText(xmlStr) {       var withoutTags = String(xmlStr || '').replace(/<[^>]+>/g, ' ');       return withoutTags         .replace(/&/g, '&')         .replace(/</g, '<')         .replace(/>/g, '>')         .replace(/"/g, '"')         .replace(/'/g, "'")         .replace(/&#(\d+);/g, function (_, num) { return String.fromCharCode(Number(num)); })         .replace(/\s+/g, ' ')         .trim();     }      function extractTextFromZipBuffer(arrayBuffer) {       var bytes = new Uint8Array(arrayBuffer);       if (bytes.length < 4 || bytes[0] !== 0x50 || bytes[1] !== 0x4b) {         return Promise.resolve('');       }        var tasks = [];       var pos = 0;        while (pos + 30 <= bytes.length) {         var sig = readUint32LE(bytes, pos);         if (sig !== 0x04034b50) break;         var method = readUint16LE(bytes, pos + 8);         var compSize = readUint32LE(bytes, pos + 18);         var nameLen = readUint16LE(bytes, pos + 26);         var extraLen = readUint16LE(bytes, pos + 28);         var nameStart = pos + 30;         var nameEnd = nameStart + nameLen;         if (nameEnd > bytes.length) break;          var entryName = '';         for (var n = nameStart; n < nameEnd; n++) {           entryName += String.fromCharCode(bytes[n]);         }          var dataStart = nameEnd + extraLen;         var dataEnd = dataStart + compSize;         if (dataEnd > bytes.length) break;          var slice = bytes.slice(dataStart, dataEnd);         var lower = entryName.toLowerCase();         var isInteresting = /\.(xml|txt|csv|json|md|html|htm|log)$/i.test(lower) ||           lower.indexOf('word/document') > -1 ||           lower.indexOf('ppt/slides/slide') > -1 ||           lower.indexOf('xl/sharedstrings') > -1 ||           lower.indexOf('xl/worksheets/sheet') > -1;          if (isInteresting && compSize > 0) {           tasks.push((function (entryTitle, compMethod, rawSlice) {             var done = function (rawBytes) {               var txt = '';               try {                 txt = window.TextDecoder ? new window.TextDecoder('utf-8', { fatal: false }).decode(rawBytes) : '';               } catch (e) {}               if (!txt) {                 for (var b = 0; b < rawBytes.length; b++) {                   if (rawBytes[b] >= 32 && rawBytes[b] <= 126) txt += String.fromCharCode(rawBytes[b]);                 }               }               var cleaned = lower.endsWith('.xml') ? decodeXmlText(txt) : txt.trim();               return cleaned ? ('[' + entryTitle + ']\n' + cleaned) : '';             };              if (compMethod === 0) {               return Promise.resolve(done(slice));             }             if (compMethod === 8) {               return inflateRawDeflate(slice).then(function (inflated) {                 return inflated ? done(inflated) : '';               });             }             return Promise.resolve('');           })(entryName, method, slice));         }          pos = dataEnd;       }        return Promise.all(tasks).then(function (parts) {         return parts.filter(Boolean).join('\n\n');       });     }      function extractPrintableRuns(arrayBuffer, fileName) {       var bytes = new Uint8Array(arrayBuffer);       var utf8Str = '';       try {         if (window.TextDecoder) {           utf8Str = new window.TextDecoder('utf-8', { fatal: false }).decode(bytes);         }       } catch (e) {}        var printableRatio = 0;       if (utf8Str.length > 0) {         var sample = utf8Str.slice(0, Math.min(utf8Str.length, 4000));         var goodChars = 0;         for (var i = 0; i < sample.length; i++) {           var code = sample.charCodeAt(i);           if (code === 9 || code === 10 || code === 13 || (code >= 32 && code !== 127 && code !== 65533)) {             goodChars++;           }         }         printableRatio = goodChars / sample.length;       }        if (printableRatio > 0.75) {         return utf8Str;       }        var runs = [];       var current = '';       for (var j = 0; j < bytes.length; j++) {         var ch = bytes[j];         if ((ch >= 32 && ch <= 126) || ch === 10 || ch === 13) {           current += String.fromCharCode(ch);         } else {           if (current.trim().length >= 4) {             runs.push(current.trim());           }           current = '';         }       }       if (current.trim().length >= 4) runs.push(current.trim());        var extracted = runs.join('\n');       return extracted || ('ملف مرفوع: ' + fileName + ' (حجم ' + Math.max(1, Math.round(bytes.length / 1024)) + ' KB)');     }      function extractFileContent(file) {       return new Promise(function (resolve) {         var reader = new FileReader();         reader.onload = function () {           var buf = reader.result;           if (!(buf instanceof ArrayBuffer)) {             resolve(String(buf || ''));             return;           }           var bytes = new Uint8Array(buf);           var isZip = bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4b;           if (isZip) {             extractTextFromZipBuffer(buf).then(function (zipText) {               if (zipText && zipText.trim().length > 0) {                 resolve(zipText);               } else {                 resolve(extractPrintableRuns(buf, file.name));               }             });             return;           }           resolve(extractPrintableRuns(buf, file.name));         };         reader.onerror = function () {           resolve('ملف مرفوع: ' + file.name);         };         reader.readAsArrayBuffer(file);       });     }      function hasEmailJSConfig(cfg) {       return !!(cfg && cfg.emailjsPublicKey && cfg.emailjsServiceId && cfg.emailjsTemplateId);     }      function hasBackendConfig(cfg) {       return !!(cfg && cfg.backendUrl);     }      function updateMailGatewayBadge() {       var badge = document.getElementById('mailGatewayBadge');       if (!badge) return;       var cfg = state.integration || {};       var provider = cfg.provider || 'auto';        if (provider === 'simulation') {         badge.className = 'badge badge-warn';         badge.textContent = 'حالة البريد: محاكاة فقط (لن يصل بريد فعلي)';         return;       }       if ((provider === 'emailjs' || provider === 'auto') && hasEmailJSConfig(cfg)) {         badge.className = 'badge badge-ok';         badge.textContent = 'حالة البريد: EmailJS مفعّل للإرسال الفعلي';         return;       }       if ((provider === 'backend' || provider === 'auto') && hasBackendConfig(cfg)) {         badge.className = 'badge badge-ok';         badge.textContent = 'حالة البريد: Backend API مفعّل للإرسال الفعلي';         return;       }       badge.className = 'badge badge-warn';       badge.textContent = 'حالة البريد: محاكاة (أضف مفاتيح EmailJS أو API للإرسال الفعلي)';     }      function updateKPIs() {       var a = document.getElementById('kpiFiles');       var b = document.getElementById('kpiSchedules');       var c = document.getElementById('kpiLogs');       var d = document.getElementById('kpiSlides');       if (a) a.textContent = state.files.length;       if (b) b.textContent = state.schedules.length;       if (c) c.textContent = state.mailLogs.length;       if (d) d.textContent = state.deck.slides.length;       updateMailGatewayBadge();     }      function applyTheme() {       document.body.classList.toggle('light-theme', !state.darkMode);       var btn = document.getElementById('themeToggleBtn');       if (btn) btn.textContent = state.darkMode ? 'الوضع النهاري' : 'الوضع الليلي';     }      function setActiveTab(tabId) {       if (!tabId) return;       state.activeTab = tabId;       var navs = document.querySelectorAll('.nav-btn');       for (var i = 0; i < navs.length; i++) {         navs[i].classList.toggle('active', navs[i].getAttribute('data-tab') === tabId);       }       var panels = document.querySelectorAll('.section-panel');       for (var j = 0; j < panels.length; j++) {         panels[j].classList.toggle('active', panels[j].id === tabId);       }       persist();     }      function triggerBlobDownload(filename, blobPart, mimeType) {       try {         var blob = blobPart instanceof Blob ? blobPart : new Blob([blobPart], { type: mimeType });         var url = URL.createObjectURL(blob);         var a = document.createElement('a');         a.href = url;         a.download = filename;         document.body.appendChild(a);         a.click();         document.body.removeChild(a);         setTimeout(function () { URL.revokeObjectURL(url); }, 1200);         notify('تم تنزيل الملف: ' + filename);       } catch (e) {         notify('تعذّر التنزيل المباشر في هذه البيئة.');       }     }      function downloadTextFile(filename, content, mime) {       try {         triggerBlobDownload(filename, new Blob([content], { type: mime || 'application/octet-stream;charset=utf-8' }), mime);       } catch (e) {         var out = document.getElementById('fallbackOutputBox');         if (out) {           out.style.display = 'block';           out.innerHTML = '<strong>محتوى الملف (' + esc(filename) + '):</strong><pre style="direction:ltr;text-align:left;overflow:auto;">' + esc(content) + '</pre>';         }         notify('تم عرض محتوى الملف للنسخ في هذه البيئة.');       }     }      function exportAsWordDoc() {       var deck = state.deck;       var slidesHtml = '';       for (var i = 0; i < deck.slides.length; i++) {         var s = deck.slides[i];         var img = s.imageData || s.imageUrl || '';         slidesHtml += '<div style="border:1px solid #cbd5e1;padding:18px;margin-bottom:20px;border-radius:10px;">' +           '<p style="color:#0284c7;font-weight:bold;margin:0 0 6px;">شريحة ' + (i + 1) + ' من ' + deck.slides.length + '</p>' +           '<h2 style="margin:0 0 10px;">' + esc(s.title || '') + '</h2>' +           '<p style="white-space:pre-line;line-height:1.7;">' + esc(s.text || '') + '</p>' +           (img ? '<div style="margin-top:12px;"><img src="' + esc(img) + '" style="max-width:460px;height:auto;" /></div>' : '') +           '</div>';       }       var docHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" dir="rtl" lang="ar">' +         '<head><meta charset="utf-8"><title>' + esc(deck.title || 'عرض تقديمي') + '</title></head>' +         '<body style="font-family:Tahoma,Arial,sans-serif;direction:rtl;text-align:right;">' +         '<h1>' + esc(deck.title || 'عرض تقديمي') + '</h1>' +         slidesHtml +         '</body></html>';       downloadTextFile(safeBaseFileName() + '.doc', '\ufeff' + docHtml, 'application/msword;charset=utf-8');     }      function exportAsPDF() {       var printDeck = document.getElementById('printSlidesDeck');       if (printDeck) {         var html = '';         for (var i = 0; i < state.deck.slides.length; i++) {           html += '<div class="print-slide-page">' +             renderSlideMarkup(state.deck.slides[i], i, state.deck.slides.length, state.deck.theme) +             '</div>';         }         printDeck.innerHTML = html;       }       try {         window.print();         notify('تم فتح نافذة الطباعة/الحفظ — اختر "Save as PDF" لتنزيل العرض بصيغة PDF.');       } catch (e) {         notify('تعذّر فتح نافذة الطباعة تلقائيًا؛ استخدم Ctrl+P أو Cmd+P.');       }     }      function renderFiles() {       var list = document.getElementById('uploadedFilesList');       var sel = document.getElementById('searchFileFilter');       if (list) {         if (!state.files.length) {           list.innerHTML = '<div class="file-meta" style="margin-top:10px;">لا توجد ملفات مرفوعة بعد.</div>';         } else {           var html = '';           for (var i = 0; i < state.files.length; i++) {             var f = state.files[i];             html += '<div class="file-item">' +               '<div><strong>' + esc(f.name) + '</strong><div class="file-meta">' + esc(f.ext) + ' • ' + f.sizeKB + ' KB</div></div>' +               '<div class="btn-row">' +                 '<button type="button" class="btn btn-secondary btn-sm" onclick="appRun(\'open-file-modal\',\'' + esc(f.id) + '\')">فتح الملف</button>' +                 '<button type="button" class="btn btn-secondary btn-sm" onclick="appRun(\'focus-file\',\'' + esc(f.id) + '\')">بحث هنا</button>' +                 '<button type="button" class="btn btn-danger btn-sm" onclick="appRun(\'delete-file\',\'' + esc(f.id) + '\')">حذف</button>' +               '</div></div>';           }           list.innerHTML = html;         }       }       if (sel) {         var prev = sel.value || 'ALL';         var opts = '<option value="ALL">كل الملفات</option>';         for (var k = 0; k < state.files.length; k++) {           opts += '<option value="' + esc(state.files[k].id) + '">' + esc(state.files[k].name) + '</option>';         }         sel.innerHTML = opts;         sel.value = prev;       }     }      function renderModalLines(rawText, activeLineNum, queryTerm) {       var linesBox = document.getElementById('modalLinesContainer');       if (!linesBox) return;       var lines = String(rawText || '').split(/\r?\n/);       var reRaw = queryTerm ? new RegExp('(' + escReg(queryTerm) + ')', 'gi') : null;       var targetLine = Number(activeLineNum || 1);       var startLine = Math.max(1, targetLine - 30);       var endLine = Math.min(lines.length, targetLine + 40);       var html = '';        for (var idx = startLine - 1; idx < endLine; idx++) {         var lNum = idx + 1;         var isMatch = (lNum === targetLine);         var highlighted = reRaw ? esc(lines[idx]).replace(reRaw, '<mark>$1</mark>') : esc(lines[idx]);         html += '<div id="modal_line_' + lNum + '" class="doc-line ' + (isMatch ? 'matched-line' : '') + '" onclick="appRun(\'pick-modal-line\',' + lNum + ')">' +           '<span class="doc-line-num">' + lNum + '</span>' + highlighted +         '</div>';       }        linesBox.innerHTML = html || '<div class="file-meta">لا يوجد نص مقروء في هذا الملف.</div>';       var targetEl = document.getElementById('modal_line_' + targetLine);       if (targetEl && typeof targetEl.scrollIntoView === 'function') {         targetEl.scrollIntoView({ block: 'center' });       }     }      function openFileModal(fileId, lineNumber, snippetText, queryTerm) {       var file = state.files.find(function (f) { return f.id === fileId; });       if (!file) return;        var rawText = String(file.content || '');       var lines = rawText.split(/\r?\n/);       var lNum = Number(lineNumber || 1);       var chosenSnippet = snippetText || (lines[lNum - 1] || rawText.slice(0, 260));       var q = queryTerm || lastSearchTerm || '';        inspectedState = {         fileId: file.id,         fileName: file.name,         lineNumber: lNum,         snippet: chosenSnippet,         query: q       };        var modal = document.getElementById('fileModalOverlay');       var titleEl = document.getElementById('modalFileTitle');       var metaEl = document.getElementById('modalMatchMeta');       var snipEl = document.getElementById('modalSnippetBox');       var editArea = document.getElementById('modalEditableText');        if (!modal) return;       modal.classList.add('open');        if (titleEl) titleEl.textContent = 'الملف: ' + file.name;       if (metaEl) metaEl.textContent = 'السطر الظاهر: ' + lNum + (q ? ' • كلمة البحث: "' + q + '"' : '');        var reRaw = q ? new RegExp('(' + escReg(q) + ')', 'gi') : null;       if (snipEl) {         snipEl.innerHTML = reRaw ? esc(chosenSnippet).replace(reRaw, '<mark>$1</mark>') : esc(chosenSnippet);       }       if (editArea) {         editArea.value = rawText;       }        renderModalLines(rawText, lNum, q);       notify('تم فتح الملف "' + file.name + '" وعرض الجزء في السطر ' + lNum + ' قبل إرسال التنبيه.');     }      function appHandleFiles(files) {       if (!files || !files.length) return;       for (var i = 0; i < files.length; i++) {         (function (file) {           extractFileContent(file).then(function (txt) {             var ext = file.name.indexOf('.') > -1 ? file.name.split('.').pop().toUpperCase() : 'ANY';             state.files.unshift({               id: uid('f'),               name: file.name,               ext: ext,               sizeKB: Math.max(1, Math.round((file.size || (txt ? txt.length : 1)) / 1024)),               content: txt || file.name             });             persist();             renderFiles();             notify('تم رفع الملف وفهرسته: ' + file.name);           });         })(files[i]);       }     }      function runSearch() {       var qEl = document.getElementById('searchQueryInput');       var fEl = document.getElementById('searchFileFilter');       var sumEl = document.getElementById('searchSummary');       var resEl = document.getElementById('searchResultsContainer');       var q = qEl ? qEl.value.trim() : '';       var fid = fEl ? fEl.value : 'ALL';        lastSearchTerm = q;       selectedMatchIndex = -1;        if (!q) {         if (sumEl) sumEl.textContent = 'اكتب كلمة أو معلومة للبحث.';         if (resEl) resEl.innerHTML = '';         lastMatches = [];         return;       }        var targets = fid === 'ALL' ? state.files : state.files.filter(function (f) { return f.id === fid; });       var matches = [];       var normQ = normalizeSearchText(q);       var rawQ = q.toLowerCase();        for (var i = 0; i < targets.length; i++) {         var rawContent = String(targets[i].content || '');         var lines = rawContent.split(/\r?\n/);         var foundInFile = false;          for (var j = 0; j < lines.length; j++) {           var line = lines[j].trim();           if (!line) continue;           if (line.toLowerCase().indexOf(rawQ) > -1 || normalizeSearchText(line).indexOf(normQ) > -1) {             matches.push({               fileId: targets[i].id,               fileName: targets[i].name,               lineNumber: j + 1,               text: line.length > 450 ? (line.slice(0, 450) + '...') : line             });             foundInFile = true;           }         }          if (!foundInFile && (rawContent.toLowerCase().indexOf(rawQ) > -1 || normalizeSearchText(rawContent).indexOf(normQ) > -1)) {           var idxPos = normalizeSearchText(rawContent).indexOf(normQ);           var startIdx = Math.max(0, (idxPos > -1 ? idxPos : 0) - 90);           var snippet = rawContent.slice(startIdx, startIdx + 280).trim();           matches.push({             fileId: targets[i].id,             fileName: targets[i].name,             lineNumber: 1,             text: snippet || rawContent.slice(0, 220)           });         }       }        lastMatches = matches;       if (sumEl) sumEl.textContent = 'عدد النتائج المطابقة لـ "' + q + '": ' + matches.length + ' (اضغط على أي نتيجة لفتح الملف ورؤية الجزء)';       if (!resEl) return;        if (!matches.length) {         resEl.innerHTML = '<div class="match-card" style="cursor:default;">لا توجد نتائج مطابقة للكلمة داخل الملفات المرفوعة.</div>';         return;       }        var reRaw = new RegExp('(' + escReg(q) + ')', 'gi');       var out = '';       for (var m = 0; m < Math.min(matches.length, 30); m++) {         var highlighted = esc(matches[m].text).replace(reRaw, '<mark>$1</mark>');         out += '<div id="match_card_' + m + '" class="match-card" onclick="appRun(\'inspect-match\',' + m + ')">' +           '<div class="btn-row" style="justify-content:space-between;margin-bottom:6px;">' +             '<span class="file-meta"><strong>' + esc(matches[m].fileName) + '</strong> — سطر ' + matches[m].lineNumber + '</span>' +             '<div class="btn-row">' +               '<button type="button" class="btn btn-primary btn-sm" onclick="event.stopPropagation(); appRun(\'inspect-match\',' + m + ')">فتح الملف وعرض الجزء</button>' +               '<button type="button" class="btn btn-warning btn-sm" onclick="event.stopPropagation(); appRun(\'alert-match\',' + m + ')">إرسال كتنبيه</button>' +             '</div>' +           '</div>' +           '<div>' + highlighted + '</div>' +         '</div>';       }       resEl.innerHTML = out;       notify('اكتمل البحث: ' + matches.length + ' نتيجة.');     }      function sendEmail(payload, cb) {       var cfg = state.integration || {};       var provider = cfg.provider || 'auto';        function recordLog(channelLabel, isReal) {         state.mailLogs.unshift({           id: uid('lg'),           to: payload.to,           mode: payload.mode,           subject: payload.subject,           message: payload.message,           channel: channelLabel,           isReal: !!isReal         });         persist();         renderSchedulesAndLogs();         if (cb) cb(channelLabel, !!isReal);       }        if ((provider === 'emailjs' || provider === 'auto') && hasEmailJSConfig(cfg) && window.fetch) {         fetch('https://api.emailjs.com/api/v1.0/email/send', {           method: 'POST',           headers: { 'Content-Type': 'application/json' },           body: JSON.stringify({             lib_version: '4.4.1',             user_id: cfg.emailjsPublicKey,             service_id: cfg.emailjsServiceId,             template_id: cfg.emailjsTemplateId,             template_params: {               to_email: payload.to,               recipient: payload.to,               mode: payload.mode,               subject: '[' + payload.mode + '] ' + payload.subject,               message: payload.message             }           })         }).then(function (r) {           if (r.ok) {             recordLog('EmailJS (إرسال فعلي)', true);           } else {             r.text().then(function (errTxt) {               recordLog('فشل EmailJS (' + r.status + (errTxt ? ': ' + errTxt.slice(0, 50) : '') + ')', false);             }).catch(function () {               recordLog('فشل EmailJS (' + r.status + ')', false);             });           }         }).catch(function (err) {           recordLog('خطأ شبكة في EmailJS (' + ((err && err.message) || 'تعذّر الاتصال') + ')', false);         });         return;       }        if ((provider === 'backend' || provider === 'auto') && hasBackendConfig(cfg) && window.fetch) {         var headers = { 'Content-Type': 'application/json' };         if (cfg.backendToken) headers.Authorization = cfg.backendToken;         fetch(cfg.backendUrl, {           method: 'POST',           headers: headers,           body: JSON.stringify({             to: payload.to,             mode: payload.mode,             subject: payload.subject,             message: payload.message           })         }).then(function (r) {           if (r.ok) {             recordLog('Backend API (إرسال فعلي)', true);           } else {             recordLog('فشل Backend API (' + r.status + ')', false);           }         }).catch(function (err) {           recordLog('خطأ شبكة في Backend API (' + ((err && err.message) || 'تعذّر الاتصال') + ')', false);         });         return;       }        recordLog('محاكاة فقط (لم يتم إرسال بريد فعلي)', false);     }      function openMailtoForPayload(payload) {       if (!payload || !payload.to) {         notify('اكتب إيميل المستلم أولًا.');         return;       }       var mailtoUrl = 'mailto:' + encodeURIComponent(payload.to) +         '?subject=' + encodeURIComponent('[' + payload.mode + '] ' + (payload.subject || '')) +         '&body=' + encodeURIComponent(payload.message || '');       try {         window.location.href = mailtoUrl;         state.mailLogs.unshift({           id: uid('lg'),           to: payload.to,           mode: payload.mode,           subject: payload.subject || 'بدون عنوان',           message: payload.message || '',           channel: 'تطبيق البريد (mailto)',           isReal: true         });         persist();         renderSchedulesAndLogs();         notify('تم فتح تطبيق البريد الإلكتروني للمرسل إليه: ' + payload.to);       } catch (e) {         notify('تعذّر فتح تطبيق البريد في هذا المتصفح.');       }     }      function renderSchedulesAndLogs() {       var sBody = document.getElementById('schedulesTableBody');       if (sBody) {         if (!state.schedules.length) {           sBody.innerHTML = '<tr><td colspan="5" class="file-meta">لا توجد شيتات مجدولة بعد.</td></tr>';         } else {           var sHtml = '';           for (var i = 0; i < state.schedules.length; i++) {             var s = state.schedules[i];             sHtml += '<tr>' +               '<td>' + esc(s.email) + '</td>' +               '<td><span class="badge">' + esc(s.sheetName) + '</span></td>' +               '<td>' + esc(s.focusTopic) + '</td>' +               '<td>' + esc(String(s.time || '').replace('T', ' ')) + '</td>' +               '<td><div class="btn-row">' +                 '<button type="button" class="btn btn-success btn-sm" onclick="appRun(\'trigger-sched\',\'' + esc(s.id) + '\')">إرسال الآن</button>' +                 '<button type="button" class="btn btn-danger btn-sm" onclick="appRun(\'delete-sched\',\'' + esc(s.id) + '\')">حذف</button>' +               '</div></td></tr>';           }           sBody.innerHTML = sHtml;         }       }        var lBody = document.getElementById('mailLogsTableBody');       if (lBody) {         if (!state.mailLogs.length) {           lBody.innerHTML = '<tr><td colspan="5" class="file-meta">لا توجد رسائل مسجلة بعد.</td></tr>';         } else {           var lHtml = '';           for (var j = 0; j < state.mailLogs.length; j++) {             var l = state.mailLogs[j];             var badgeCls = l.isReal ? 'badge badge-ok' : 'badge badge-warn';             lHtml += '<tr>' +               '<td><span class="badge">' + esc(l.mode) + '</span></td>' +               '<td>' + esc(l.to) + '</td>' +               '<td>' + esc(l.subject) + '</td>' +               '<td><span class="' + badgeCls + '">' + esc(l.channel) + '</span></td>' +               '<td><button type="button" class="btn btn-danger btn-sm" onclick="appRun(\'delete-log\',\'' + esc(l.id) + '\')">حذف</button></td>' +             '</tr>';           }           lBody.innerHTML = lHtml;         }       }     }      function currentSlide() {       var slides = state.deck.slides;       if (!slides.length) {         state.deck.slides = defaultSlides();         state.deck.currentIndex = 0;       }       if (state.deck.currentIndex < 0) state.deck.currentIndex = 0;       if (state.deck.currentIndex >= slides.length) state.deck.currentIndex = slides.length - 1;       return state.deck.slides[state.deck.currentIndex];     }      function renderSlideMarkup(sl, idx, total, theme) {       var img = sl.imageData || sl.imageUrl || '';       var imgHtml = img         ? '<img src="' + esc(img) + '" alt="' + esc(sl.title || 'صورة الشريحة') + '" />'         : '<span class="file-meta">لا توجد صورة في هذه الشريحة</span>';        return '<div class="slide-canvas ' + esc(theme) + '">' +         '<div><span class="badge">شريحة ' + (idx + 1) + ' من ' + total + '</span>' +         '<h3 class="slide-heading">' + esc(sl.title || 'بدون عنوان') + '</h3>' +         '<p class="slide-body">' + esc(sl.text || '') + '</p></div>' +         '<div class="slide-media-box">' + imgHtml + '</div></div>';     }      function renderDeck() {       var deck = state.deck;       var sl = currentSlide();       var total = deck.slides.length;       var idx = deck.currentIndex;        var dt = document.getElementById('deckTitleInput');       if (dt && document.activeElement !== dt) dt.value = deck.title || '';        var dh = document.getElementById('previewDeckHeading');       if (dh) dh.textContent = deck.title || 'معاينة العرض التقديمي';        var numEl = document.getElementById('currentSlideNumEditor');       if (numEl) numEl.textContent = String(idx + 1);        var cntEl = document.getElementById('slideCounterBadge');       if (cntEl) cntEl.textContent = (idx + 1) + ' / ' + total;        var stEl = document.getElementById('slideTitleInput');       if (stEl && document.activeElement !== stEl) stEl.value = sl.title || '';        var sxEl = document.getElementById('slideTextInput');       if (sxEl && document.activeElement !== sxEl) sxEl.value = sl.text || '';        var suEl = document.getElementById('slideImageUrl');       if (suEl && document.activeElement !== suEl) suEl.value = sl.imageUrl || '';        var themes = document.querySelectorAll('.theme-option');       for (var t = 0; t < themes.length; t++) {         themes[t].classList.toggle('active', themes[t].getAttribute('data-theme') === deck.theme);       }        var prevEl = document.getElementById('slideCanvasPreview');       if (prevEl) {         prevEl.className = 'slide-canvas ' + deck.theme;         var pBadge = document.getElementById('previewSlideBadge');         var pTitle = document.getElementById('previewSlideTitle');         var pText = document.getElementById('previewSlideText');         var pMedia = document.getElementById('previewSlideMedia');         if (pBadge) pBadge.textContent = 'شريحة ' + (idx + 1) + ' من ' + total;         if (pTitle) pTitle.textContent = sl.title || 'بدون عنوان';         if (pText) pText.textContent = sl.text || '';         if (pMedia) {           var imgSrc = sl.imageData || sl.imageUrl || '';           pMedia.innerHTML = imgSrc             ? '<img src="' + esc(imgSrc) + '" alt="' + esc(sl.title || 'صورة الشريحة') + '" />'             : '<span class="file-meta">لا توجد صورة في هذه الشريحة</span>';         }       }        var thumbs = document.getElementById('slideThumbsContainer');       if (thumbs) {         var thHtml = '';         for (var i = 0; i < deck.slides.length; i++) {           thHtml += '<button type="button" class="thumb-btn ' + (i === idx ? 'active' : '') + '" onclick="appRun(\'select-slide\',' + i + ')">' +             '<div><strong>' + (i + 1) + '. ' + esc(deck.slides[i].title || 'شريحة') + '</strong></div>' +             '<div class="file-meta">' + ((deck.slides[i].imageData || deck.slides[i].imageUrl) ? 'بصورة' : 'نص فقط') + '</div>' +           '</button>';         }         thumbs.innerHTML = thHtml;       }        var overlay = document.getElementById('presenterOverlay');       if (overlay && overlay.classList.contains('open')) {         var pTitleTop = document.getElementById('presenterDeckTitle');         var pCntTop = document.getElementById('presenterCounter');         var pStage = document.getElementById('presenterStage');         if (pTitleTop) pTitleTop.textContent = deck.title || 'عرض تقديمي';         if (pCntTop) pCntTop.textContent = (idx + 1) + ' / ' + total;         if (pStage) pStage.innerHTML = renderSlideMarkup(sl, idx, total, deck.theme);       }     }      function appHandleSlideImage(files) {       if (!files || !files[0]) return;       var r = new FileReader();       r.onload = function () {         var sl = currentSlide();         sl.imageData = typeof r.result === 'string' ? r.result : '';         sl.imageUrl = '';         persist();         renderDeck();         notify('تم إرفاق الصورة بالشريحة.');       };       r.readAsDataURL(files[0]);     }      function appHandleImportBackup(files) {       if (!files || !files[0]) return;       var r = new FileReader();       r.onload = function () {         try {           var rest = JSON.parse(String(r.result || '{}'));           state = Object.assign(createDefaultState(), rest);           persist();           renderAll();           notify('تمت استعادة النسخة الاحتياطية.');         } catch (err) {           notify('تعذّر استعادة النسخة.');         }       };       r.readAsText(files[0]);     }      function fillIntegrationInputs() {       var cfg = state.integration || {};       var map = {         deliveryProvider: cfg.provider || 'auto',         emailjsPublicKey: cfg.emailjsPublicKey || '',         emailjsServiceId: cfg.emailjsServiceId || '',         emailjsTemplateId: cfg.emailjsTemplateId || '',         backendEndpointUrl: cfg.backendUrl || '',         backendAuthToken: cfg.backendToken || ''       };       Object.keys(map).forEach(function (id) {         var el = document.getElementById(id);         if (el) el.value = map[id];       });     }      function appRun(act, arg) {       if (act === 'tab') {         setActiveTab(arg);       } else if (act === 'toggle-theme') {         state.darkMode = !state.darkMode;         persist();         applyTheme();         notify(state.darkMode ? 'تم تفعيل الوضع الليلي.' : 'تم تفعيل الوضع النهاري.');       } else if (act === 'load-sample') {         state.files = [           {             id: uid('f'),             name: 'report_sample.csv',             ext: 'CSV',             sizeKB: 2,             content: 'البند,القسم,الحالة\nتوريد أجهزة,المشتريات,متأخر\nمراجعة الجرد,المخازن,مكتمل\nمتابعة الفواتير,الحسابات,قيد المراجعة'           }         ];         state.schedules = [           {             id: uid('sc'),             email: 'manager@example.com',             sheetName: 'شيت المتابعة اليومي',             focusTopic: 'البنود المتأخرة',             time: '2026-12-06T12:00'           }         ];         state.deck = {           title: 'عرض متابعة العمليات والنتائج',           theme: 'theme-emerald',           currentIndex: 0,           slides: [             {               id: uid('s1'),               title: 'مؤشرات الأداء الرئيسية',               text: '• متابعة مستمرة للشيتات والتنبيهات.\n• سرعة الوصول لأي معلومة داخل الملفات.',               imageData: '',               imageUrl: ''             },             {               id: uid('s2'),               title: 'تنزيل البريزينتيشن PDF وWord',               text: '• تنزيل العرض مباشرة كـ PDF أو Word (.doc).\n• إرسال تقارير وشيتات وتنبيهات فعلية للبريد.',               imageData: '',               imageUrl: ''             }           ]         };         persist();         renderAll();         notify('تم تحميل البيانات التجريبية بنجاح.');       } else if (act === 'pick-files') {         var fi = document.getElementById('fileInput');         if (fi) fi.click();       } else if (act === 'add-note') {         var nt = document.getElementById('quickNoteTitle');         var nb = document.getElementById('quickNoteBody');         var bodyVal = nb ? nb.value.trim() : '';         if (!bodyVal) {           notify('اكتب نصًا أولًا لإضافته.');           return;         }         var titleVal = (nt && nt.value.trim()) ? nt.value.trim() : ('ملاحظة_' + (state.files.length + 1));         state.files.unshift({           id: uid('n'),           name: titleVal + '.txt',           ext: 'TXT',           sizeKB: Math.max(1, Math.round(bodyVal.length / 1024)),           content: bodyVal         });         if (nt) nt.value = '';         if (nb) nb.value = '';         persist();         renderFiles();         notify('تمت إضافة النص إلى الفهرس.');       } else if (act === 'clear-files') {         state.files = [];         lastMatches = [];         inspectedState = null;         var mCloseClear = document.getElementById('fileModalOverlay');         if (mCloseClear) mCloseClear.classList.remove('open');         persist();         renderFiles();         var rc = document.getElementById('searchResultsContainer');         var sm = document.getElementById('searchSummary');         if (rc) rc.innerHTML = '';         if (sm) sm.textContent = 'تم مسح الملفات.';         notify('تم مسح جميع الملفات.');       } else if (act === 'open-file-modal') {         openFileModal(arg, 1, '', lastSearchTerm);       } else if (act === 'focus-file') {         var sf = document.getElementById('searchFileFilter');         var sq = document.getElementById('searchQueryInput');         if (sf && arg) sf.value = arg;         if (sq) sq.focus();         notify('تم تحديد الملف للبحث فيه.');       } else if (act === 'delete-file') {         state.files = state.files.filter(function (f) { return f.id !== arg; });         if (inspectedState && inspectedState.fileId === arg) {           inspectedState = null;           var mCloseDel = document.getElementById('fileModalOverlay');           if (mCloseDel) mCloseDel.classList.remove('open');         }         persist();         renderFiles();         notify('تم حذف الملف.');       } else if (act === 'run-search') {         runSearch();       } else if (act === 'inspect-match') {         var mt = lastMatches[arg];         if (!mt) return;         selectedMatchIndex = arg;         var allCards = document.querySelectorAll('#searchResultsContainer .match-card');         for (var cIdx = 0; cIdx < allCards.length; cIdx++) {           allCards[cIdx].classList.toggle('selected', cIdx === arg);         }         openFileModal(mt.fileId, mt.lineNumber, mt.text, lastSearchTerm);       } else if (act === 'pick-modal-line') {         if (!inspectedState) return;         var fPick = state.files.find(function (f) { return f.id === inspectedState.fileId; });         if (!fPick) return;         var pickLines = String
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مُنسّق المعرفة والتقارير الذكي</title>
+  <style>
+    :root {
+      --bg-app: #0b1120;
+      --bg-surface: #111827;
+      --bg-elevated: #1e293b;
+      --bg-input: #0f172a;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #0ea5e9;
+      --accent-hover: #0284c7;
+      --accent-soft: rgba(14, 165, 233, 0.16);
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.22);
+      --border-strong: rgba(148, 163, 184, 0.36);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+
+    body.light-theme {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-input: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --border: rgba(15, 23, 42, 0.14);
+      --border-strong: rgba(15, 23, 42, 0.26);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin-inline: auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .nav-tabs, .header-actions, .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .status-banner {
+      max-width: 1320px;
+      margin: 14px auto 0;
+      padding: 10px 18px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin-inline: auto;
+      padding: 18px 20px 64px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .kpi-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .kpi-pill {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .section-panel {
+      display: none;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .card-desc {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="datetime-local"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 9px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: #0f172a;
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 22px 16px;
+      text-align: center;
+      background: var(--bg-input);
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .file-item, .match-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .file-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    mark {
+      background: rgba(245, 158, 11, 0.35);
+      color: inherit;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: start;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-elevated);
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge-warn {
+      background: rgba(245, 158, 11, 0.2);
+      color: #f59e0b;
+    }
+
+    .badge-ok {
+      background: rgba(16, 185, 129, 0.2);
+      color: #10b981;
+    }
+
+    .theme-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .theme-option {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      cursor: pointer;
+      background: var(--bg-input);
+      text-align: start;
+      font-family: inherit;
+      color: var(--text-primary);
+    }
+
+    .theme-option.active {
+      border-color: var(--accent);
+    }
+
+    .theme-swatch {
+      height: 24px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .slide-canvas {
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      min-height: 320px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+    }
+
+    @media (max-width: 780px) {
+      .slide-canvas {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .slide-canvas.theme-midnight {
+      background: linear-gradient(135deg, #0f172a, #1e293b 65%, #0c4a6e);
+      color: #f8fafc;
+    }
+
+    .slide-canvas.theme-ivory {
+      background: linear-gradient(135deg, #ffffff, #e2e8f0);
+      color: #0f172a;
+    }
+
+    .slide-canvas.theme-emerald {
+      background: linear-gradient(135deg, #064e3b, #0f766e);
+      color: #ecfdf5;
+    }
+
+    .slide-canvas.theme-crimson {
+      background: linear-gradient(135deg, #4c0519, #9f1239);
+      color: #fff1f2;
+    }
+
+    .slide-heading {
+      margin: 6px 0 10px;
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    .slide-body {
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    .slide-media-box {
+      border-radius: var(--radius-md);
+      min-height: 200px;
+      max-height: 260px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 8px;
+    }
+
+    .slide-media-box img {
+      max-width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .slide-thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-top: 12px;
+      padding-bottom: 4px;
+    }
+
+    .thumb-btn {
+      min-width: 140px;
+      background: var(--bg-elevated);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      text-align: start;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-family: inherit;
+    }
+
+    .thumb-btn.active {
+      border-color: var(--accent);
+    }
+
+    .presenter-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #020617;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+    }
+
+    .presenter-overlay.open {
+      display: flex;
+    }
+
+    .presenter-stage {
+      flex: 1;
+      display: grid;
+      place-items: center;
+    }
+
+    .presenter-stage .slide-canvas {
+      width: 100%;
+      max-width: 1080px;
+      min-height: 420px;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 380px;
+    }
+
+    .toast {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-inline-start: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    #printSlidesDeck {
+      display: none;
+    }
+
+    @media print {
+      .topbar, .status-banner, .container, .presenter-overlay, .toast-container {
+        display: none !important;
+      }
+      #printSlidesDeck {
+        display: block !important;
+        padding: 12px;
+      }
+      .print-slide-page {
+        page-break-after: always;
+        break-after: page;
+        margin-bottom: 18px;
+      }
+      .print-slide-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">ذ</div>
+        <div>
+          <h1 class="brand-title">مُنسّق المعرفة والتقارير الذكي</h1>
+          <p class="brand-sub">تنزيل البريزينتيشن PDF أو Word + إرسال فعلي عبر EmailJS أو API</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="الأقسام الرئيسية">
+        <button type="button" class="nav-btn active" data-tab="files-tab" onclick="appRun('tab','files-tab')">1. الملفات والبحث</button>
+        <button type="button" class="nav-btn" data-tab="reports-tab" onclick="appRun('tab','reports-tab')">2. التقارير والتنبيهات</button>
+        <button type="button" class="nav-btn" data-tab="slides-tab" onclick="appRun('tab','slides-tab')">3. صانع العروض</button>
+        <button type="button" class="nav-btn" data-tab="settings-tab" onclick="appRun('tab','settings-tab')">4. الربط والبيانات</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="themeToggleBtn" class="btn btn-secondary btn-sm" onclick="appRun('toggle-theme')">الوضع النهاري</button>
+        <button type="button" id="loadSampleBtn" class="btn btn-primary btn-sm" onclick="appRun('load-sample')">تحميل بيانات تجريبية</button>
+      </div>
+    </div>
+  </header>
+
+  <div style="padding-inline: 20px;">
+    <div class="status-banner" role="status">
+      <span id="liveStatusText">النظام جاهز — يمكنك تنزيل البريزينتيشن PDF أو Word وإعداد الإرسال الفعلي للبريد.</span>
+      <span id="mailGatewayBadge" class="badge badge-warn">حالة البريد: محاكاة (أضف مفاتيح EmailJS أو API للإرسال الفعلي)</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="إحصائيات المنصة">
+      <div class="kpi-card">
+        <div>
+          <span class="kpi-label">الملفات المرفوعة</span>
+          <span id="kpiFiles" class="kpi-value">0</span>
+        </div>
+        <span class="kpi-pill">فهرسة</span>
+      </div>
+      <div class="kpi-card">
+        <div>
+          <span class="kpi-label">إيميلات الشيتات</span>
+          <span id="kpiSchedules" class="kpi-value">0</span>
+        </div>
+        <span class="kpi-pill">جدولة</span>
+      </div>
+      <div class="kpi-card">
+        <div>
+          <span class="kpi-label">التنبيهات والتقارير</span>
+          <span id="kpiLogs" class="kpi-value">0</span>
+        </div>
+        <span class="kpi-pill">سجل الإرسال</span>
+      </div>
+      <div class="kpi-card">
+        <div>
+          <span class="kpi-label">شرائح العرض</span>
+          <span id="kpiSlides" class="kpi-value">0</span>
+        </div>
+        <span class="kpi-pill">PDF / Word</span>
+      </div>
+    </section>
+
+    <!-- TAB 1 -->
+    <section id="files-tab" class="section-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">رفع أي ملف والبحث داخله</h2>
+              <p class="card-desc">ارفع أي ملف نصي أو بيانات أو كود أو أضف نصًا مباشرًا للبحث</p>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" onclick="appRun('clear-files')">مسح الملفات</button>
+          </div>
+
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" onclick="appRun('pick-files')">
+            <strong>اضغط هنا لاختيار ملف من جهازك أو اسحب الملفات إلى هنا</strong>
+            <div class="file-meta">يدعم ملفات متعددة بأي امتداد مقروء نصيًا</div>
+          </div>
+          <input type="file" id="fileInput" multiple hidden onchange="appHandleFiles(this.files); this.value='';" />
+
+          <div class="field">
+            <label for="quickNoteTitle">إضافة نص أو معلومة مباشرة للفهرس</label>
+            <input type="text" id="quickNoteTitle" placeholder="عنوان المعلومة (مثال: متابعة الفواتير)" />
+          </div>
+          <div class="field">
+            <textarea id="quickNoteBody" placeholder="اكتب أو الصق النص الذي تريد البحث فيه..."></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="appRun('add-note')">إضافة النص للفهرس</button>
+            <button type="button" class="btn btn-primary" onclick="appRun('pick-files')">اختيار ملف</button>
+          </div>
+
+          <div id="uploadedFilesList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">البحث عن معلومة داخل الملفات</h2>
+              <p class="card-desc">ابحث بأي كلمة أو رقم أو عبارة وحوّل النتيجة إلى تنبيه</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('reset-search')">إعادة ضبط</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="searchQueryInput">كلمة أو معلومة البحث</label>
+              <input type="text" id="searchQueryInput" placeholder="اكتب كلمة للبحث..." onkeydown="if(event.key==='Enter'){appRun('run-search');}" />
+            </div>
+            <div class="field">
+              <label for="searchFileFilter">النطاق</label>
+              <select id="searchFileFilter">
+                <option value="ALL">كل الملفات</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="appRun('run-search')">بحث الآن</button>
+            <button type="button" class="btn btn-secondary" onclick="appRun('copy-matches')">نسخ النتائج</button>
+            <button type="button" class="btn btn-warning" onclick="appRun('matches-to-alert')">إرسال النتائج كتنبيه</button>
+          </div>
+
+          <div id="searchSummary" class="file-meta" style="margin-top: 10px;">لم يتم البحث بعد.</div>
+          <div id="searchResultsContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="reports-tab" class="section-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">إضافة إيميل وجدولة تقرير بشيت معين</h2>
+              <p class="card-desc">حدد الإيميل، الشيت، ما يهمه رؤيته، والوقت المطلوب</p>
+            </div>
+            <button type="button" class="btn btn-success btn-sm" onclick="appRun('export-schedules')">تصدير شيت CSV</button>
+          </div>
+
+          <form id="scheduleForm" onsubmit="event.preventDefault(); appRun('save-schedule');">
+            <div class="form-grid">
+              <div class="field">
+                <label for="schedEmail">البريد الإلكتروني</label>
+                <input type="email" id="schedEmail" required placeholder="user@example.com" />
+              </div>
+              <div class="field">
+                <label for="schedSheetName">اسم الشيت</label>
+                <input type="text" id="schedSheetName" required placeholder="مثال: شيت المخزون" />
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="schedFocusTopic">ما الذي يهمه رؤيته؟</label>
+                <input type="text" id="schedFocusTopic" required placeholder="مثال: الأصناف منخفضة الرصيد" />
+              </div>
+              <div class="field">
+                <label for="schedTime">الوقت المحدد</label>
+                <input type="datetime-local" id="schedTime" required />
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">حفظ الجدولة</button>
+              <button type="button" class="btn btn-secondary" onclick="appRun('clear-schedule-form')">تفريغ</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الإيميل</th>
+                  <th>الشيت</th>
+                  <th>المطلوب رؤيته</th>
+                  <th>الوقت</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="schedulesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">إرسال تقرير أو شيت أو تنبيه لإيميل فعلي</h2>
+              <p class="card-desc">يُرسل فعليًا عند ضبط EmailJS أو Backend API، أو يفتح تطبيق بريدك عبر mailto</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('fill-top-match')">جلب آخر نتيجة بحث</button>
+          </div>
+
+          <form id="directMailForm" onsubmit="event.preventDefault(); appRun('send-direct-mail');">
+            <div class="form-grid">
+              <div class="field">
+                <label for="mailRecipient">إيميل المستلم الفعلي</label>
+                <input type="email" id="mailRecipient" required placeholder="name@example.com" />
+              </div>
+              <div class="field">
+                <label for="mailMode">نوع الإرسال</label>
+                <select id="mailMode">
+                  <option value="تقرير (Report)">تقرير (Report)</option>
+                  <option value="شيت (Sheet)">شيت (Sheet)</option>
+                  <option value="رسالة تنبيه (Alert)">رسالة تنبيه (Alert)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="mailSubject">العنوان</label>
+              <input type="text" id="mailSubject" required placeholder="عنوان التقرير أو الشيت أو التنبيه" />
+            </div>
+            <div class="field">
+              <label for="mailMessage">نص التقرير أو الشيت أو التنبيه</label>
+              <textarea id="mailMessage" required placeholder="اكتب تفاصيل التقرير أو بيانات الشيت أو نص التنبيه..."></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">إرسال فعلي الآن</button>
+              <button type="button" class="btn btn-success" onclick="appRun('open-mailto')">فتح في تطبيق البريد (mailto)</button>
+              <button type="button" class="btn btn-secondary" onclick="appRun('preview-mail')">معاينة</button>
+              <button type="button" class="btn btn-secondary" onclick="appRun('clear-mail-form')">تفريغ</button>
+            </div>
+          </form>
+
+          <div id="mailPreviewBox" class="match-card" style="display: none;"></div>
+
+          <div style="margin-top: 16px;">
+            <div class="btn-row" style="justify-content: space-between;">
+              <strong>سجل الإرسال والتنبيهات</strong>
+              <button type="button" class="btn btn-danger btn-sm" onclick="appRun('clear-logs')">مسح السجل</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>النوع</th>
+                    <th>إلى</th>
+                    <th>العنوان</th>
+                    <th>الحالة / القناة</th>
+                    <th>حذف</th>
+                  </tr>
+                </thead>
+                <tbody id="mailLogsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section id="slides-tab" class="section-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">إعداد البريزينتيشن وتنزيله PDF أو Word</h2>
+              <p class="card-desc">عدّل الشرائح والصور، اعرضها بملء الشاشة، ونزّلها كـ PDF أو Word مباشرة</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="deckTitleInput">عنوان العرض التقديمي</label>
+            <input type="text" id="deckTitleInput" oninput="appRun('deck-title', this.value)" />
+          </div>
+
+          <label style="display: block; margin-bottom: 6px;">قوالب التصميم الجاهزة:</label>
+          <div class="theme-selector">
+            <button type="button" class="theme-option active" data-theme="theme-midnight" onclick="appRun('set-theme','theme-midnight')">
+              <div class="theme-swatch" style="background: linear-gradient(135deg, #0f172a, #0ea5e9);"></div>
+              <strong>ليلي احترافي</strong>
+            </button>
+            <button type="button" class="theme-option" data-theme="theme-ivory" onclick="appRun('set-theme','theme-ivory')">
+              <div class="theme-swatch" style="background: linear-gradient(135deg, #ffffff, #cbd5e1);"></div>
+              <strong>ناصع عصري</strong>
+            </button>
+            <button type="button" class="theme-option" data-theme="theme-emerald" onclick="appRun('set-theme','theme-emerald')">
+              <div class="theme-swatch" style="background: linear-gradient(135deg, #064e3b, #10b981);"></div>
+              <strong>زمردي تنفيذي</strong>
+            </button>
+            <button type="button" class="theme-option" data-theme="theme-crimson" onclick="appRun('set-theme','theme-crimson')">
+              <div class="theme-swatch" style="background: linear-gradient(135deg, #4c0519, #e11d48);"></div>
+              <strong>عنابي رسمي</strong>
+            </button>
+          </div>
+
+          <div class="field">
+            <label for="slideTitleInput">عنوان الشريحة الحالية (#<span id="currentSlideNumEditor">1</span>)</label>
+            <input type="text" id="slideTitleInput" />
+          </div>
+          <div class="field">
+            <label for="slideTextInput">الكلام والنقاط في الشريحة الحالية</label>
+            <textarea id="slideTextInput"></textarea>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="slideImageFile">صورة من الجهاز</label>
+              <input type="file" id="slideImageFile" accept="image/*" onchange="appHandleSlideImage(this.files); this.value='';" />
+            </div>
+            <div class="field">
+              <label for="slideImageUrl">أو رابط صورة (URL)</label>
+              <input type="url" id="slideImageUrl" placeholder="https://..." />
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-bottom: 14px;">
+            <button type="button" class="btn btn-primary" onclick="appRun('apply-slide')">تحديث الشريحة</button>
+            <button type="button" class="btn btn-success" onclick="appRun('add-slide')">إضافة شريحة</button>
+            <button type="button" class="btn btn-secondary" onclick="appRun('duplicate-slide')">تكرار الشريحة</button>
+            <button type="button" class="btn btn-danger" onclick="appRun('delete-slide')">حذف الشريحة</button>
+            <button type="button" class="btn btn-secondary" onclick="appRun('clear-slide-img')">إزالة الصورة</button>
+          </div>
+
+          <div class="field" style="background: var(--bg-elevated); padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border);">
+            <label style="margin-bottom: 6px;">عرض البريزينتيشن وتنزيله PDF أو Word:</label>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="appRun('open-presenter')">عرض البريزينتيشن</button>
+              <button type="button" class="btn btn-success" onclick="appRun('export-pdf')">تنزيل PDF</button>
+              <button type="button" class="btn btn-secondary" onclick="appRun('export-word')">تنزيل Word (.doc)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 id="previewDeckHeading" class="card-title">معاينة العرض التقديمي</h2>
+              <p class="card-desc">تنقل بين الشرائح أو اضغط «عرض البريزينتيشن» للتشغيل الكامل</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('prev-slide')">السابقة</button>
+              <span id="slideCounterBadge" class="kpi-pill">1 / 1</span>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('next-slide')">التالية</button>
+            </div>
+          </div>
+
+          <div id="slideCanvasPreview" class="slide-canvas theme-midnight">
+            <div>
+              <span id="previewSlideBadge" class="badge">شريحة 1</span>
+              <h3 id="previewSlideTitle" class="slide-heading">عنوان الشريحة</h3>
+              <p id="previewSlideText" class="slide-body"></p>
+            </div>
+            <div id="previewSlideMedia" class="slide-media-box">
+              <span class="file-meta">لا توجد صورة في هذه الشريحة</span>
+            </div>
+          </div>
+
+          <div id="slideThumbsContainer" class="slide-thumbs"></div>
+          <div id="fallbackOutputBox" class="match-card" style="display: none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section id="settings-tab" class="section-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">تفعيل الإرسال الفعلي للبريد (EmailJS أو Backend API)</h2>
+              <p class="card-desc">أدخل بيانات EmailJS أو رابط Backend API لإرسال الرسائل فعليًا إلى أي بريد إلكتروني</p>
+            </div>
+          </div>
+
+          <form id="integrationForm" onsubmit="event.preventDefault(); appRun('save-integration');">
+            <div class="field">
+              <label for="deliveryProvider">قناة الإرسال</label>
+              <select id="deliveryProvider" onchange="appRun('provider-changed', this.value)">
+                <option value="auto">تلقائي (EmailJS ثم Backend ثم محاكاة)</option>
+                <option value="emailjs">EmailJS (إرسال فعلي من المتصفح)</option>
+                <option value="backend">Backend API / خادم بريد (إرسال فعلي)</option>
+                <option value="simulation">محاكاة فقط (بدون إرسال فعلي)</option>
+              </select>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="emailjsPublicKey">EmailJS Public Key</label>
+                <input type="text" id="emailjsPublicKey" placeholder="مثال: user_xxxxxxxxxx" />
+              </div>
+              <div class="field">
+                <label for="emailjsServiceId">EmailJS Service ID</label>
+                <input type="text" id="emailjsServiceId" placeholder="مثال: service_xxxxxxx" />
+              </div>
+              <div class="field">
+                <label for="emailjsTemplateId">EmailJS Template ID</label>
+                <input type="text" id="emailjsTemplateId" placeholder="مثال: template_xxxxxxx" />
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="backendEndpointUrl">Backend Endpoint URL</label>
+                <input type="url" id="backendEndpointUrl" placeholder="https://your-domain.com/api/send-email" />
+              </div>
+              <div class="field">
+                <label for="backendAuthToken">Bearer Token / API Key (اختياري)</label>
+                <input type="text" id="backendAuthToken" placeholder="Bearer ..." />
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
+              <button type="button" class="btn btn-success" onclick="appRun('test-connection')">اختبار الإرسال</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">النسخ الاحتياطي والبيانات</h2>
+              <p class="card-desc">حفظ تلقائي في المتصفح مع بديل في الذاكرة للبيئات المقيّدة</p>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-success" onclick="appRun('export-backup')">تصدير نسخة كاملة</button>
+            <button type="button" class="btn btn-secondary" onclick="appRun('import-backup-pick')">استعادة نسخة</button>
+            <button type="button" class="btn btn-danger" onclick="appRun('reset-all')">إعادة ضبط الكل</button>
+          </div>
+          <input type="file" id="importWorkspaceInput" accept=".json,application/json" hidden onchange="appHandleImportBackup(this.files); this.value='';" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Printable All-Slides Deck for PDF -->
+  <div id="printSlidesDeck"></div>
+
+  <!-- Presentation Viewer Overlay -->
+  <div id="presenterOverlay" class="presenter-overlay" role="dialog" aria-modal="true" aria-label="عرض البريزينتيشن">
+    <div class="btn-row" style="justify-content: space-between; color: #fff;">
+      <strong id="presenterDeckTitle">عرض تقديمي</strong>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('prev-slide')">السابقة</button>
+        <span id="presenterCounter" class="kpi-pill">1 / 1</span>
+        <button type="button" class="btn btn-primary btn-sm" onclick="appRun('next-slide')">التالية</button>
+        <button type="button" class="btn btn-success btn-sm" onclick="appRun('export-pdf')">تنزيل PDF</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('export-word')">تنزيل Word</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="appRun('close-presenter')">خروج</button>
+      </div>
+    </div>
+    <div id="presenterStage" class="presenter-stage"></div>
+    <div class="file-meta">استخدم الأسهم للتنقل أو أزرار تنزيل PDF وWord أو زر الخروج</div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    var STORAGE_KEY = 'smart_knowledge_deck_pdf_word_mail_v5';
+    var memoryStore = null;
+    var hasLocalStorage = false;
+    var lastMatches = [];
+
+    try {
+      window.localStorage.setItem('__test_key__', '1');
+      window.localStorage.removeItem('__test_key__');
+      hasLocalStorage = true;
+    } catch (e) {
+      hasLocalStorage = false;
+    }
+
+    function readRawState() {
+      if (hasLocalStorage) {
+        try {
+          return window.localStorage.getItem(STORAGE_KEY);
+        } catch (e) {}
+      }
+      return memoryStore;
+    }
+
+    function writeRawState(str) {
+      memoryStore = str;
+      if (hasLocalStorage) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, str);
+        } catch (e) {}
+      }
+    }
+
+    function defaultSlides() {
+      return [
+        {
+          id: 's1',
+          title: 'نظرة عامة على المتابعة والتقارير',
+          text: '• رفع أي ملف والبحث الفوري عن أي معلومة بداخله.\n• جدولة الشيتات وإرسال تقارير وتنبيهات فعلية لبريد المستلم.',
+          imageData: '',
+          imageUrl: ''
+        },
+        {
+          id: 's2',
+          title: 'عرض البريزينتيشن وتنزيله PDF أو Word',
+          text: '• تشغيل العرض بملء الشاشة وتخصيص القوالب والصور.\n• تنزيل العرض التقديمي مباشرة بصيغة PDF أو Word (.doc).',
+          imageData: '',
+          imageUrl: ''
+        }
+      ];
+    }
+
+    function createDefaultState() {
+      return {
+        darkMode: true,
+        activeTab: 'slides-tab',
+        files: [],
+        schedules: [],
+        mailLogs: [],
+        deck: {
+          title: 'العرض التقديمي الاحترافي',
+          theme: 'theme-midnight',
+          currentIndex: 0,
+          slides: defaultSlides()
+        },
+        integration: {
+          provider: 'auto',
+          emailjsPublicKey: '',
+          emailjsServiceId: '',
+          emailjsTemplateId: '',
+          backendUrl: '',
+          backendToken: ''
+        }
+      };
+    }
+
+    var state = (function () {
+      var base = createDefaultState();
+      try {
+        var raw = readRawState();
+        if (!raw) return base;
+        var p = JSON.parse(raw);
+        return {
+          darkMode: typeof p.darkMode === 'boolean' ? p.darkMode : base.darkMode,
+          activeTab: p.activeTab || base.activeTab,
+          files: Array.isArray(p.files) ? p.files : [],
+          schedules: Array.isArray(p.schedules) ? p.schedules : [],
+          mailLogs: Array.isArray(p.mailLogs) ? p.mailLogs : [],
+          deck: {
+            title: (p.deck && p.deck.title) || base.deck.title,
+            theme: (p.deck && p.deck.theme) || base.deck.theme,
+            currentIndex: (p.deck && typeof p.deck.currentIndex === 'number') ? p.deck.currentIndex : 0,
+            slides: (p.deck && Array.isArray(p.deck.slides) && p.deck.slides.length) ? p.deck.slides : defaultSlides()
+          },
+          integration: Object.assign({}, base.integration, (p && p.integration) || {})
+        };
+      } catch (e) {
+        return base;
+      }
+    })();
+
+    function notify(msg) {
+      var statusEl = document.getElementById('liveStatusText');
+      if (statusEl) statusEl.textContent = msg;
+      var box = document.getElementById('toastContainer');
+      if (!box) return;
+      var item = document.createElement('div');
+      item.className = 'toast';
+      item.textContent = msg;
+      box.appendChild(item);
+      setTimeout(function () {
+        if (item && item.parentNode) item.parentNode.removeChild(item);
+      }, 3600);
+    }
+
+    function persist() {
+      try {
+        writeRawState(JSON.stringify(state));
+      } catch (e) {}
+      updateKPIs();
+    }
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escReg(s) {
+      return String(s || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function uid(prefix) {
+      return (prefix || 'id') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+    }
+
+    function safeBaseFileName() {
+      var raw = (state.deck && state.deck.title) ? state.deck.title.trim() : 'presentation';
+      return raw.replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, '_') || 'presentation';
+    }
+
+    function hasEmailJSConfig(cfg) {
+      return !!(cfg && cfg.emailjsPublicKey && cfg.emailjsServiceId && cfg.emailjsTemplateId);
+    }
+
+    function hasBackendConfig(cfg) {
+      return !!(cfg && cfg.backendUrl);
+    }
+
+    function updateMailGatewayBadge() {
+      var badge = document.getElementById('mailGatewayBadge');
+      if (!badge) return;
+      var cfg = state.integration || {};
+      var provider = cfg.provider || 'auto';
+
+      if (provider === 'simulation') {
+        badge.className = 'badge badge-warn';
+        badge.textContent = 'حالة البريد: محاكاة فقط (لن يصل بريد فعلي)';
+        return;
+      }
+      if ((provider === 'emailjs' || provider === 'auto') && hasEmailJSConfig(cfg)) {
+        badge.className = 'badge badge-ok';
+        badge.textContent = 'حالة البريد: EmailJS مفعّل للإرسال الفعلي';
+        return;
+      }
+      if ((provider === 'backend' || provider === 'auto') && hasBackendConfig(cfg)) {
+        badge.className = 'badge badge-ok';
+        badge.textContent = 'حالة البريد: Backend API مفعّل للإرسال الفعلي';
+        return;
+      }
+      badge.className = 'badge badge-warn';
+      badge.textContent = 'حالة البريد: محاكاة (أضف مفاتيح EmailJS أو API للإرسال الفعلي)';
+    }
+
+    function updateKPIs() {
+      var a = document.getElementById('kpiFiles');
+      var b = document.getElementById('kpiSchedules');
+      var c = document.getElementById('kpiLogs');
+      var d = document.getElementById('kpiSlides');
+      if (a) a.textContent = state.files.length;
+      if (b) b.textContent = state.schedules.length;
+      if (c) c.textContent = state.mailLogs.length;
+      if (d) d.textContent = state.deck.slides.length;
+      updateMailGatewayBadge();
+    }
+
+    function applyTheme() {
+      document.body.classList.toggle('light-theme', !state.darkMode);
+      var btn = document.getElementById('themeToggleBtn');
+      if (btn) btn.textContent = state.darkMode ? 'الوضع النهاري' : 'الوضع الليلي';
+    }
+
+    function setActiveTab(tabId) {
+      if (!tabId) return;
+      state.activeTab = tabId;
+      var navs = document.querySelectorAll('.nav-btn');
+      for (var i = 0; i < navs.length; i++) {
+        navs[i].classList.toggle('active', navs[i].getAttribute('data-tab') === tabId);
+      }
+      var panels = document.querySelectorAll('.section-panel');
+      for (var j = 0; j < panels.length; j++) {
+        panels[j].classList.toggle('active', panels[j].id === tabId);
+      }
+      persist();
+    }
+
+    function triggerBlobDownload(filename, blobPart, mimeType) {
+      try {
+        var blob = blobPart instanceof Blob ? blobPart : new Blob([blobPart], { type: mimeType });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1200);
+        notify('تم تنزيل الملف: ' + filename);
+      } catch (e) {
+        notify('تعذّر التنزيل المباشر في هذه البيئة.');
+      }
+    }
+
+    function downloadTextFile(filename, content, mime) {
+      try {
+        triggerBlobDownload(filename, new Blob([content], { type: mime || 'application/octet-stream;charset=utf-8' }), mime);
+      } catch (e) {
+        var out = document.getElementById('fallbackOutputBox');
+        if (out) {
+          out.style.display = 'block';
+          out.innerHTML = '<strong>محتوى الملف (' + esc(filename) + '):</strong><pre style="direction:ltr;text-align:left;overflow:auto;">' + esc(content) + '</pre>';
+        }
+        notify('تم عرض محتوى الملف للنسخ في هذه البيئة.');
+      }
+    }
+
+    function exportAsWordDoc() {
+      var deck = state.deck;
+      var slidesHtml = '';
+      for (var i = 0; i < deck.slides.length; i++) {
+        var s = deck.slides[i];
+        var img = s.imageData || s.imageUrl || '';
+        slidesHtml += '<div style="border:1px solid #cbd5e1;padding:18px;margin-bottom:20px;border-radius:10px;">' +
+          '<p style="color:#0284c7;font-weight:bold;margin:0 0 6px;">شريحة ' + (i + 1) + ' من ' + deck.slides.length + '</p>' +
+          '<h2 style="margin:0 0 10px;">' + esc(s.title || '') + '</h2>' +
+          '<p style="white-space:pre-line;line-height:1.7;">' + esc(s.text || '') + '</p>' +
+          (img ? '<div style="margin-top:12px;"><img src="' + esc(img) + '" style="max-width:460px;height:auto;" /></div>' : '') +
+          '</div>';
+      }
+      var docHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" dir="rtl" lang="ar">' +
+        '<head><meta charset="utf-8"><title>' + esc(deck.title || 'عرض تقديمي') + '</title></head>' +
+        '<body style="font-family:Tahoma,Arial,sans-serif;direction:rtl;text-align:right;">' +
+        '<h1>' + esc(deck.title || 'عرض تقديمي') + '</h1>' +
+        slidesHtml +
+        '</body></html>';
+      downloadTextFile(safeBaseFileName() + '.doc', '\ufeff' + docHtml, 'application/msword;charset=utf-8');
+    }
+
+    function exportAsPDF() {
+      var printDeck = document.getElementById('printSlidesDeck');
+      if (printDeck) {
+        var html = '';
+        for (var i = 0; i < state.deck.slides.length; i++) {
+          html += '<div class="print-slide-page">' +
+            renderSlideMarkup(state.deck.slides[i], i, state.deck.slides.length, state.deck.theme) +
+            '</div>';
+        }
+        printDeck.innerHTML = html;
+      }
+      try {
+        window.print();
+        notify('تم فتح نافذة الطباعة/الحفظ — اختر "Save as PDF" لتنزيل العرض بصيغة PDF.');
+      } catch (e) {
+        notify('تعذّر فتح نافذة الطباعة تلقائيًا؛ استخدم Ctrl+P أو Cmd+P.');
+      }
+    }
+
+    function renderFiles() {
+      var list = document.getElementById('uploadedFilesList');
+      var sel = document.getElementById('searchFileFilter');
+      if (list) {
+        if (!state.files.length) {
+          list.innerHTML = '<div class="file-meta" style="margin-top:10px;">لا توجد ملفات مرفوعة بعد.</div>';
+        } else {
+          var html = '';
+          for (var i = 0; i < state.files.length; i++) {
+            var f = state.files[i];
+            html += '<div class="file-item">' +
+              '<div><strong>' + esc(f.name) + '</strong><div class="file-meta">' + esc(f.ext) + ' • ' + f.sizeKB + ' KB</div></div>' +
+              '<div class="btn-row">' +
+                '<button type="button" class="btn btn-secondary btn-sm" onclick="appRun(\'focus-file\',\'' + esc(f.id) + '\')">بحث هنا</button>' +
+                '<button type="button" class="btn btn-danger btn-sm" onclick="appRun(\'delete-file\',\'' + esc(f.id) + '\')">حذف</button>' +
+              '</div></div>';
+          }
+          list.innerHTML = html;
+        }
+      }
+      if (sel) {
+        var prev = sel.value || 'ALL';
+        var opts = '<option value="ALL">كل الملفات</option>';
+        for (var k = 0; k < state.files.length; k++) {
+          opts += '<option value="' + esc(state.files[k].id) + '">' + esc(state.files[k].name) + '</option>';
+        }
+        sel.innerHTML = opts;
+        sel.value = prev;
+      }
+    }
+
+    function appHandleFiles(files) {
+      if (!files || !files.length) return;
+      for (var i = 0; i < files.length; i++) {
+        (function (file) {
+          var reader = new FileReader();
+          reader.onload = function () {
+            var txt = typeof reader.result === 'string' ? reader.result : '';
+            var ext = file.name.indexOf('.') > -1 ? file.name.split('.').pop().toUpperCase() : 'FILE';
+            state.files.unshift({
+              id: uid('f'),
+              name: file.name,
+              ext: ext,
+              sizeKB: Math.max(1, Math.round((file.size || txt.length) / 1024)),
+              content: txt || '[ملف مرفوع]'
+            });
+            persist();
+            renderFiles();
+            notify('تم رفع الملف: ' + file.name);
+          };
+          reader.readAsText(file);
+        })(files[i]);
+      }
+    }
+
+    function runSearch() {
+      var qEl = document.getElementById('searchQueryInput');
+      var fEl = document.getElementById('searchFileFilter');
+      var sumEl = document.getElementById('searchSummary');
+      var resEl = document.getElementById('searchResultsContainer');
+      var q = qEl ? qEl.value.trim() : '';
+      var fid = fEl ? fEl.value : 'ALL';
+
+      if (!q) {
+        if (sumEl) sumEl.textContent = 'اكتب كلمة أو معلومة للبحث.';
+        if (resEl) resEl.innerHTML = '';
+        lastMatches = [];
+        return;
+      }
+
+      var targets = fid === 'ALL' ? state.files : state.files.filter(function (f) { return f.id === fid; });
+      var matches = [];
+      var lq = q.toLowerCase();
+
+      for (var i = 0; i < targets.length; i++) {
+        var lines = String(targets[i].content || '').split(/\r?\n/);
+        for (var j = 0; j < lines.length; j++) {
+          if (lines[j].toLowerCase().indexOf(lq) > -1) {
+            matches.push({
+              fileName: targets[i].name,
+              lineNumber: j + 1,
+              text: lines[j].trim()
+            });
+          }
+        }
+      }
+
+      lastMatches = matches;
+      if (sumEl) sumEl.textContent = 'عدد النتائج المطابقة لـ "' + q + '": ' + matches.length;
+      if (!resEl) return;
+
+      if (!matches.length) {
+        resEl.innerHTML = '<div class="match-card">لا توجد نتائج مطابقة.</div>';
+        return;
+      }
+
+      var re = new RegExp('(' + escReg(q) + ')', 'gi');
+      var out = '';
+      for (var m = 0; m < Math.min(matches.length, 30); m++) {
+        out += '<div class="match-card">' +
+          '<div class="btn-row" style="justify-content:space-between;margin-bottom:6px;">' +
+            '<span class="file-meta"><strong>' + esc(matches[m].fileName) + '</strong> — سطر ' + matches[m].lineNumber + '</span>' +
+            '<button type="button" class="btn btn-warning btn-sm" onclick="appRun(\'alert-match\',' + m + ')">إرسال كتنبيه</button>' +
+          '</div>' +
+          '<div>' + esc(matches[m].text).replace(re, '<mark>$1</mark>') + '</div>' +
+        '</div>';
+      }
+      resEl.innerHTML = out;
+      notify('اكتمل البحث: ' + matches.length + ' نتيجة.');
+    }
+
+    function sendEmail(payload, cb) {
+      var cfg = state.integration || {};
+      var provider = cfg.provider || 'auto';
+
+      function recordLog(channelLabel, isReal) {
+        state.mailLogs.unshift({
+          id: uid('lg'),
+          to: payload.to,
+          mode: payload.mode,
+          subject: payload.subject,
+          message: payload.message,
+          channel: channelLabel,
+          isReal: !!isReal
+        });
+        persist();
+        renderSchedulesAndLogs();
+        if (cb) cb(channelLabel, !!isReal);
+      }
+
+      if ((provider === 'emailjs' || provider === 'auto') && hasEmailJSConfig(cfg) && window.fetch) {
+        fetch('https://api.emailjs.com/api/v1.0/email/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            lib_version: '4.4.1',
+            user_id: cfg.emailjsPublicKey,
+            service_id: cfg.emailjsServiceId,
+            template_id: cfg.emailjsTemplateId,
+            template_params: {
+              to_email: payload.to,
+              recipient: payload.to,
+              mode: payload.mode,
+              subject: '[' + payload.mode + '] ' + payload.subject,
+              message: payload.message
+            }
+          })
+        }).then(function (r) {
+          if (r.ok) {
+            recordLog('EmailJS (إرسال فعلي)', true);
+          } else {
+            r.text().then(function (errTxt) {
+              recordLog('فشل EmailJS (' + r.status + (errTxt ? ': ' + errTxt.slice(0, 50) : '') + ')', false);
+            }).catch(function () {
+              recordLog('فشل EmailJS (' + r.status + ')', false);
+            });
+          }
+        }).catch(function (err) {
+          recordLog('خطأ شبكة في EmailJS (' + ((err && err.message) || 'تعذّر الاتصال') + ')', false);
+        });
+        return;
+      }
+
+      if ((provider === 'backend' || provider === 'auto') && hasBackendConfig(cfg) && window.fetch) {
+        var headers = { 'Content-Type': 'application/json' };
+        if (cfg.backendToken) headers.Authorization = cfg.backendToken;
+        fetch(cfg.backendUrl, {
+          method: 'POST',
+          headers: headers,
+          body: JSON.stringify({
+            to: payload.to,
+            mode: payload.mode,
+            subject: payload.subject,
+            message: payload.message
+          })
+        }).then(function (r) {
+          if (r.ok) {
+            recordLog('Backend API (إرسال فعلي)', true);
+          } else {
+            recordLog('فشل Backend API (' + r.status + ')', false);
+          }
+        }).catch(function (err) {
+          recordLog('خطأ شبكة في Backend API (' + ((err && err.message) || 'تعذّر الاتصال') + ')', false);
+        });
+        return;
+      }
+
+      recordLog('محاكاة فقط (لم يتم إرسال بريد فعلي)', false);
+    }
+
+    function openMailtoForPayload(payload) {
+      if (!payload || !payload.to) {
+        notify('اكتب إيميل المستلم أولًا.');
+        return;
+      }
+      var mailtoUrl = 'mailto:' + encodeURIComponent(payload.to) +
+        '?subject=' + encodeURIComponent('[' + payload.mode + '] ' + (payload.subject || '')) +
+        '&body=' + encodeURIComponent(payload.message || '');
+      try {
+        window.location.href = mailtoUrl;
+        state.mailLogs.unshift({
+          id: uid('lg'),
+          to: payload.to,
+          mode: payload.mode,
+          subject: payload.subject || 'بدون عنوان',
+          message: payload.message || '',
+          channel: 'تطبيق البريد (mailto)',
+          isReal: true
+        });
+        persist();
+        renderSchedulesAndLogs();
+        notify('تم فتح تطبيق البريد الإلكتروني للمرسل إليه: ' + payload.to);
+      } catch (e) {
+        notify('تعذّر فتح تطبيق البريد في هذا المتصفح.');
+      }
+    }
+
+    function renderSchedulesAndLogs() {
+      var sBody = document.getElementById('schedulesTableBody');
+      if (sBody) {
+        if (!state.schedules.length) {
+          sBody.innerHTML = '<tr><td colspan="5" class="file-meta">لا توجد شيتات مجدولة بعد.</td></tr>';
+        } else {
+          var sHtml = '';
+          for (var i = 0; i < state.schedules.length; i++) {
+            var s = state.schedules[i];
+            sHtml += '<tr>' +
+              '<td>' + esc(s.email) + '</td>' +
+              '<td><span class="badge">' + esc(s.sheetName) + '</span></td>' +
+              '<td>' + esc(s.focusTopic) + '</td>' +
+              '<td>' + esc(String(s.time || '').replace('T', ' ')) + '</td>' +
+              '<td><div class="btn-row">' +
+                '<button type="button" class="btn btn-success btn-sm" onclick="appRun(\'trigger-sched\',\'' + esc(s.id) + '\')">إرسال الآن</button>' +
+                '<button type="button" class="btn btn-danger btn-sm" onclick="appRun(\'delete-sched\',\'' + esc(s.id) + '\')">حذف</button>' +
+              '</div></td></tr>';
+          }
+          sBody.innerHTML = sHtml;
+        }
+      }
+
+      var lBody = document.getElementById('mailLogsTableBody');
+      if (lBody) {
+        if (!state.mailLogs.length) {
+          lBody.innerHTML = '<tr><td colspan="5" class="file-meta">لا توجد رسائل مسجلة بعد.</td></tr>';
+        } else {
+          var lHtml = '';
+          for (var j = 0; j < state.mailLogs.length; j++) {
+            var l = state.mailLogs[j];
+            var badgeCls = l.isReal ? 'badge badge-ok' : 'badge badge-warn';
+            lHtml += '<tr>' +
+              '<td><span class="badge">' + esc(l.mode) + '</span></td>' +
+              '<td>' + esc(l.to) + '</td>' +
+              '<td>' + esc(l.subject) + '</td>' +
+              '<td><span class="' + badgeCls + '">' + esc(l.channel) + '</span></td>' +
+              '<td><button type="button" class="btn btn-danger btn-sm" onclick="appRun(\'delete-log\',\'' + esc(l.id) + '\')">حذف</button></td>' +
+            '</tr>';
+          }
+          lBody.innerHTML = lHtml;
+        }
+      }
+    }
+
+    function currentSlide() {
+      var slides = state.deck.slides;
+      if (!slides.length) {
+        state.deck.slides = defaultSlides();
+        state.deck.currentIndex = 0;
+      }
+      if (state.deck.currentIndex < 0) state.deck.currentIndex = 0;
+      if (state.deck.currentIndex >= slides.length) state.deck.currentIndex = slides.length - 1;
+      return state.deck.slides[state.deck.currentIndex];
+    }
+
+    function renderSlideMarkup(sl, idx, total, theme) {
+      var img = sl.imageData || sl.imageUrl || '';
+      var imgHtml = img
+        ? '<img src="' + esc(img) + '" alt="' + esc(sl.title || 'صورة الشريحة') + '" />'
+        : '<span class="file-meta">لا توجد صورة في هذه الشريحة</span>';
+
+      return '<div class="slide-canvas ' + esc(theme) + '">' +
+        '<div><span class="badge">شريحة ' + (idx + 1) + ' من ' + total + '</span>' +
+        '<h3 class="slide-heading">' + esc(sl.title || 'بدون عنوان') + '</h3>' +
+        '<p class="slide-body">' + esc(sl.text || '') + '</p></div>' +
+        '<div class="slide-media-box">' + imgHtml + '</div></div>';
+    }
+
+    function renderDeck() {
+      var deck = state.deck;
+      var sl = currentSlide();
+      var total = deck.slides.length;
+      var idx = deck.currentIndex;
+
+      var dt = document.getElementById('deckTitleInput');
+      if (dt && document.activeElement !== dt) dt.value = deck.title || '';
+
+      var dh = document.getElementById('previewDeckHeading');
+      if (dh) dh.textContent = deck.title || 'معاينة العرض التقديمي';
+
+      var numEl = document.getElementById('currentSlideNumEditor');
+      if (numEl) numEl.textContent = String(idx + 1);
+
+      var cntEl = document.getElementById('slideCounterBadge');
+      if (cntEl) cntEl.textContent = (idx + 1) + ' / ' + total;
+
+      var stEl = document.getElementById('slideTitleInput');
+      if (stEl && document.activeElement !== stEl) stEl.value = sl.title || '';
+
+      var sxEl = document.getElementById('slideTextInput');
+      if (sxEl && document.activeElement !== sxEl) sxEl.value = sl.text || '';
+
+      var suEl = document.getElementById('slideImageUrl');
+      if (suEl && document.activeElement !== suEl) suEl.value = sl.imageUrl || '';
+
+      var themes = document.querySelectorAll('.theme-option');
+      for (var t = 0; t < themes.length; t++) {
+        themes[t].classList.toggle('active', themes[t].getAttribute('data-theme') === deck.theme);
+      }
+
+      var prevEl = document.getElementById('slideCanvasPreview');
+      if (prevEl) {
+        prevEl.className = 'slide-canvas ' + deck.theme;
+        var pBadge = document.getElementById('previewSlideBadge');
+        var pTitle = document.getElementById('previewSlideTitle');
+        var pText = document.getElementById('previewSlideText');
+        var pMedia = document.getElementById('previewSlideMedia');
+        if (pBadge) pBadge.textContent = 'شريحة ' + (idx + 1) + ' من ' + total;
+        if (pTitle) pTitle.textContent = sl.title || 'بدون عنوان';
+        if (pText) pText.textContent = sl.text || '';
+        if (pMedia) {
+          var imgSrc = sl.imageData || sl.imageUrl || '';
+          pMedia.innerHTML = imgSrc
+            ? '<img src="' + esc(imgSrc) + '" alt="' + esc(sl.title || 'صورة الشريحة') + '" />'
+            : '<span class="file-meta">لا توجد صورة في هذه الشريحة</span>';
+        }
+      }
+
+      var thumbs = document.getElementById('slideThumbsContainer');
+      if (thumbs) {
+        var thHtml = '';
+        for (var i = 0; i < deck.slides.length; i++) {
+          thHtml += '<button type="button" class="thumb-btn ' + (i === idx ? 'active' : '') + '" onclick="appRun(\'select-slide\',' + i + ')">' +
+            '<div><strong>' + (i + 1) + '. ' + esc(deck.slides[i].title || 'شريحة') + '</strong></div>' +
+            '<div class="file-meta">' + ((deck.slides[i].imageData || deck.slides[i].imageUrl) ? 'بصورة' : 'نص فقط') + '</div>' +
+          '</button>';
+        }
+        thumbs.innerHTML = thHtml;
+      }
+
+      var overlay = document.getElementById('presenterOverlay');
+      if (overlay && overlay.classList.contains('open')) {
+        var pTitleTop = document.getElementById('presenterDeckTitle');
+        var pCntTop = document.getElementById('presenterCounter');
+        var pStage = document.getElementById('presenterStage');
+        if (pTitleTop) pTitleTop.textContent = deck.title || 'عرض تقديمي';
+        if (pCntTop) pCntTop.textContent = (idx + 1) + ' / ' + total;
+        if (pStage) pStage.innerHTML = renderSlideMarkup(sl, idx, total, deck.theme);
+      }
+    }
+
+    function appHandleSlideImage(files) {
+      if (!files || !files[0]) return;
+      var r = new FileReader();
+      r.onload = function () {
+        var sl = currentSlide();
+        sl.imageData = typeof r.result === 'string' ? r.result : '';
+        sl.imageUrl = '';
+        persist();
+        renderDeck();
+        notify('تم إرفاق الصورة بالشريحة.');
+      };
+      r.readAsDataURL(files[0]);
+    }
+
+    function appHandleImportBackup(files) {
+      if (!files || !files[0]) return;
+      var r = new FileReader();
+      r.onload = function () {
+        try {
+          var rest = JSON.parse(String(r.result || '{}'));
+          state = Object.assign(createDefaultState(), rest);
+          persist();
+          renderAll();
+          notify('تمت استعادة النسخة الاحتياطية.');
+        } catch (err) {
+          notify('تعذّر استعادة النسخة.');
+        }
+      };
+      r.readAsText(files[0]);
+    }
+
+    function fillIntegrationInputs() {
+      var cfg = state.integration || {};
+      var map = {
+        deliveryProvider: cfg.provider || 'auto',
+        emailjsPublicKey: cfg.emailjsPublicKey || '',
+        emailjsServiceId: cfg.emailjsServiceId || '',
+        emailjsTemplateId: cfg.emailjsTemplateId || '',
+        backendEndpointUrl: cfg.backendUrl || '',
+        backendAuthToken: cfg.backendToken || ''
+      };
+      Object.keys(map).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.value = map[id];
+      });
+    }
+
+    function appRun(act, arg) {
+      if (act === 'tab') {
+        setActiveTab(arg);
+      } else if (act === 'toggle-theme') {
+        state.darkMode = !state.darkMode;
+        persist();
+        applyTheme();
+        notify(state.darkMode ? 'تم تفعيل الوضع الليلي.' : 'تم تفعيل الوضع النهاري.');
+      } else if (act === 'load-sample') {
+        state.files = [
+          {
+            id: uid('f'),
+            name: 'report_sample.csv',
+            ext: 'CSV',
+            sizeKB: 2,
+            content: 'البند,القسم,الحالة\nتوريد أجهزة,المشتريات,متأخر\nمراجعة الجرد,المخازن,مكتمل'
+          }
+        ];
+        state.schedules = [
+          {
+            id: uid('sc'),
+            email: 'manager@example.com',
+            sheetName: 'شيت المتابعة اليومي',
+            focusTopic: 'البنود المتأخرة',
+            time: '2026-12-06T12:00'
+          }
+        ];
+        state.deck = {
+          title: 'عرض متابعة العمليات والنتائج',
+          theme: 'theme-emerald',
+          currentIndex: 0,
+          slides: [
+            {
+              id: uid('s1'),
+              title: 'مؤشرات الأداء الرئيسية',
+              text: '• متابعة مستمرة للشيتات والتنبيهات.\n• سرعة الوصول لأي معلومة داخل الملفات.',
+              imageData: '',
+              imageUrl: ''
+            },
+            {
+              id: uid('s2'),
+              title: 'تنزيل البريزينتيشن PDF وWord',
+              text: '• تنزيل العرض مباشرة كـ PDF أو Word (.doc).\n• إرسال تقارير وشيتات وتنبيهات فعلية للبريد.',
+              imageData: '',
+              imageUrl: ''
+            }
+          ]
+        };
+        persist();
+        renderAll();
+        notify('تم تحميل البيانات التجريبية بنجاح.');
+      } else if (act === 'pick-files') {
+        var fi = document.getElementById('fileInput');
+        if (fi) fi.click();
+      } else if (act === 'add-note') {
+        var nt = document.getElementById('quickNoteTitle');
+        var nb = document.getElementById('quickNoteBody');
+        var bodyVal = nb ? nb.value.trim() : '';
+        if (!bodyVal) {
+          notify('اكتب نصًا أولًا لإضافته.');
+          return;
+        }
+        var titleVal = (nt && nt.value.trim()) ? nt.value.trim() : ('ملاحظة_' + (state.files.length + 1));
+        state.files.unshift({
+          id: uid('n'),
+          name: titleVal + '.txt',
+          ext: 'TXT',
+          sizeKB: Math.max(1, Math.round(bodyVal.length / 1024)),
+          content: bodyVal
+        });
+        if (nt) nt.value = '';
+        if (nb) nb.value = '';
+        persist();
+        renderFiles();
+        notify('تمت إضافة النص إلى الفهرس.');
+      } else if (act === 'clear-files') {
+        state.files = [];
+        lastMatches = [];
+        persist();
+        renderFiles();
+        var rc = document.getElementById('searchResultsContainer');
+        var sm = document.getElementById('searchSummary');
+        if (rc) rc.innerHTML = '';
+        if (sm) sm.textContent = 'تم مسح الملفات.';
+        notify('تم مسح جميع الملفات.');
+      } else if (act === 'focus-file') {
+        var sf = document.getElementById('searchFileFilter');
+        var sq = document.getElementById('searchQueryInput');
+        if (sf && arg) sf.value = arg;
+        if (sq) sq.focus();
+        notify('تم تحديد الملف للبحث فيه.');
+      } else if (act === 'delete-file') {
+        state.files = state.files.filter(function (f) { return f.id !== arg; });
+        persist();
+        renderFiles();
+        notify('تم حذف الملف.');
+      } else if (act === 'run-search') {
+        runSearch();
+      } else if (act === 'reset-search') {
+        var sq2 = document.getElementById('searchQueryInput');
+        var sf2 = document.getElementById('searchFileFilter');
+        var rc2 = document.getElementById('searchResultsContainer');
+        var sm2 = document.getElementById('searchSummary');
+        if (sq2) sq2.value = '';
+        if (sf2) sf2.value = 'ALL';
+        if (rc2) rc2.innerHTML = '';
+        if (sm2) sm2.textContent = 'لم يتم البحث بعد.';
+        lastMatches = [];
+        notify('تمت إعادة ضبط البحث.');
+      } else if (act === 'copy-matches') {
+        if (!lastMatches.length) {
+          notify('لا توجد نتائج لنسخها.');
+          return;
+        }
+        var txtCopy = lastMatches.map(function (m) { return '[' + m.fileName + ':' + m.lineNumber + '] ' + m.text; }).join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txtCopy).catch(function () {});
+        }
+        var fb = document.getElementById('fallbackOutputBox');
+        if (fb) {
+          fb.style.display = 'block';
+          fb.innerHTML = '<strong>نتائج البحث:</strong><pre style="white-space:pre-wrap;">' + esc(txtCopy) + '</pre>';
+        }
+        notify('تم تجهيز نتائج البحث.');
+      } else if (act === 'matches-to-alert' || act === 'alert-match') {
+        if (!lastMatches.length) {
+          notify('نفّذ بحثًا أولًا.');
+          return;
+        }
+        var picked = act === 'alert-match' && lastMatches[arg] ? [lastMatches[arg]] : lastMatches.slice(0, 6);
+        setActiveTab('reports-tab');
+        var mm = document.getElementById('mailMode');
+        var ms = document.getElementById('mailSubject');
+        var mmsg = document.getElementById('mailMessage');
+        if (mm) mm.value = 'رسالة تنبيه (Alert)';
+        if (ms) ms.value = 'تنبيه من نتائج البحث (' + picked[0].fileName + ')';
+        if (mmsg) mmsg.value = picked.map(function (x) { return '• ' + x.text; }).join('\n');
+        notify('تم نقل النتيجة إلى نموذج التنبيه.');
+      } else if (act === 'save-schedule') {
+        var email = ((document.getElementById('schedEmail') || {}).value || '').trim();
+        var sheet = ((document.getElementById('schedSheetName') || {}).value || '').trim();
+        var topic = ((document.getElementById('schedFocusTopic') || {}).value || '').trim();
+        var time = ((document.getElementById('schedTime') || {}).value || '').trim();
+        if (!email || !sheet || !topic || !time) {
+          notify('أكمل جميع حقول الجدولة.');
+          return;
+        }
+        state.schedules.unshift({ id: uid('sc'), email: email, sheetName: sheet, focusTopic: topic, time: time });
+        persist();
+        renderSchedulesAndLogs();
+        var sform = document.getElementById('scheduleForm');
+        if (sform) sform.reset();
+        notify('تم حفظ الجدولة بنجاح.');
+      } else if (act === 'clear-schedule-form') {
+        var sfrm = document.getElementById('scheduleForm');
+        if (sfrm) sfrm.reset();
+      } else if (act === 'export-schedules') {
+        if (!state.schedules.length) {
+          notify('لا توجد جدولات لتصديرها.');
+          return;
+        }
+        var rows = [['البريد الإلكتروني', 'الشيت', 'المطلوب رؤيته', 'الوقت']].concat(
+          state.schedules.map(function (s) { return [s.email, s.sheetName, s.focusTopic, s.time]; })
+        );
+        var csv = '\uFEFF' + rows.map(function (r) {
+          return r.map(function (c) { return '"' + String(c || '').replace(/"/g, '""') + '"'; }).join(',');
+        }).join('\n');
+        downloadTextFile('schedules_sheet.csv', csv, 'text/csv;charset=utf-8');
+      } else if (act === 'trigger-sched') {
+        var sc = state.schedules.find(function (x) { return x.id === arg; });
+        if (sc) {
+          sendEmail({
+            to: sc.email,
+            mode: 'شيت (Sheet)',
+            subject: 'تقرير الشيت: ' + sc.sheetName,
+            message: 'الشيت: ' + sc.sheetName + '\nالمطلوب مراجعته: ' + sc.focusTopic + '\nالوقت المجدول: ' + String(sc.time || '').replace('T', ' ')
+          }, function (ch, isReal) {
+            if (isReal) {
+              notify('تم الإرسال الفعلي إلى ' + sc.email + ' عبر ' + ch);
+            } else {
+              notify('تنبيه: لم يتم إرسال بريد فعلي (' + ch + '). أضف بيانات EmailJS أو API من تبويب الربط.');
+            }
+          });
+        }
+      } else if (act === 'delete-sched') {
+        state.schedules = state.schedules.filter(function (x) { return x.id !== arg; });
+        persist();
+        renderSchedulesAndLogs();
+        notify('تم حذف الجدولة.');
+      } else if (act === 'send-direct-mail') {
+        var to = ((document.getElementById('mailRecipient') || {}).value || '').trim();
+        var mode = ((document.getElementById('mailMode') || {}).value || 'تقرير (Report)');
+        var sub = ((document.getElementById('mailSubject') || {}).value || '').trim();
+        var msg = ((document.getElementById('mailMessage') || {}).value || '').trim();
+        if (!to || !sub || !msg) {
+          notify('أكمل إيميل المستلم والعنوان ونص الرسالة.');
+          return;
+        }
+        sendEmail({ to: to, mode: mode, subject: sub, message: msg }, function (ch, isReal) {
+          if (isReal) {
+            notify('تم إرسال ' + mode + ' فعليًا إلى ' + to + ' عبر ' + ch);
+          } else {
+            notify('لم يتم إرسال بريد فعلي (' + ch + '). اضبط EmailJS أو Backend API في تبويب «4. الربط والبيانات» أو استخدم «فتح في تطبيق البريد».');
+          }
+        });
+      } else if (act === 'open-mailto') {
+        openMailtoForPayload({
+          to: ((document.getElementById('mailRecipient') || {}).value || '').trim(),
+          mode: ((document.getElementById('mailMode') || {}).value || 'تقرير (Report)'),
+          subject: ((document.getElementById('mailSubject') || {}).value || '').trim(),
+          message: ((document.getElementById('mailMessage') || {}).value || '').trim()
+        });
+      } else if (act === 'fill-top-match') {
+        if (!lastMatches.length) {
+          notify('لا توجد نتيجة بحث حديثة.');
+          return;
+        }
+        var mSub = document.getElementById('mailSubject');
+        var mTxt = document.getElementById('mailMessage');
+        if (mSub) mSub.value = 'معلومة من ' + lastMatches[0].fileName;
+        if (mTxt) mTxt.value = lastMatches[0].text;
+        notify('تم جلب أول نتيجة بحث.');
+      } else if (act === 'preview-mail') {
+        var pBox = document.getElementById('mailPreviewBox');
+        var pTo = (document.getElementById('mailRecipient') || {}).value || '';
+        var pMode = (document.getElementById('mailMode') || {}).value || '';
+        var pSub = (document.getElementById('mailSubject') || {}).value || '';
+        var pMsg = (document.getElementById('mailMessage') || {}).value || '';
+        if (pBox) {
+          pBox.style.display = 'block';
+          pBox.innerHTML = '<strong>النوع:</strong> ' + esc(pMode) +
+            '<br><strong>إلى:</strong> ' + esc(pTo) +
+            '<br><strong>العنوان:</strong> ' + esc(pSub) +
+            '<p style="white-space:pre-line;">' + esc(pMsg) + '</p>';
+        }
+      } else if (act === 'clear-mail-form') {
+        var dform = document.getElementById('directMailForm');
+        var pBox2 = document.getElementById('mailPreviewBox');
+        if (dform) dform.reset();
+        if (pBox2) pBox2.style.display = 'none';
+      } else if (act === 'delete-log') {
+        state.mailLogs = state.mailLogs.filter(function (x) { return x.id !== arg; });
+        persist();
+        renderSchedulesAndLogs();
+      } else if (act === 'clear-logs') {
+        state.mailLogs = [];
+        persist();
+        renderSchedulesAndLogs();
+        notify('تم مسح السجل.');
+      } else if (act === 'deck-title') {
+        state.deck.title = arg;
+        persist();
+        renderDeck();
+      } else if (act === 'set-theme') {
+        state.deck.theme = arg;
+        persist();
+        renderDeck();
+        notify('تم تغيير قالب التصميم.');
+      } else if (act === 'apply-slide') {
+        var cur = currentSlide();
+        cur.title = ((document.getElementById('slideTitleInput') || {}).value || '').trim() || ('شريحة ' + (state.deck.currentIndex + 1));
+        cur.text = ((document.getElementById('slideTextInput') || {}).value || '');
+        cur.imageUrl = ((document.getElementById('slideImageUrl') || {}).value || '').trim();
+        if (cur.imageUrl) cur.imageData = '';
+        persist();
+        renderDeck();
+        notify('تم تحديث الشريحة.');
+      } else if (act === 'add-slide') {
+        var n = state.deck.slides.length + 1;
+        state.deck.slides.push({
+          id: uid('sl'),
+          title: 'شريحة ' + n,
+          text: 'أضف نص الشريحة هنا.',
+          imageData: '',
+          imageUrl: ''
+        });
+        state.deck.currentIndex = state.deck.slides.length - 1;
+        persist();
+        renderDeck();
+        notify('تمت إضافة شريحة جديدة.');
+      } else if (act === 'duplicate-slide') {
+        var orig = currentSlide();
+        state.deck.slides.splice(state.deck.currentIndex + 1, 0, {
+          id: uid('sl'),
+          title: (orig.title || 'شريحة') + ' (نسخة)',
+          text: orig.text || '',
+          imageData: orig.imageData || '',
+          imageUrl: orig.imageUrl || ''
+        });
+        state.deck.currentIndex += 1;
+        persist();
+        renderDeck();
+        notify('تم تكرار الشريحة.');
+      } else if (act === 'delete-slide') {
+        if (state.deck.slides.length <= 1) {
+          notify('يجب بقاء شريحة واحدة على الأقل.');
+          return;
+        }
+        state.deck.slides.splice(state.deck.currentIndex, 1);
+        persist();
+        renderDeck();
+        notify('تم حذف الشريحة.');
+      } else if (act === 'clear-slide-img') {
+        var cImg = currentSlide();
+        cImg.imageData = '';
+        cImg.imageUrl = '';
+        var uInp = document.getElementById('slideImageUrl');
+        if (uInp) uInp.value = '';
+        persist();
+        renderDeck();
+        notify('تمت إزالة الصورة.');
+      } else if (act === 'prev-slide') {
+        state.deck.currentIndex = (state.deck.currentIndex - 1 + state.deck.slides.length) % state.deck.slides.length;
+        persist();
+        renderDeck();
+      } else if (act === 'next-slide') {
+        state.deck.currentIndex = (state.deck.currentIndex + 1) % state.deck.slides.length;
+        persist();
+        renderDeck();
+      } else if (act === 'select-slide') {
+        state.deck.currentIndex = arg;
+        persist();
+        renderDeck();
+      } else if (act === 'open-presenter') {
+        var ov = document.getElementById('presenterOverlay');
+        if (ov) ov.classList.add('open');
+        renderDeck();
+        notify('تم تشغيل وضع عرض البريزينتيشن.');
+      } else if (act === 'close-presenter') {
+        var ov2 = document.getElementById('presenterOverlay');
+        if (ov2) ov2.classList.remove('open');
+      } else if (act === 'export-pdf') {
+        exportAsPDF();
+      } else if (act === 'export-word') {
+        exportAsWordDoc();
+      } else if (act === 'provider-changed') {
+        state.integration.provider = arg || 'auto';
+        persist();
+        updateMailGatewayBadge();
+      } else if (act === 'save-integration') {
+        state.integration = {
+          provider: (document.getElementById('deliveryProvider') || {}).value || 'auto',
+          emailjsPublicKey: ((document.getElementById('emailjsPublicKey') || {}).value || '').trim(),
+          emailjsServiceId: ((document.getElementById('emailjsServiceId') || {}).value || '').trim(),
+          emailjsTemplateId: ((document.getElementById('emailjsTemplateId') || {}).value || '').trim(),
+          backendUrl: ((document.getElementById('backendEndpointUrl') || {}).value || '').trim(),
+          backendToken: ((document.getElementById('backendAuthToken') || {}).value || '').trim()
+        };
+        persist();
+        updateMailGatewayBadge();
+        notify('تم حفظ إعدادات الربط.');
+      } else if (act === 'test-connection') {
+        var testTarget = ((document.getElementById('mailRecipient') || {}).value || '').trim() ||
+          (state.schedules[0] && state.schedules[0].email) || '';
+        if (!testTarget) {
+          notify('اكتب بريدًا إلكترونيًا في حقل «إيميل المستلم الفعلي» أولًا لاختبار الإرسال.');
+          return;
+        }
+        sendEmail({
+          to: testTarget,
+          mode: 'اختبار (Test)',
+          subject: 'اختبار إرسال فعلي من مُنسّق المعرفة والتقارير',
+          message: 'هذه رسالة اختبار للتحقق من وصول البريد فعليًا إلى ' + testTarget
+        }, function (ch, isReal) {
+          if (isReal) {
+            notify('تم الإرسال الفعلي إلى ' + testTarget + ' عبر ' + ch);
+          } else {
+            notify('لم يتم إرسال بريد فعلي (' + ch + '). أدخل بيانات EmailJS أو Backend API أولًا.');
+          }
+        });
+      } else if (act === 'export-backup') {
+        downloadTextFile('workspace_backup.json', JSON.stringify(state, null, 2), 'application/json;charset=utf-8');
+      } else if (act === 'import-backup-pick') {
+        var bi = document.getElementById('importWorkspaceInput');
+        if (bi) bi.click();
+      } else if (act === 'reset-all') {
+        memoryStore = null;
+        if (hasLocalStorage) {
+          try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        }
+        state = createDefaultState();
+        lastMatches = [];
+        renderAll();
+        notify('تمت إعادة ضبط النظام.');
+      }
+    }
+
+    function renderAll() {
+      applyTheme();
+      setActiveTab(state.activeTab);
+      updateKPIs();
+      renderFiles();
+      renderSchedulesAndLogs();
+      renderDeck();
+      fillIntegrationInputs();
+    }
+
+    document.addEventListener('keydown', function (e) {
+      var ov = document.getElementById('presenterOverlay');
+      if (!ov || !ov.classList.contains('open')) return;
+      if (e.key === 'Escape') ov.classList.remove('open');
+      if (e.key === 'ArrowLeft') appRun('next-slide');
+      if (e.key === 'ArrowRight') appRun('prev-slide');
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
