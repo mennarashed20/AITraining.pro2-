@@ -358,6 +358,20 @@
       margin-top: 10px;
     }
 
+    .match-card {
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .match-card:hover {
+      border-color: var(--accent);
+    }
+
+    .match-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
     .file-item {
       display: flex;
       align-items: center;
@@ -371,8 +385,71 @@
       color: var(--text-muted);
     }
 
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .file-viewer-scroll {
+      max-height: 270px;
+      overflow-y: auto;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.86rem;
+    }
+
+    .doc-line {
+      padding: 4px 8px;
+      border-radius: 5px;
+      margin-bottom: 3px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      cursor: pointer;
+    }
+
+    .doc-line:hover {
+      background: var(--bg-elevated);
+    }
+
+    .doc-line-num {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-inline-end: 8px;
+      user-select: none;
+    }
+
+    .doc-line.matched-line {
+      background: rgba(245, 158, 11, 0.25);
+      border-inline-start: 3px solid var(--warning);
+      font-weight: 700;
+    }
+
     mark {
-      background: rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.44);
       color: inherit;
       padding: 1px 4px;
       border-radius: 4px;
@@ -594,7 +671,7 @@
     }
 
     @media print {
-      .topbar, .status-banner, .container, .presenter-overlay, .toast-container {
+      .topbar, .status-banner, .container, .presenter-overlay, .modal-backdrop, .toast-container {
         display: none !important;
       }
       #printSlidesDeck {
@@ -620,7 +697,7 @@
         <div class="brand-logo" aria-hidden="true">ذ</div>
         <div>
           <h1 class="brand-title">مُنسّق المعرفة والتقارير الذكي</h1>
-          <p class="brand-sub">رفع أي امتداد + بحث ذكي + PDF/Word + إرسال بريد فعلي</p>
+          <p class="brand-sub">رفع أي امتداد + معاينة الجزء قبل التنبيه + PDF/Word + إرسال بريد فعلي</p>
         </div>
       </div>
 
@@ -640,7 +717,7 @@
 
   <div style="padding-inline: 20px;">
     <div class="status-banner" role="status">
-      <span id="liveStatusText">النظام جاهز — يمكنك رفع أي امتداد والبحث بداخله وتنزيل البريزينتيشن PDF أو Word.</span>
+      <span id="liveStatusText">النظام جاهز — اضغط على أي نتيجة بحث لفتح الملف ورؤية الجزء الظاهر قبل إرسال التنبيه.</span>
       <span id="mailGatewayBadge" class="badge badge-warn">حالة البريد: محاكاة (أضف مفاتيح EmailJS أو API للإرسال الفعلي)</span>
     </div>
   </div>
@@ -713,8 +790,8 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">البحث عن معلومة داخل الملفات</h2>
-              <p class="card-desc">يبحث مع تطبيع الحروف العربية والأحرف الكبيرة والصغيرة</p>
+              <h2 class="card-title">البحث وفتح الملف لمعاينة الجزء قبل التنبيه</h2>
+              <p class="card-desc">اضغط على أي نتيجة لفتح الملف ورؤية الجزء الظاهر قبل إرسال التنبيه</p>
             </div>
             <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('reset-search')">إعادة ضبط</button>
           </div>
@@ -839,7 +916,7 @@
             </div>
           </form>
 
-          <div id="mailPreviewBox" class="match-card" style="display: none;"></div>
+          <div id="mailPreviewBox" class="match-card" style="display: none; cursor: default;"></div>
 
           <div style="margin-top: 16px;">
             <div class="btn-row" style="justify-content: space-between;">
@@ -963,7 +1040,7 @@
           </div>
 
           <div id="slideThumbsContainer" class="slide-thumbs"></div>
-          <div id="fallbackOutputBox" class="match-card" style="display: none;"></div>
+          <div id="fallbackOutputBox" class="match-card" style="display: none; cursor: default;"></div>
         </div>
       </div>
     </section>
@@ -1038,6 +1115,38 @@
     </section>
   </main>
 
+  <!-- نافذة فتح الملف ومعاينة الجزء المطابق قبل إرسال التنبيه -->
+  <div id="fileModalOverlay" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalFileTitle">
+    <div class="modal-dialog">
+      <div class="btn-row" style="justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--border);">
+        <div>
+          <h2 id="modalFileTitle" class="card-title">معاينة الملف والجزء المطابق</h2>
+          <div id="modalMatchMeta" class="file-meta"></div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="appRun('close-modal')">إغلاق</button>
+      </div>
+
+      <div class="match-card" style="cursor: default;">
+        <div class="file-meta"><strong>الجزء المحدد الذي ظهر لك في البحث:</strong></div>
+        <div id="modalSnippetBox" style="margin-top: 6px; font-weight: 700;"></div>
+      </div>
+
+      <div class="file-meta" style="margin-top: 10px;">محتوى الملف مع تظليل الجزء المطابق (اضغط على أي سطر لتحديده):</div>
+      <div id="modalLinesContainer" class="file-viewer-scroll"></div>
+
+      <div class="field" style="margin-top: 12px;">
+        <label for="modalEditableText">تعديل محتوى الملف (اختياري)</label>
+        <textarea id="modalEditableText" style="min-height: 95px;"></textarea>
+      </div>
+
+      <div class="btn-row" style="justify-content: flex-end;">
+        <button type="button" class="btn btn-success" onclick="appRun('save-modal-file')">حفظ التعديل على الملف</button>
+        <button type="button" class="btn btn-warning" onclick="appRun('send-modal-alert')">إرسال هذا الجزء كتنبيه</button>
+        <button type="button" class="btn btn-secondary" onclick="appRun('close-modal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
   <div id="printSlidesDeck"></div>
 
   <div id="presenterOverlay" class="presenter-overlay" role="dialog" aria-modal="true" aria-label="عرض البريزينتيشن">
@@ -1059,10 +1168,13 @@
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <script>
-    var STORAGE_KEY = 'smart_knowledge_any_ext_search_v6';
+    var STORAGE_KEY = 'smart_knowledge_any_ext_search_v8';
     var memoryStore = null;
     var hasLocalStorage = false;
     var lastMatches = [];
+    var lastSearchTerm = '';
+    var selectedMatchIndex = -1;
+    var inspectedState = null;
 
     try {
       window.localStorage.setItem('__test_key__', '1');
@@ -1181,10 +1293,10 @@
 
     function esc(s) {
       return String(s || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
     }
 
     function escReg(s) {
@@ -1211,7 +1323,6 @@
       return raw.replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, '_') || 'presentation';
     }
 
-    /* ZIP / DOCX / XLSX / PPTX Text Extractor */
     function readUint16LE(bytes, pos) {
       return bytes[pos] | (bytes[pos + 1] << 8);
     }
@@ -1242,11 +1353,11 @@
     function decodeXmlText(xmlStr) {
       var withoutTags = String(xmlStr || '').replace(/<[^>]+>/g, ' ');
       return withoutTags
-        .replace(/&amp;/g, '&')
-        .replace(/&lt;/g, '<')
-        .replace(/&gt;/g, '>')
-        .replace(/&quot;/g, '"')
-        .replace(/&apos;/g, "'")
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, "'")
         .replace(/&#(\d+);/g, function (_, num) { return String.fromCharCode(Number(num)); })
         .replace(/\s+/g, ' ')
         .trim();
@@ -1549,6 +1660,7 @@
             html += '<div class="file-item">' +
               '<div><strong>' + esc(f.name) + '</strong><div class="file-meta">' + esc(f.ext) + ' • ' + f.sizeKB + ' KB</div></div>' +
               '<div class="btn-row">' +
+                '<button type="button" class="btn btn-secondary btn-sm" onclick="appRun(\'open-file-modal\',\'' + esc(f.id) + '\')">فتح الملف</button>' +
                 '<button type="button" class="btn btn-secondary btn-sm" onclick="appRun(\'focus-file\',\'' + esc(f.id) + '\')">بحث هنا</button>' +
                 '<button type="button" class="btn btn-danger btn-sm" onclick="appRun(\'delete-file\',\'' + esc(f.id) + '\')">حذف</button>' +
               '</div></div>';
@@ -1565,6 +1677,74 @@
         sel.innerHTML = opts;
         sel.value = prev;
       }
+    }
+
+    function renderModalLines(rawText, activeLineNum, queryTerm) {
+      var linesBox = document.getElementById('modalLinesContainer');
+      if (!linesBox) return;
+      var lines = String(rawText || '').split(/\r?\n/);
+      var reRaw = queryTerm ? new RegExp('(' + escReg(queryTerm) + ')', 'gi') : null;
+      var targetLine = Number(activeLineNum || 1);
+      var startLine = Math.max(1, targetLine - 30);
+      var endLine = Math.min(lines.length, targetLine + 40);
+      var html = '';
+
+      for (var idx = startLine - 1; idx < endLine; idx++) {
+        var lNum = idx + 1;
+        var isMatch = (lNum === targetLine);
+        var highlighted = reRaw ? esc(lines[idx]).replace(reRaw, '<mark>$1</mark>') : esc(lines[idx]);
+        html += '<div id="modal_line_' + lNum + '" class="doc-line ' + (isMatch ? 'matched-line' : '') + '" onclick="appRun(\'pick-modal-line\',' + lNum + ')">' +
+          '<span class="doc-line-num">' + lNum + '</span>' + highlighted +
+        '</div>';
+      }
+
+      linesBox.innerHTML = html || '<div class="file-meta">لا يوجد نص مقروء في هذا الملف.</div>';
+      var targetEl = document.getElementById('modal_line_' + targetLine);
+      if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+        targetEl.scrollIntoView({ block: 'center' });
+      }
+    }
+
+    function openFileModal(fileId, lineNumber, snippetText, queryTerm) {
+      var file = state.files.find(function (f) { return f.id === fileId; });
+      if (!file) return;
+
+      var rawText = String(file.content || '');
+      var lines = rawText.split(/\r?\n/);
+      var lNum = Number(lineNumber || 1);
+      var chosenSnippet = snippetText || (lines[lNum - 1] || rawText.slice(0, 260));
+      var q = queryTerm || lastSearchTerm || '';
+
+      inspectedState = {
+        fileId: file.id,
+        fileName: file.name,
+        lineNumber: lNum,
+        snippet: chosenSnippet,
+        query: q
+      };
+
+      var modal = document.getElementById('fileModalOverlay');
+      var titleEl = document.getElementById('modalFileTitle');
+      var metaEl = document.getElementById('modalMatchMeta');
+      var snipEl = document.getElementById('modalSnippetBox');
+      var editArea = document.getElementById('modalEditableText');
+
+      if (!modal) return;
+      modal.classList.add('open');
+
+      if (titleEl) titleEl.textContent = 'الملف: ' + file.name;
+      if (metaEl) metaEl.textContent = 'السطر الظاهر: ' + lNum + (q ? ' • كلمة البحث: "' + q + '"' : '');
+
+      var reRaw = q ? new RegExp('(' + escReg(q) + ')', 'gi') : null;
+      if (snipEl) {
+        snipEl.innerHTML = reRaw ? esc(chosenSnippet).replace(reRaw, '<mark>$1</mark>') : esc(chosenSnippet);
+      }
+      if (editArea) {
+        editArea.value = rawText;
+      }
+
+      renderModalLines(rawText, lNum, q);
+      notify('تم فتح الملف "' + file.name + '" وعرض الجزء في السطر ' + lNum + ' قبل إرسال التنبيه.');
     }
 
     function appHandleFiles(files) {
@@ -1596,6 +1776,9 @@
       var q = qEl ? qEl.value.trim() : '';
       var fid = fEl ? fEl.value : 'ALL';
 
+      lastSearchTerm = q;
+      selectedMatchIndex = -1;
+
       if (!q) {
         if (sumEl) sumEl.textContent = 'اكتب كلمة أو معلومة للبحث.';
         if (resEl) resEl.innerHTML = '';
@@ -1618,6 +1801,7 @@
           if (!line) continue;
           if (line.toLowerCase().indexOf(rawQ) > -1 || normalizeSearchText(line).indexOf(normQ) > -1) {
             matches.push({
+              fileId: targets[i].id,
               fileName: targets[i].name,
               lineNumber: j + 1,
               text: line.length > 450 ? (line.slice(0, 450) + '...') : line
@@ -1631,6 +1815,7 @@
           var startIdx = Math.max(0, (idxPos > -1 ? idxPos : 0) - 90);
           var snippet = rawContent.slice(startIdx, startIdx + 280).trim();
           matches.push({
+            fileId: targets[i].id,
             fileName: targets[i].name,
             lineNumber: 1,
             text: snippet || rawContent.slice(0, 220)
@@ -1639,11 +1824,11 @@
       }
 
       lastMatches = matches;
-      if (sumEl) sumEl.textContent = 'عدد النتائج المطابقة لـ "' + q + '": ' + matches.length;
+      if (sumEl) sumEl.textContent = 'عدد النتائج المطابقة لـ "' + q + '": ' + matches.length + ' (اضغط على أي نتيجة لفتح الملف ورؤية الجزء)';
       if (!resEl) return;
 
       if (!matches.length) {
-        resEl.innerHTML = '<div class="match-card">لا توجد نتائج مطابقة للكلمة داخل الملفات المرفوعة.</div>';
+        resEl.innerHTML = '<div class="match-card" style="cursor:default;">لا توجد نتائج مطابقة للكلمة داخل الملفات المرفوعة.</div>';
         return;
       }
 
@@ -1651,10 +1836,13 @@
       var out = '';
       for (var m = 0; m < Math.min(matches.length, 30); m++) {
         var highlighted = esc(matches[m].text).replace(reRaw, '<mark>$1</mark>');
-        out += '<div class="match-card">' +
+        out += '<div id="match_card_' + m + '" class="match-card" onclick="appRun(\'inspect-match\',' + m + ')">' +
           '<div class="btn-row" style="justify-content:space-between;margin-bottom:6px;">' +
             '<span class="file-meta"><strong>' + esc(matches[m].fileName) + '</strong> — سطر ' + matches[m].lineNumber + '</span>' +
-            '<button type="button" class="btn btn-warning btn-sm" onclick="appRun(\'alert-match\',' + m + ')">إرسال كتنبيه</button>' +
+            '<div class="btn-row">' +
+              '<button type="button" class="btn btn-primary btn-sm" onclick="event.stopPropagation(); appRun(\'inspect-match\',' + m + ')">فتح الملف وعرض الجزء</button>' +
+              '<button type="button" class="btn btn-warning btn-sm" onclick="event.stopPropagation(); appRun(\'alert-match\',' + m + ')">إرسال كتنبيه</button>' +
+            '</div>' +
           '</div>' +
           '<div>' + highlighted + '</div>' +
         '</div>';
@@ -1973,7 +2161,7 @@
             name: 'report_sample.csv',
             ext: 'CSV',
             sizeKB: 2,
-            content: 'البند,القسم,الحالة\nتوريد أجهزة,المشتريات,متأخر\nمراجعة الجرد,المخازن,مكتمل'
+            content: 'البند,القسم,الحالة\nتوريد أجهزة,المشتريات,متأخر\nمراجعة الجرد,المخازن,مكتمل\nمتابعة الفواتير,الحسابات,قيد المراجعة'
           }
         ];
         state.schedules = [
@@ -2036,6 +2224,9 @@
       } else if (act === 'clear-files') {
         state.files = [];
         lastMatches = [];
+        inspectedState = null;
+        var mCloseClear = document.getElementById('fileModalOverlay');
+        if (mCloseClear) mCloseClear.classList.remove('open');
         persist();
         renderFiles();
         var rc = document.getElementById('searchResultsContainer');
@@ -2043,6 +2234,8 @@
         if (rc) rc.innerHTML = '';
         if (sm) sm.textContent = 'تم مسح الملفات.';
         notify('تم مسح جميع الملفات.');
+      } else if (act === 'open-file-modal') {
+        openFileModal(arg, 1, '', lastSearchTerm);
       } else if (act === 'focus-file') {
         var sf = document.getElementById('searchFileFilter');
         var sq = document.getElementById('searchQueryInput');
@@ -2051,319 +2244,27 @@
         notify('تم تحديد الملف للبحث فيه.');
       } else if (act === 'delete-file') {
         state.files = state.files.filter(function (f) { return f.id !== arg; });
+        if (inspectedState && inspectedState.fileId === arg) {
+          inspectedState = null;
+          var mCloseDel = document.getElementById('fileModalOverlay');
+          if (mCloseDel) mCloseDel.classList.remove('open');
+        }
         persist();
         renderFiles();
         notify('تم حذف الملف.');
       } else if (act === 'run-search') {
         runSearch();
-      } else if (act === 'reset-search') {
-        var sq2 = document.getElementById('searchQueryInput');
-        var sf2 = document.getElementById('searchFileFilter');
-        var rc2 = document.getElementById('searchResultsContainer');
-        var sm2 = document.getElementById('searchSummary');
-        if (sq2) sq2.value = '';
-        if (sf2) sf2.value = 'ALL';
-        if (rc2) rc2.innerHTML = '';
-        if (sm2) sm2.textContent = 'لم يتم البحث بعد.';
-        lastMatches = [];
-        notify('تمت إعادة ضبط البحث.');
-      } else if (act === 'copy-matches') {
-        if (!lastMatches.length) {
-          notify('لا توجد نتائج لنسخها.');
-          return;
+      } else if (act === 'inspect-match') {
+        var mt = lastMatches[arg];
+        if (!mt) return;
+        selectedMatchIndex = arg;
+        var allCards = document.querySelectorAll('#searchResultsContainer .match-card');
+        for (var cIdx = 0; cIdx < allCards.length; cIdx++) {
+          allCards[cIdx].classList.toggle('selected', cIdx === arg);
         }
-        var txtCopy = lastMatches.map(function (m) { return '[' + m.fileName + ':' + m.lineNumber + '] ' + m.text; }).join('\n');
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txtCopy).catch(function () {});
-        }
-        var fb = document.getElementById('fallbackOutputBox');
-        if (fb) {
-          fb.style.display = 'block';
-          fb.innerHTML = '<strong>نتائج البحث:</strong><pre style="white-space:pre-wrap;">' + esc(txtCopy) + '</pre>';
-        }
-        notify('تم تجهيز نتائج البحث.');
-      } else if (act === 'matches-to-alert' || act === 'alert-match') {
-        if (!lastMatches.length) {
-          notify('نفّذ بحثًا أولًا.');
-          return;
-        }
-        var picked = act === 'alert-match' && lastMatches[arg] ? [lastMatches[arg]] : lastMatches.slice(0, 6);
-        setActiveTab('reports-tab');
-        var mm = document.getElementById('mailMode');
-        var ms = document.getElementById('mailSubject');
-        var mmsg = document.getElementById('mailMessage');
-        if (mm) mm.value = 'رسالة تنبيه (Alert)';
-        if (ms) ms.value = 'تنبيه من نتائج البحث (' + picked[0].fileName + ')';
-        if (mmsg) mmsg.value = picked.map(function (x) { return '• ' + x.text; }).join('\n');
-        notify('تم نقل النتيجة إلى نموذج التنبيه.');
-      } else if (act === 'save-schedule') {
-        var email = ((document.getElementById('schedEmail') || {}).value || '').trim();
-        var sheet = ((document.getElementById('schedSheetName') || {}).value || '').trim();
-        var topic = ((document.getElementById('schedFocusTopic') || {}).value || '').trim();
-        var time = ((document.getElementById('schedTime') || {}).value || '').trim();
-        if (!email || !sheet || !topic || !time) {
-          notify('أكمل جميع حقول الجدولة.');
-          return;
-        }
-        state.schedules.unshift({ id: uid('sc'), email: email, sheetName: sheet, focusTopic: topic, time: time });
-        persist();
-        renderSchedulesAndLogs();
-        var sform = document.getElementById('scheduleForm');
-        if (sform) sform.reset();
-        notify('تم حفظ الجدولة بنجاح.');
-      } else if (act === 'clear-schedule-form') {
-        var sfrm = document.getElementById('scheduleForm');
-        if (sfrm) sfrm.reset();
-      } else if (act === 'export-schedules') {
-        if (!state.schedules.length) {
-          notify('لا توجد جدولات لتصديرها.');
-          return;
-        }
-        var rows = [['البريد الإلكتروني', 'الشيت', 'المطلوب رؤيته', 'الوقت']].concat(
-          state.schedules.map(function (s) { return [s.email, s.sheetName, s.focusTopic, s.time]; })
-        );
-        var csv = '\uFEFF' + rows.map(function (r) {
-          return r.map(function (c) { return '"' + String(c || '').replace(/"/g, '""') + '"'; }).join(',');
-        }).join('\n');
-        downloadTextFile('schedules_sheet.csv', csv, 'text/csv;charset=utf-8');
-      } else if (act === 'trigger-sched') {
-        var sc = state.schedules.find(function (x) { return x.id === arg; });
-        if (sc) {
-          sendEmail({
-            to: sc.email,
-            mode: 'شيت (Sheet)',
-            subject: 'تقرير الشيت: ' + sc.sheetName,
-            message: 'الشيت: ' + sc.sheetName + '\nالمطلوب مراجعته: ' + sc.focusTopic + '\nالوقت المجدول: ' + String(sc.time || '').replace('T', ' ')
-          }, function (ch, isReal) {
-            if (isReal) {
-              notify('تم الإرسال الفعلي إلى ' + sc.email + ' عبر ' + ch);
-            } else {
-              notify('تنبيه: لم يتم إرسال بريد فعلي (' + ch + '). أضف بيانات EmailJS أو API من تبويب الربط.');
-            }
-          });
-        }
-      } else if (act === 'delete-sched') {
-        state.schedules = state.schedules.filter(function (x) { return x.id !== arg; });
-        persist();
-        renderSchedulesAndLogs();
-        notify('تم حذف الجدولة.');
-      } else if (act === 'send-direct-mail') {
-        var to = ((document.getElementById('mailRecipient') || {}).value || '').trim();
-        var mode = ((document.getElementById('mailMode') || {}).value || 'تقرير (Report)');
-        var sub = ((document.getElementById('mailSubject') || {}).value || '').trim();
-        var msg = ((document.getElementById('mailMessage') || {}).value || '').trim();
-        if (!to || !sub || !msg) {
-          notify('أكمل إيميل المستلم والعنوان ونص الرسالة.');
-          return;
-        }
-        sendEmail({ to: to, mode: mode, subject: sub, message: msg }, function (ch, isReal) {
-          if (isReal) {
-            notify('تم إرسال ' + mode + ' فعليًا إلى ' + to + ' عبر ' + ch);
-          } else {
-            notify('لم يتم إرسال بريد فعلي (' + ch + '). اضبط EmailJS أو Backend API في تبويب «4. الربط والبيانات» أو استخدم «فتح في تطبيق البريد».');
-          }
-        });
-      } else if (act === 'open-mailto') {
-        openMailtoForPayload({
-          to: ((document.getElementById('mailRecipient') || {}).value || '').trim(),
-          mode: ((document.getElementById('mailMode') || {}).value || 'تقرير (Report)'),
-          subject: ((document.getElementById('mailSubject') || {}).value || '').trim(),
-          message: ((document.getElementById('mailMessage') || {}).value || '').trim()
-        });
-      } else if (act === 'fill-top-match') {
-        if (!lastMatches.length) {
-          notify('لا توجد نتيجة بحث حديثة.');
-          return;
-        }
-        var mSub = document.getElementById('mailSubject');
-        var mTxt = document.getElementById('mailMessage');
-        if (mSub) mSub.value = 'معلومة من ' + lastMatches[0].fileName;
-        if (mTxt) mTxt.value = lastMatches[0].text;
-        notify('تم جلب أول نتيجة بحث.');
-      } else if (act === 'preview-mail') {
-        var pBox = document.getElementById('mailPreviewBox');
-        var pTo = (document.getElementById('mailRecipient') || {}).value || '';
-        var pMode = (document.getElementById('mailMode') || {}).value || '';
-        var pSub = (document.getElementById('mailSubject') || {}).value || '';
-        var pMsg = (document.getElementById('mailMessage') || {}).value || '';
-        if (pBox) {
-          pBox.style.display = 'block';
-          pBox.innerHTML = '<strong>النوع:</strong> ' + esc(pMode) +
-            '<br><strong>إلى:</strong> ' + esc(pTo) +
-            '<br><strong>العنوان:</strong> ' + esc(pSub) +
-            '<p style="white-space:pre-line;">' + esc(pMsg) + '</p>';
-        }
-      } else if (act === 'clear-mail-form') {
-        var dform = document.getElementById('directMailForm');
-        var pBox2 = document.getElementById('mailPreviewBox');
-        if (dform) dform.reset();
-        if (pBox2) pBox2.style.display = 'none';
-      } else if (act === 'delete-log') {
-        state.mailLogs = state.mailLogs.filter(function (x) { return x.id !== arg; });
-        persist();
-        renderSchedulesAndLogs();
-      } else if (act === 'clear-logs') {
-        state.mailLogs = [];
-        persist();
-        renderSchedulesAndLogs();
-        notify('تم مسح السجل.');
-      } else if (act === 'deck-title') {
-        state.deck.title = arg;
-        persist();
-        renderDeck();
-      } else if (act === 'set-theme') {
-        state.deck.theme = arg;
-        persist();
-        renderDeck();
-        notify('تم تغيير قالب التصميم.');
-      } else if (act === 'apply-slide') {
-        var cur = currentSlide();
-        cur.title = ((document.getElementById('slideTitleInput') || {}).value || '').trim() || ('شريحة ' + (state.deck.currentIndex + 1));
-        cur.text = ((document.getElementById('slideTextInput') || {}).value || '');
-        cur.imageUrl = ((document.getElementById('slideImageUrl') || {}).value || '').trim();
-        if (cur.imageUrl) cur.imageData = '';
-        persist();
-        renderDeck();
-        notify('تم تحديث الشريحة.');
-      } else if (act === 'add-slide') {
-        var n = state.deck.slides.length + 1;
-        state.deck.slides.push({
-          id: uid('sl'),
-          title: 'شريحة ' + n,
-          text: 'أضف نص الشريحة هنا.',
-          imageData: '',
-          imageUrl: ''
-        });
-        state.deck.currentIndex = state.deck.slides.length - 1;
-        persist();
-        renderDeck();
-        notify('تمت إضافة شريحة جديدة.');
-      } else if (act === 'duplicate-slide') {
-        var orig = currentSlide();
-        state.deck.slides.splice(state.deck.currentIndex + 1, 0, {
-          id: uid('sl'),
-          title: (orig.title || 'شريحة') + ' (نسخة)',
-          text: orig.text || '',
-          imageData: orig.imageData || '',
-          imageUrl: orig.imageUrl || ''
-        });
-        state.deck.currentIndex += 1;
-        persist();
-        renderDeck();
-        notify('تم تكرار الشريحة.');
-      } else if (act === 'delete-slide') {
-        if (state.deck.slides.length <= 1) {
-          notify('يجب بقاء شريحة واحدة على الأقل.');
-          return;
-        }
-        state.deck.slides.splice(state.deck.currentIndex, 1);
-        persist();
-        renderDeck();
-        notify('تم حذف الشريحة.');
-      } else if (act === 'clear-slide-img') {
-        var cImg = currentSlide();
-        cImg.imageData = '';
-        cImg.imageUrl = '';
-        var uInp = document.getElementById('slideImageUrl');
-        if (uInp) uInp.value = '';
-        persist();
-        renderDeck();
-        notify('تمت إزالة الصورة.');
-      } else if (act === 'prev-slide') {
-        state.deck.currentIndex = (state.deck.currentIndex - 1 + state.deck.slides.length) % state.deck.slides.length;
-        persist();
-        renderDeck();
-      } else if (act === 'next-slide') {
-        state.deck.currentIndex = (state.deck.currentIndex + 1) % state.deck.slides.length;
-        persist();
-        renderDeck();
-      } else if (act === 'select-slide') {
-        state.deck.currentIndex = arg;
-        persist();
-        renderDeck();
-      } else if (act === 'open-presenter') {
-        var ov = document.getElementById('presenterOverlay');
-        if (ov) ov.classList.add('open');
-        renderDeck();
-        notify('تم تشغيل وضع عرض البريزينتيشن.');
-      } else if (act === 'close-presenter') {
-        var ov2 = document.getElementById('presenterOverlay');
-        if (ov2) ov2.classList.remove('open');
-      } else if (act === 'export-pdf') {
-        exportAsPDF();
-      } else if (act === 'export-word') {
-        exportAsWordDoc();
-      } else if (act === 'provider-changed') {
-        state.integration.provider = arg || 'auto';
-        persist();
-        updateMailGatewayBadge();
-      } else if (act === 'save-integration') {
-        state.integration = {
-          provider: (document.getElementById('deliveryProvider') || {}).value || 'auto',
-          emailjsPublicKey: ((document.getElementById('emailjsPublicKey') || {}).value || '').trim(),
-          emailjsServiceId: ((document.getElementById('emailjsServiceId') || {}).value || '').trim(),
-          emailjsTemplateId: ((document.getElementById('emailjsTemplateId') || {}).value || '').trim(),
-          backendUrl: ((document.getElementById('backendEndpointUrl') || {}).value || '').trim(),
-          backendToken: ((document.getElementById('backendAuthToken') || {}).value || '').trim()
-        };
-        persist();
-        updateMailGatewayBadge();
-        notify('تم حفظ إعدادات الربط.');
-      } else if (act === 'test-connection') {
-        var testTarget = ((document.getElementById('mailRecipient') || {}).value || '').trim() ||
-          (state.schedules[0] && state.schedules[0].email) || '';
-        if (!testTarget) {
-          notify('اكتب بريدًا إلكترونيًا في حقل «إيميل المستلم الفعلي» أولًا لاختبار الإرسال.');
-          return;
-        }
-        sendEmail({
-          to: testTarget,
-          mode: 'اختبار (Test)',
-          subject: 'اختبار إرسال فعلي من مُنسّق المعرفة والتقارير',
-          message: 'هذه رسالة اختبار للتحقق من وصول البريد فعليًا إلى ' + testTarget
-        }, function (ch, isReal) {
-          if (isReal) {
-            notify('تم الإرسال الفعلي إلى ' + testTarget + ' عبر ' + ch);
-          } else {
-            notify('لم يتم إرسال بريد فعلي (' + ch + '). أدخل بيانات EmailJS أو Backend API أولًا.');
-          }
-        });
-      } else if (act === 'export-backup') {
-        downloadTextFile('workspace_backup.json', JSON.stringify(state, null, 2), 'application/json;charset=utf-8');
-      } else if (act === 'import-backup-pick') {
-        var bi = document.getElementById('importWorkspaceInput');
-        if (bi) bi.click();
-      } else if (act === 'reset-all') {
-        memoryStore = null;
-        if (hasLocalStorage) {
-          try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-        }
-        state = createDefaultState();
-        lastMatches = [];
-        renderAll();
-        notify('تمت إعادة ضبط النظام.');
-      }
-    }
-
-    function renderAll() {
-      applyTheme();
-      setActiveTab(state.activeTab);
-      updateKPIs();
-      renderFiles();
-      renderSchedulesAndLogs();
-      renderDeck();
-      fillIntegrationInputs();
-    }
-
-    document.addEventListener('keydown', function (e) {
-      var ov = document.getElementById('presenterOverlay');
-      if (!ov || !ov.classList.contains('open')) return;
-      if (e.key === 'Escape') ov.classList.remove('open');
-      if (e.key === 'ArrowLeft') appRun('next-slide');
-      if (e.key === 'ArrowRight') appRun('prev-slide');
-    });
-
-    renderAll();
-  </script>
-</body>
-</html>
+        openFileModal(mt.fileId, mt.lineNumber, mt.text, lastSearchTerm);
+      } else if (act === 'pick-modal-line') {
+        if (!inspectedState) return;
+        var fPick = state.files.find(function (f) { return f.id === inspectedState.fileId; });
+        if (!fPick) return;
+        var pickLines = String
